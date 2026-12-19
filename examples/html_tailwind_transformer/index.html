@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attention Is All You Need — DeckLoom Auto-Matched Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['Inter', '"Helvetica Neue"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090D16',
+            paper: '#F4F2EC',
+            ink: '#0D111A',
+            accent: '#E05219',
+            'accent-soft': '#F7A078',
+            rule: '#D8D3C8',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #05070C; color: #0D111A;
+      font-family: Inter, "Helvetica Neue", system-ui, sans-serif;
+      overflow: hidden; height: 100vh; width: 100vw;
+    }
+    .deck-viewport { display: flex; align-items: center; justify-content: center; width: 100vw; height: 100vh; }
+    .slide-stage {
+      position: relative; width: 1280px; height: 720px;
+      transform-origin: center center;
+      box-shadow: 0 36px 90px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      overflow: hidden; background: #090D16;
+    }
+    .slide {
+      position: absolute; inset: 0; width: 1280px; height: 720px;
+      opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
+    }
+    .slide.active { opacity: 1; pointer-events: auto; }
+    body.capture-mode .slide-stage { box-shadow: none; transform: none !important; }
+    body.capture-mode .controls, body.capture-mode .notes-drawer { display: none !important; }
+    @media print {
+      @page { size: 1280px 720px; margin: 0; }
+      html, body { background: #fff; overflow: visible; height: auto; width: auto; }
+      .deck-viewport { display: block; width: auto; height: auto; }
+      .slide-stage { width: auto; height: auto; box-shadow: none; transform: none !important; }
+      .slide { position: relative; opacity: 1 !important; page-break-after: always; }
+      .controls, .notes-drawer { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <div id="stage" class="slide-stage">
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 1 — HERO COVER (POLARITY: DARK)                              -->
+      <!-- Auto-matched: hero_cover | Keynote Obsidian × Terracotta           -->
+      <!-- ================================================================== -->
+      <section class="slide active bg-obsidian text-white" data-notes="Good afternoon everyone. Today I'm presenting Attention Is All You Need by Vaswani et al., published at NeurIPS 2017. This paper introduced the Transformer, replacing recurrence and convolution entirely with self-attention.">
+        <img src="assets/cover_hero.png" alt="Abstract glass prisms" class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(9,13,22,0.93) 0%, rgba(9,13,22,0.78) 44%, rgba(9,13,22,0.16) 78%, rgba(9,13,22,0.06) 100%);"></div>
+
+        <div class="relative z-10 h-full px-16 py-12 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-medium tracking-[0.22em] uppercase text-accent-soft">NeurIPS 2017 &nbsp;/&nbsp; Oral Defense</span>
+            <span class="font-mono text-[11px] tracking-[0.14em] text-slate-300/80">arXiv:1706.03762v7</span>
+          </div>
+
+          <div class="max-w-[680px] -mt-4">
+            <h1 class="font-serif text-[96px] leading-[0.94] tracking-[-0.02em] font-normal text-[#FAF8F5]">
+              Attention Is<br />
+              <span class="italic text-accent-soft">All You Need</span>
+            </h1>
+            <div class="mt-8 flex items-center gap-5">
+              <span class="w-12 h-[2px] bg-accent shrink-0"></span>
+              <p class="text-[17px] leading-[1.5] font-light text-slate-300">
+                Constant-path sequence transduction without recurrence or convolution.
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t border-white/[0.16] pt-5 flex items-end justify-between gap-10">
+            <p class="text-[12.5px] leading-[1.5] text-slate-300/90 max-w-[760px]">
+              Ashish Vaswani &nbsp;·&nbsp; Noam Shazeer &nbsp;·&nbsp; Niki Parmar &nbsp;·&nbsp; Jakob Uszkoreit &nbsp;·&nbsp; Llion Jones &nbsp;·&nbsp; Aidan N. Gomez &nbsp;·&nbsp; Łukasz Kaiser &nbsp;·&nbsp; Illia Polosukhin
+            </p>
+            <span class="font-mono text-[11px] tracking-[0.14em] text-slate-300 shrink-0">01 / 06</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 2 — 50/50 FULL-BLEED COLOR-BLOCK SPLIT (POLARITY: SPLIT)     -->
+      <!-- Auto-matched: split_contrast_5050 | ZERO rounded cards!            -->
+      <!-- ================================================================== -->
+      <section class="slide grid grid-cols-12" data-notes="Traditional RNNs serialize computation across time steps, blocking GPU parallelization. CNNs improve parallelism but still require growing path lengths to relate distant tokens. The Transformer flips the paradigm completely: every position attends directly to every other position in O(1) operations.">
+        <!-- LEFT HALF: LIGHT (THE OLD BOTTLENECK) -->
+        <div class="col-span-6 bg-paper text-ink px-14 py-12 flex flex-col justify-between">
+          <div>
+            <div class="text-[11px] font-semibold tracking-[0.2em] uppercase text-slate-500">01 &nbsp;·&nbsp; Prior Paradigms</div>
+            <h2 class="font-serif text-[52px] leading-[1.02] tracking-[-0.015em] text-ink mt-4">
+              Sequential steps<br /><span class="italic text-slate-500">block parallelism</span>
+            </h2>
+          </div>
+
+          <div class="flex flex-col gap-9 my-auto">
+            <!-- RNN unboxed row -->
+            <div class="border-t border-rule pt-6">
+              <div class="flex items-baseline justify-between mb-3">
+                <span class="text-[13px] font-semibold tracking-[0.1em] uppercase text-ink">Recurrent (RNN)</span>
+                <span class="font-mono text-[20px] font-medium text-slate-500">O(n)</span>
+              </div>
+              <svg viewBox="0 0 380 42" class="w-full h-10 mb-2">
+                <line x1="28" y1="21" x2="112" y2="21" stroke="#94A3B8" stroke-width="1.6" />
+                <line x1="128" y1="21" x2="212" y2="21" stroke="#94A3B8" stroke-width="1.6" />
+                <line x1="228" y1="21" x2="312" y2="21" stroke="#94A3B8" stroke-width="1.6" />
+                <circle cx="20" cy="21" r="8" fill="#F4F2EC" stroke="#475569" stroke-width="1.8" />
+                <circle cx="120" cy="21" r="8" fill="#F4F2EC" stroke="#475569" stroke-width="1.8" />
+                <circle cx="220" cy="21" r="8" fill="#F4F2EC" stroke="#475569" stroke-width="1.8" />
+                <circle cx="320" cy="21" r="8" fill="#F4F2EC" stroke="#475569" stroke-width="1.8" />
+                <text x="355" y="25" font-family="JetBrains Mono" font-size="11" fill="#64748B">hₜ</text>
+              </svg>
+              <p class="text-[13.5px] leading-[1.55] text-slate-600">
+                Hidden state <span class="font-mono text-[12px] text-ink">hₜ = f(hₜ₋₁, xₜ)</span> forces strict step-by-step execution across the entire sequence.
+              </p>
+            </div>
+
+            <!-- CNN unboxed row -->
+            <div class="border-t border-rule pt-6">
+              <div class="flex items-baseline justify-between mb-3">
+                <span class="text-[13px] font-semibold tracking-[0.1em] uppercase text-ink">Convolutional (CNN)</span>
+                <span class="font-mono text-[20px] font-medium text-slate-500">O(logₖ(n))</span>
+              </div>
+              <svg viewBox="0 0 380 46" class="w-full h-11 mb-2">
+                <line x1="170" y1="8" x2="80" y2="25" stroke="#94A3B8" stroke-width="1.4" />
+                <line x1="170" y1="8" x2="260" y2="25" stroke="#94A3B8" stroke-width="1.4" />
+                <line x1="80" y1="25" x2="30" y2="40" stroke="#94A3B8" stroke-width="1.4" />
+                <line x1="80" y1="25" x2="130" y2="40" stroke="#94A3B8" stroke-width="1.4" />
+                <line x1="260" y1="25" x2="210" y2="40" stroke="#94A3B8" stroke-width="1.4" />
+                <line x1="260" y1="25" x2="310" y2="40" stroke="#94A3B8" stroke-width="1.4" />
+                <circle cx="170" cy="8" r="5" fill="#0D111A" />
+                <circle cx="80" cy="25" r="4.5" fill="#F4F2EC" stroke="#475569" stroke-width="1.5" />
+                <circle cx="260" cy="25" r="4.5" fill="#F4F2EC" stroke="#475569" stroke-width="1.5" />
+                <circle cx="30" cy="40" r="4" fill="#F4F2EC" stroke="#475569" stroke-width="1.5" />
+                <circle cx="130" cy="40" r="4" fill="#F4F2EC" stroke="#475569" stroke-width="1.5" />
+                <circle cx="210" cy="40" r="4" fill="#F4F2EC" stroke="#475569" stroke-width="1.5" />
+                <circle cx="310" cy="40" r="4" fill="#F4F2EC" stroke="#475569" stroke-width="1.5" />
+              </svg>
+              <p class="text-[13.5px] leading-[1.55] text-slate-600">
+                Relating distant tokens still grows with distance — linearly (ByteNet) or logarithmically (ConvS2S).
+              </p>
+            </div>
+          </div>
+
+          <div class="text-[11px] text-slate-500">Attention Is All You Need</div>
+        </div>
+
+        <!-- RIGHT HALF: DEEP OBSIDIAN (THE TRANSFORMER BREAKTHROUGH) -->
+        <div class="col-span-6 bg-obsidian text-white px-14 py-12 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute left-0 top-0 bottom-0 w-[3px] bg-accent"></div>
+          <div class="absolute -right-24 top-1/3 w-96 h-96 rounded-full bg-accent/15 blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-accent-soft">The Transformer Shift</span>
+            <span class="font-mono text-[11px] text-slate-400">Self-Attention Only</span>
+          </div>
+
+          <div class="relative z-10 my-auto">
+            <div class="font-serif text-[142px] leading-[0.86] tracking-[-0.03em] text-accent-soft">
+              O(1)
+            </div>
+            <div class="font-serif italic text-[36px] leading-[1.1] text-[#FAF8F5] mt-2">
+              constant path between<br />every pair of tokens
+            </div>
+
+            <!-- Glowing direct all-to-all SVG -->
+            <svg viewBox="0 0 460 110" class="w-full h-28 mt-8">
+              <path d="M 32 82 Q 115 16 198 82" fill="none" stroke="#F7A078" stroke-width="1.5" opacity="0.55" />
+              <path d="M 32 82 Q 170 -6 308 82" fill="none" stroke="#F7A078" stroke-width="1.6" opacity="0.55" />
+              <path d="M 32 82 Q 230 -24 428 82" fill="none" stroke="#E05219" stroke-width="2.6" />
+              <path d="M 130 82 Q 219 18 308 82" fill="none" stroke="#94A3B8" stroke-width="1.2" opacity="0.4" />
+              <path d="M 130 82 Q 279 4 428 82" fill="none" stroke="#F7A078" stroke-width="1.4" opacity="0.6" />
+              <path d="M 228 82 Q 328 22 428 82" fill="none" stroke="#F7A078" stroke-width="1.4" opacity="0.5" />
+              <circle cx="32" cy="82" r="9" fill="#E05219" />
+              <circle cx="130" cy="82" r="7" fill="#090D16" stroke="#F7A078" stroke-width="2" />
+              <circle cx="228" cy="82" r="7" fill="#090D16" stroke="#F7A078" stroke-width="2" />
+              <circle cx="308" cy="82" r="7" fill="#090D16" stroke="#F7A078" stroke-width="2" />
+              <circle cx="428" cy="82" r="9" fill="#E05219" />
+              <text x="32" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#94A3B8">x₁</text>
+              <text x="130" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#94A3B8">x₂</text>
+              <text x="228" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#94A3B8">x₃</text>
+              <text x="308" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#94A3B8">x₄</text>
+              <text x="428" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#94A3B8">xₙ</text>
+            </svg>
+
+            <p class="text-[14.5px] leading-[1.6] text-slate-300 mt-4 max-w-[460px]">
+              Global dependencies are computed in parallel across the full sequence — unlocking dramatic GPU speedup and superior long-range modeling.
+            </p>
+          </div>
+
+          <div class="relative z-10 flex items-center justify-end font-mono text-[11px] tracking-[0.14em] text-slate-400">
+            02 / 06
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 3 — ASYMMETRIC MAGAZINE SPREAD (POLARITY: LIGHT)             -->
+      <!-- Auto-matched: asymmetric_figure | Edge-to-edge unboxed Figure 1!   -->
+      <!-- ================================================================== -->
+      <section class="slide grid grid-cols-12 bg-paper text-ink" data-notes="Figure 1 presents the complete Transformer encoder-decoder architecture. Both stacks repeat N = 6 identical layers with d_model = 512 and feed-forward inner dimension 2048. Every sub-layer uses residual connections and layer normalization, while sinusoidal positional encodings inject sequence order.">
+        <!-- Left unboxed editorial column -->
+        <div class="col-span-6 px-14 py-12 flex flex-col justify-between relative">
+          <div>
+            <div class="flex items-center gap-3">
+              <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-accent">02 &nbsp;·&nbsp; Architecture</span>
+            </div>
+            <h2 class="font-serif text-[48px] leading-[1.03] tracking-[-0.015em] text-ink mt-4">
+              Six identical layers,<br /><span class="italic">zero recurrence</span>
+            </h2>
+          </div>
+
+          <!-- Hairline architectural spec strip (zero boxes!) -->
+          <div class="grid grid-cols-4 border-y border-rule py-5 my-4">
+            <div class="pr-4">
+              <div class="font-serif text-[34px] leading-none text-ink">6</div>
+              <div class="font-mono text-[10px] tracking-[0.08em] uppercase text-slate-500 mt-1.5">Layers (N)</div>
+            </div>
+            <div class="px-4 border-l border-rule">
+              <div class="font-serif text-[34px] leading-none text-ink">512</div>
+              <div class="font-mono text-[10px] tracking-[0.08em] uppercase text-slate-500 mt-1.5">d_model</div>
+            </div>
+            <div class="px-4 border-l border-rule">
+              <div class="font-serif text-[34px] leading-none text-ink">2048</div>
+              <div class="font-mono text-[10px] tracking-[0.08em] uppercase text-slate-500 mt-1.5">d_ff</div>
+            </div>
+            <div class="pl-4 border-l border-rule">
+              <div class="font-serif text-[34px] leading-none text-accent">8</div>
+              <div class="font-mono text-[10px] tracking-[0.08em] uppercase text-accent mt-1.5">Heads (h)</div>
+            </div>
+          </div>
+
+          <!-- Pure unboxed typographic callouts -->
+          <div class="flex flex-col gap-5 mb-2">
+            <div class="flex gap-5 items-baseline">
+              <span class="font-mono text-[11px] font-semibold text-accent shrink-0">01</span>
+              <p class="text-[14px] leading-[1.58] text-slate-700">
+                <strong class="text-ink font-semibold">Encoder &amp; decoder stacks</strong> pair multi-head self-attention with position-wise feed-forward networks, wrapped in residual + LayerNorm.
+              </p>
+            </div>
+            <div class="h-[1px] bg-rule"></div>
+            <div class="flex gap-5 items-baseline">
+              <span class="font-mono text-[11px] font-semibold text-accent shrink-0">02</span>
+              <p class="text-[14px] leading-[1.58] text-slate-700">
+                <strong class="text-ink font-semibold">Masked cross-attention</strong> lets the decoder attend to the encoder output while preventing leftward flow from future target tokens.
+              </p>
+            </div>
+            <div class="h-[1px] bg-rule"></div>
+            <div class="flex gap-5 items-baseline">
+              <span class="font-mono text-[11px] font-semibold text-accent shrink-0">03</span>
+              <p class="text-[14px] leading-[1.58] text-slate-700">
+                <strong class="text-ink font-semibold">Sinusoidal positional encodings</strong> inject absolute and relative token order directly into the bottom embeddings.
+              </p>
+            </div>
+          </div>
+
+          <div class="text-[11px] text-slate-500">Attention Is All You Need &nbsp;·&nbsp; arXiv:1706.03762</div>
+        </div>
+
+        <!-- Right full-bleed white gallery mat with untouched Figure 1 -->
+        <div class="col-span-6 bg-white border-l border-rule px-10 py-10 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[10.5px] font-mono tracking-[0.12em] uppercase text-slate-400">
+            <span>Figure 1 &nbsp;·&nbsp; Original Paper</span>
+            <span>p. 3</span>
+          </div>
+          <div class="flex-1 flex items-center justify-center min-h-0 py-4">
+            <img src="assets/paper_fig_1_p3.png" alt="Transformer Figure 1" class="max-h-[545px] w-auto object-contain" />
+          </div>
+          <div class="flex items-center justify-between border-t border-rule/70 pt-3 text-[11px] text-slate-500">
+            <span>The Transformer — Encoder–Decoder Architecture</span>
+            <span class="font-mono font-semibold text-ink">03 / 06</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 4 — DARK CINEMA EQUATION SPOTLIGHT (POLARITY: DARK)          -->
+      <!-- Auto-matched: dark_cinema_equation | Breaks light streak!          -->
+      <!-- ================================================================== -->
+      <section class="slide grid grid-cols-12 bg-obsidian text-white relative overflow-hidden" data-notes="Figure 2 zooms into multi-head attention. Scaled dot-product attention divides by root d_k to keep softmax gradients healthy. Running h = 8 heads in parallel across 64-dimensional subspaces lets the model attend jointly to syntactic and semantic relations at roughly the same compute cost as a single full head.">
+        <div class="absolute -left-24 -top-24 w-[520px] h-[520px] rounded-full bg-accent/15 blur-3xl pointer-events-none"></div>
+
+        <!-- Left luminous white plate for untouched Figure 2 -->
+        <div class="col-span-5 bg-white text-ink px-8 py-10 flex flex-col justify-between relative z-10">
+          <div class="flex items-center justify-between text-[10.5px] font-mono tracking-[0.12em] uppercase text-slate-400">
+            <span>Figure 2 &nbsp;·&nbsp; Multi-Head</span>
+            <span>p. 4</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center justify-center min-h-0 gap-3 py-2">
+            <span class="text-[14px] font-semibold tracking-tight text-ink">Multi-Head Attention</span>
+            <img src="assets/paper_fig_2_p4.png" alt="Multi-head attention Figure 2" class="max-h-[455px] w-auto object-contain" />
+          </div>
+          <div class="border-t border-rule/70 pt-3 text-[11px] text-slate-500 text-center">
+            Parallel projections into <span class="font-mono text-ink">h = 8</span> subspaces
+          </div>
+        </div>
+
+        <!-- Right monumental dark equation cinema stage -->
+        <div class="col-span-7 px-14 py-12 flex flex-col justify-between relative z-10">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-accent-soft">03 &nbsp;·&nbsp; Core Mechanism</span>
+            <span class="font-mono text-[11px] text-slate-400">Equation (1)</span>
+          </div>
+
+          <div class="my-auto">
+            <h2 class="font-serif text-[46px] leading-[1.06] text-[#FAF8F5] mb-10">
+              Scaled dot-product attention<br /><span class="italic text-accent-soft">across parallel subspaces</span>
+            </h2>
+
+            <!-- Monumental borderless equation -->
+            <div class="py-8 border-y border-white/[0.15] flex items-center justify-start gap-2 font-serif text-[38px] text-[#FAF8F5]">
+              <span>Attention(</span><span class="italic">Q, K, V</span><span>) &nbsp;= &nbsp;softmax</span>
+              <span class="inline-flex items-center mx-1">
+                <span class="text-[52px] font-light text-slate-500 -mt-1">(</span>
+                <span class="inline-flex flex-col items-center px-2 leading-tight">
+                  <span class="border-b border-accent-soft pb-1 italic text-[32px]">QKᵀ</span>
+                  <span class="pt-1 text-[26px] text-accent-soft font-mono">√dₖ</span>
+                </span>
+                <span class="text-[52px] font-light text-slate-500 -mt-1">)</span>
+              </span>
+              <span class="italic">V</span>
+            </div>
+
+            <!-- 3 razor-sharp unboxed metrics row -->
+            <div class="grid grid-cols-3 gap-8 mt-9">
+              <div>
+                <div class="font-serif text-[38px] leading-none text-accent-soft">1 / √dₖ</div>
+                <p class="text-[12.5px] leading-[1.5] text-slate-300 mt-2.5">Prevents large dot products from saturating softmax gradients.</p>
+              </div>
+              <div>
+                <div class="font-serif text-[38px] leading-none text-white">dₖ = 64</div>
+                <p class="text-[12.5px] leading-[1.5] text-slate-300 mt-2.5">Each of 8 heads projects to <span class="font-mono text-[11px] text-slate-200">d_model / h</span> dimensions.</p>
+              </div>
+              <div>
+                <div class="font-serif text-[38px] leading-none text-white">≈ 1×</div>
+                <p class="text-[12.5px] leading-[1.5] text-slate-300 mt-2.5">Total compute matches a single full-dimensionality head.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>Shared across encoder, masked decoder &amp; cross-attention</span>
+            <span class="font-mono font-semibold text-slate-300">04 / 06</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 5 — MONUMENTAL DATA WALL (POLARITY: LIGHT)                   -->
+      <!-- Auto-matched: monumental_data_wall | Giant typography, NO boxes!   -->
+      <!-- ================================================================== -->
+      <section class="slide bg-paper text-ink px-14 py-11 flex flex-col justify-between" data-notes="On WMT 2014 English-to-German, the Transformer hits 28.4 BLEU — beating all prior models including ensembles by over 2 BLEU. On English-to-French it reaches a single-model state of the art of 41.8 BLEU in just 3.5 days on 8 GPUs. Table 1 confirms the asymptotic advantage: O(1) sequential operations and O(1) maximum path length.">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-accent">04 &nbsp;·&nbsp; Quantitative Results</span>
+            <span class="font-mono text-[11px] text-slate-500">WMT 2014 Benchmarks</span>
+          </div>
+          <h2 class="font-serif text-[40px] leading-[1.06] text-ink mt-2">
+            State-of-the-art translation at a fraction of prior compute
+          </h2>
+        </div>
+
+        <!-- Edge-to-edge MONUMENTAL NUMBERS separated only by hairlines -->
+        <div class="grid grid-cols-3 border-y border-ink/20 py-7 my-2">
+          <div class="pr-8">
+            <div class="text-[10.5px] font-semibold tracking-[0.16em] uppercase text-slate-500">EN–DE Translation</div>
+            <div class="flex items-baseline gap-3 mt-1">
+              <span class="font-serif text-[108px] leading-[0.88] tracking-[-0.03em] text-accent">28.4</span>
+              <span class="font-mono text-[14px] font-semibold text-ink">BLEU</span>
+            </div>
+            <p class="text-[13px] text-slate-600 mt-3">+2.0 BLEU over every prior model, including ensembles.</p>
+          </div>
+
+          <div class="px-8 border-l border-rule">
+            <div class="text-[10.5px] font-semibold tracking-[0.16em] uppercase text-slate-500">EN–FR Translation</div>
+            <div class="flex items-baseline gap-3 mt-1">
+              <span class="font-serif text-[108px] leading-[0.88] tracking-[-0.03em] text-ink">41.8</span>
+              <span class="font-mono text-[14px] font-semibold text-slate-500">BLEU</span>
+            </div>
+            <p class="text-[13px] text-slate-600 mt-3">Single-model state of the art on WMT 2014 EN–FR.</p>
+          </div>
+
+          <div class="pl-8 border-l border-rule">
+            <div class="text-[10.5px] font-semibold tracking-[0.16em] uppercase text-slate-500">Training Time</div>
+            <div class="flex items-baseline gap-3 mt-1">
+              <span class="font-serif text-[108px] leading-[0.88] tracking-[-0.03em] text-ink">3.5<span class="text-[54px] italic text-slate-400">d</span></span>
+              <span class="font-mono text-[14px] font-semibold text-slate-500">8 GPUs</span>
+            </div>
+            <p class="text-[13px] text-slate-600 mt-3">Dramatically lower wall-clock cost than RNN/CNN baselines.</p>
+          </div>
+        </div>
+
+        <!-- Razor-sharp publication table (horizontal hairlines only, zero card chrome) -->
+        <div>
+          <div class="text-[10.5px] font-semibold tracking-[0.14em] uppercase text-slate-500 mb-2">
+            Table 1 &nbsp;·&nbsp; Layer Complexity &amp; Path Length
+          </div>
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-t-2 border-b border-ink text-[11px] font-semibold tracking-[0.1em] uppercase text-ink">
+                <th class="py-3 pr-4">Layer Type</th>
+                <th class="py-3 px-4 text-center">Complexity / Layer</th>
+                <th class="py-3 px-4 text-center">Sequential Ops</th>
+                <th class="py-3 pl-4 text-right">Max Path Length</th>
+              </tr>
+            </thead>
+            <tbody class="text-[14px] divide-y divide-rule">
+              <tr class="bg-accent/[0.08]">
+                <td class="py-3.5 pr-4 font-semibold text-ink">
+                  <span class="inline-block w-2 h-2 rounded-full bg-accent mr-2.5"></span>Self-Attention
+                </td>
+                <td class="py-3.5 px-4 text-center font-mono font-semibold text-ink">O(n² · d)</td>
+                <td class="py-3.5 px-4 text-center font-mono font-bold text-accent">O(1)</td>
+                <td class="py-3.5 pl-4 text-right font-mono font-bold text-accent">O(1)</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 text-slate-700 pl-5">Recurrent</td>
+                <td class="py-3 px-4 text-center font-mono text-slate-500">O(n · d²)</td>
+                <td class="py-3 px-4 text-center font-mono text-slate-500">O(n)</td>
+                <td class="py-3 pl-4 text-right font-mono text-slate-500">O(n)</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 text-slate-700 pl-5">Convolutional</td>
+                <td class="py-3 px-4 text-center font-mono text-slate-500">O(k · n · d²)</td>
+                <td class="py-3 px-4 text-center font-mono text-slate-600">O(1)</td>
+                <td class="py-3 pl-4 text-right font-mono text-slate-500">O(logₖ(n))</td>
+              </tr>
+              <tr class="border-b-2 border-ink">
+                <td class="py-3 pr-4 text-slate-700 pl-5">Self-Attention (restricted)</td>
+                <td class="py-3 px-4 text-center font-mono text-slate-500">O(r · n · d)</td>
+                <td class="py-3 px-4 text-center font-mono text-slate-600">O(1)</td>
+                <td class="py-3 pl-4 text-right font-mono text-slate-500">O(n / r)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2">
+          <span>Attention Is All You Need &nbsp;·&nbsp; arXiv:1706.03762</span>
+          <span class="font-mono font-semibold text-ink">05 / 06</span>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SLIDE 6 — HERO CLOSING & Q&A MONOLITH (POLARITY: DARK)             -->
+      <!-- Auto-matched: hero_closing | ZERO boxed cards!                     -->
+      <!-- ================================================================== -->
+      <section class="slide bg-obsidian text-white" data-notes="To wrap up: the Transformer proves that attention alone is sufficient for sequence transduction, delivering constant sequential paths, state-of-the-art translation quality, and faster training. Thank you — I'm happy to take questions.">
+        <img src="assets/closing_hero.png" alt="Frosted glass arc" class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(9,13,22,0.92) 0%, rgba(9,13,22,0.74) 56%, rgba(9,13,22,0.30) 100%);"></div>
+
+        <div class="relative z-10 h-full px-16 py-12 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-accent-soft">Key Takeaways</span>
+            <h2 class="font-serif text-[52px] leading-[1.03] text-[#FAF8F5] mt-3 max-w-[820px]">
+              Attention alone is <span class="italic text-accent-soft">sufficient</span>
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-12 gap-12 items-center my-auto">
+            <!-- Unboxed hairline list -->
+            <div class="col-span-7 flex flex-col divide-y divide-white/[0.14] border-y border-white/[0.14]">
+              <div class="py-5 flex items-baseline gap-6">
+                <span class="font-mono text-[12px] text-accent-soft shrink-0">01</span>
+                <p class="text-[17px] leading-[1.45] text-slate-100">Replaces recurrence and convolution entirely with pure self-attention.</p>
+              </div>
+              <div class="py-5 flex items-baseline gap-6">
+                <span class="font-mono text-[12px] text-accent-soft shrink-0">02</span>
+                <p class="text-[17px] leading-[1.45] text-slate-100">Delivers <span class="font-mono text-accent-soft">O(1)</span> sequential operations and <span class="font-mono text-accent-soft">O(1)</span> maximum path length.</p>
+              </div>
+              <div class="py-5 flex items-baseline gap-6">
+                <span class="font-mono text-[12px] text-accent-soft shrink-0">03</span>
+                <p class="text-[17px] leading-[1.45] text-slate-100">Achieves stronger WMT translation quality in significantly less training time.</p>
+              </div>
+              <div class="py-5 flex items-baseline gap-6">
+                <span class="font-mono text-[12px] text-accent-soft shrink-0">04</span>
+                <p class="text-[17px] leading-[1.45] text-slate-100">Attention heads naturally specialize in distinct syntactic and semantic tasks.</p>
+              </div>
+            </div>
+
+            <!-- Monumental Q&A -->
+            <div class="col-span-5 flex flex-col items-center justify-center text-center pl-6">
+              <div class="font-serif text-[128px] leading-none tracking-[-0.02em] text-[#FAF8F5]">
+                Q<span class="italic text-accent">&amp;</span>A
+              </div>
+              <div class="w-14 h-[2px] bg-accent my-6"></div>
+              <p class="text-[13px] tracking-[0.08em] uppercase text-slate-300">Questions &amp; Discussion</p>
+              <p class="font-mono text-[11px] text-slate-400 mt-2">arXiv:1706.03762v7 &nbsp;·&nbsp; NeurIPS 2017</p>
+            </div>
+          </div>
+
+          <div class="border-t border-white/[0.14] pt-4 flex items-center justify-between text-[11px] text-slate-400">
+            <span>DeckLoom &nbsp;·&nbsp; Auto-Matched Direction: Keynote Obsidian × Terracotta</span>
+            <span class="font-mono font-semibold text-slate-300">06 / 06</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Floating Interactive Controls -->
+  <div class="controls fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-2 rounded-full bg-slate-900/85 border border-white/15 text-slate-200 backdrop-blur-md shadow-2xl text-[12px]">
+    <button id="prevBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition">←</button>
+    <span id="counter" class="font-mono text-[11.5px] min-w-[46px] text-center">1 / 6</span>
+    <button id="nextBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition">→</button>
+    <span class="h-3.5 w-[1px] bg-white/20"></span>
+    <button id="notesBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition">Notes</button>
+    <button onclick="window.print()" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition">PDF</button>
+  </div>
+
+  <div id="notesDrawer" class="notes-drawer hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-40 w-[680px] max-w-[90vw] p-4 rounded-xl bg-slate-900/95 border border-white/15 text-slate-200 text-[13px] leading-[1.55] shadow-2xl backdrop-blur-md">
+    <div class="text-[10px] font-semibold tracking-[0.14em] uppercase text-accent-soft mb-1.5">Speaker Notes</div>
+    <p id="notesText"></p>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const stage = document.getElementById('stage');
+    const counter = document.getElementById('counter');
+    const notesDrawer = document.getElementById('notesDrawer');
+    const notesText = document.getElementById('notesText');
+    const params = new URLSearchParams(window.location.search);
+    const captureSlide = params.get('slide');
+    let current = 0;
+
+    function fitStage() {
+      if (captureSlide) return;
+      const sx = (window.innerWidth - 36) / 1280;
+      const sy = (window.innerHeight - 36) / 720;
+      stage.style.transform = `scale(${Math.max(0.25, Math.min(sx, sy, 1.35))})`;
+    }
+    function showSlide(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((el, i) => el.classList.toggle('active', i === current));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      notesText.textContent = slides[current].dataset.notes || '';
+    }
+    if (captureSlide) {
+      document.body.classList.add('capture-mode');
+      showSlide(parseInt(captureSlide, 10) - 1);
+    } else {
+      showSlide(0);
+      fitStage();
+      window.addEventListener('resize', fitStage);
+      document.getElementById('prevBtn').addEventListener('click', () => showSlide(current - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => showSlide(current + 1));
+      document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('hidden'));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') showSlide(current + 1);
+        if (e.key === 'ArrowLeft') showSlide(current - 1);
+        if (e.key.toLowerCase() === 'n') notesDrawer.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body>
+</html>
