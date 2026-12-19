@@ -37,6 +37,7 @@ from .gemini_client import GeminiService
 from .hybrid_composer import generate_hybrid_layered_slide
 from .markdown_compiler import parse_structured_ppt_markdown as parse_structured_ppt_markdown_v2
 from .notes_exporter import export_teleprompter_markdown, inject_speaker_notes_to_pptx
+from .native_editorial_pptx import export_native_editorial_pptx
 from .native_restyle import (
     audit_native_pptx,
     build_native_svg_prompt,
@@ -127,6 +128,12 @@ def is_slide_exportable(slide: SlideCard, mode: str, id_set: Optional[set[str]] 
     has_img = bool(slide.generated_image_path and Path(slide.generated_image_path).exists())
     if mode in ("poster_layer_pptx", "image_pptx", "pdf"):
         return has_img
+    if mode == "native_editorial_pptx":
+        return bool(
+            (slide.title or "").strip()
+            or (slide.content or "").strip()
+            or (slide.asset_paths and any(Path(p).exists() for p in slide.asset_paths if p))
+        )
     if mode == "native_restyle_pptx":
         return bool(
             has_img
@@ -1928,7 +1935,7 @@ class PPTWorkflowEngine:
         self,
         project_id: str,
         *,
-        mode: Literal["editable_pptx", "native_layered_pptx", "native_restyle_pptx", "poster_layer_pptx", "reconstruct_pptx", "template_pptx", "image_pptx", "pdf", "delivery_pack"] = "editable_pptx",
+        mode: Literal["native_editorial_pptx", "editable_pptx", "native_layered_pptx", "native_restyle_pptx", "poster_layer_pptx", "reconstruct_pptx", "template_pptx", "image_pptx", "pdf", "delivery_pack"] = "editable_pptx",
         page_ids: Optional[Sequence[str]] = None,
         use_ai_inpaint: bool = True,
         progress_cb: Optional[Callable[[int, int, str], None]] = None,
@@ -1956,6 +1963,25 @@ class PPTWorkflowEngine:
                 if lp.exists():
                     inject_brand_logo_to_pptx(pptx_file, lp, position=brand_kit.logo_position)
             return pptx_file
+
+        if mode == "native_editorial_pptx":
+            # 100% pure native python-pptx Swiss Editorial export: zero raster text, zero OCR, instant.
+            out_path = exports_dir / f"{safe_title}_native_editorial_{ts}.pptx"
+            if progress_cb:
+                progress_cb(0, len(ready_slides), "Rendering pure native Swiss Editorial PPTX…")
+            font_name = brand_font or ("Arial" if project.options.language == "en" else "微软雅黑")
+            export_native_editorial_pptx(
+                ready_slides,
+                out_path,
+                deck_title=project.name,
+                palette=project.options.color_palette,
+                font_name=font_name,
+                aspect_ratio=project.options.aspect_ratio,
+            )
+            _stamp_logo_if_configured(out_path)
+            if progress_cb:
+                progress_cb(len(ready_slides), len(ready_slides), f"Exported pure native PPTX ({out_path.name})")
+            return out_path
 
         if mode == "native_restyle_pptx":
             # 100% native editable re-layout: every element is a real DrawingML shape / textbox.

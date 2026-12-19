@@ -184,7 +184,7 @@ class PatchOcrFlagsReq(BaseModel):
 
 
 class ExportReq(BaseModel):
-    mode: Literal["editable_pptx", "native_layered_pptx", "native_restyle_pptx", "poster_layer_pptx", "reconstruct_pptx", "template_pptx", "image_pptx", "pdf", "delivery_pack"] = "native_layered_pptx"
+    mode: Literal["native_editorial_pptx", "editable_pptx", "native_layered_pptx", "native_restyle_pptx", "poster_layer_pptx", "reconstruct_pptx", "template_pptx", "image_pptx", "pdf", "delivery_pack"] = "native_layered_pptx"
     page_ids: Optional[list[str]] = None
     use_ai_inpaint: bool = False
 
