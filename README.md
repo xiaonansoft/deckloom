@@ -6,7 +6,23 @@ Most AI presentation tools trap your slides inside static images or proprietary 
 
 ---
 
-## Before → After Showcase (Real English PDF Input)
+## ArXiv Paper → Defense Deck Showcase (`arXiv:1706.03762` · *Attention Is All You Need*)
+
+Generated automatically from a single ArXiv ID (`deckloom paper 1706.03762`) — authentic paper figures extracted at 200 DPI, Swiss Editorial styling, native vector SVG tables, and zero dummy QR boxes.
+
+| Cover | Transformer Architecture (Real Figure 1) |
+| :---: | :---: |
+| ![Cover](docs/assets/arxiv_transformer_cover.jpg) | ![Architecture](docs/assets/arxiv_transformer_architecture.jpg) |
+
+| Multi-Head Attention (Real Figure 2) | Headline Results & Table 1 (100% Vector SVG) |
+| :---: | :---: |
+| ![Multi-Head](docs/assets/arxiv_transformer_multihead.jpg) | ![Results SVG](docs/assets/arxiv_transformer_results_svg.jpg) |
+
+![Closing & Q&A (100% Vector SVG)](docs/assets/arxiv_transformer_qa_svg.jpg)
+
+---
+
+## Before → After Showcase (Legacy English PDF Redesign)
 
 | Cover Redesign | Two-Pass Chart PhotoRestore | Executive Roadmap Table |
 | :---: | :---: | :---: |
