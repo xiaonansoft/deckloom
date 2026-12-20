@@ -381,3 +381,108 @@ def apply_vlm_judge_to_report(
         with log_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(asdict(report), ensure_ascii=False) + "\n")
     return report
+
+
+def call_vlm_pairwise_judge(
+    path_a: Path,
+    path_b: Path,
+    *,
+    slide_index: int = 1,
+    deck_context: str = "executive presentation",
+    api_key: Optional[str] = None,
+    base_url: str = "https://ark.cn-beijing.volces.com/api/v3",
+    model: str = "doubao-seed-2-1-pro-260915",
+    timeout_s: int = 30,
+    max_retries: int = 2,
+    randomize_order: bool = True,
+) -> dict:
+    """Blind A/B pairwise VLM judge for hill-climbing slide polish (keep wins, revert regressions)."""
+    import random
+
+    key = api_key or os.environ.get("ARK_API_KEY", "")
+    if not key:
+        raise RuntimeError("Missing ARK_API_KEY for VLM pairwise judge.")
+
+    swapped = bool(randomize_order and random.random() < 0.5)
+    first_path, second_path = (path_b, path_a) if swapped else (path_a, path_b)
+
+    b64_1 = _encode_image_for_vlm(first_path)
+    b64_2 = _encode_image_for_vlm(second_path)
+    prompt = (
+        f"You are a ruthless senior creative director (Apple Keynote / Stripe Press / Monocle level). "
+        f"Compare Option A and Option B for Slide {slide_index} of {deck_context}. "
+        "Judge strictly on visual tension, anti-template editorial restraint, typography scale contrast, "
+        "baseline alignment, copy conciseness, and hierarchy.\n"
+        "Respond with STRICT JSON ONLY (no markdown fences):\n"
+        "{\n"
+        '  "winner": "A" or "B",\n'
+        '  "score_A": 0-10,\n'
+        '  "score_B": 0-10,\n'
+        '  "why_winner_beats_loser": "1-2 concise sentences",\n'
+        '  "push_winner_higher": ["concrete polish 1", "concrete polish 2"]\n'
+        "}"
+    )
+    payload = json.dumps({
+        "model": model,
+        "temperature": 0.1,
+        "max_tokens": 500,
+        "thinking": {"type": "disabled"},
+        "messages": [{
+            "role": "user",
+            "content": [
+                {"type": "text", "text": prompt},
+                {"type": "text", "text": "OPTION A:"},
+                {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64_1}"}},
+                {"type": "text", "text": "OPTION B:"},
+                {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64_2}"}},
+            ],
+        }],
+    }).encode("utf-8")
+
+    last_err: Optional[Exception] = None
+    data = None
+    for attempt in range(max_retries + 1):
+        req = urllib.request.Request(
+            f"{base_url.rstrip('/')}/chat/completions",
+            data=payload,
+            headers={
+                "Authorization": f"Bearer {key}",
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            break
+        except Exception as exc:
+            last_err = exc
+            if attempt < max_retries:
+                time.sleep(1.0)
+    if data is None:
+        raise RuntimeError(f"VLM pairwise judge failed after {max_retries + 1} attempts: {last_err}")
+
+    raw = data["choices"][0]["message"]["content"].strip()
+    raw = re.sub(r"^```(?:json)?\s*", "", raw)
+    raw = re.sub(r"\s*```$", "", raw)
+    parsed = json.loads(raw)
+
+    raw_win = str(parsed.get("winner", "A")).strip().upper()
+    s1 = float(parsed.get("score_A", 0))
+    s2 = float(parsed.get("score_B", 0))
+    if swapped:
+        winner_logical = "B" if raw_win == "A" else "A"
+        score_a, score_b = s2, s1
+    else:
+        winner_logical = "A" if raw_win == "A" else "B"
+        score_a, score_b = s1, s2
+
+    return {
+        "winner": winner_logical,
+        "winner_path": str(path_a if winner_logical == "A" else path_b),
+        "score_a": round(score_a, 2),
+        "score_b": round(score_b, 2),
+        "swapped_for_blindness": swapped,
+        "why": str(parsed.get("why_winner_beats_loser", "")).strip(),
+        "polish": [str(x) for x in (parsed.get("push_winner_higher") or []) if str(x).strip()],
+    }

@@ -11,19 +11,34 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from ppt_engine.visual_critic import apply_vlm_judge_to_report, run_visual_iteration  # noqa: E402
+from ppt_engine.visual_critic import (  # noqa: E402
+    apply_vlm_judge_to_report,
+    call_vlm_pairwise_judge,
+    run_visual_iteration,
+)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Render & audit a DeckLoom HTML deck via headless Chrome (+ optional VLM judge).")
-    parser.add_argument("html_path", type=Path, help="Path to presentation index.html")
+    parser.add_argument("html_path", type=Path, nargs="?", help="Path to presentation index.html")
     parser.add_argument("--out", type=Path, default=Path("/tmp/deckloom_visual_audit"), help="Screenshot output directory")
     parser.add_argument("--log", type=Path, default=ROOT / "data" / "visual_audit_history.jsonl", help="Append-only JSONL history log")
     parser.add_argument("--vlm-judge", action="store_true", help="Run Volcengine VLM binary Checklist Rubric judge on each slide")
     parser.add_argument("--domain", default="keynote_obsidian", help="Style matcher domain rubric id")
+    parser.add_argument("--compare", nargs=2, type=Path, metavar=("IMG_A", "IMG_B"), help="Blind randomized A/B pairwise comparison of two slide PNGs")
+    parser.add_argument("--slide", type=int, default=1, help="Slide number context for --compare")
     args = parser.parse_args()
 
-    if not args.html_path.exists():
+    if args.compare:
+        img_a, img_b = args.compare
+        res = call_vlm_pairwise_judge(img_a, img_b, slide_index=args.slide)
+        print(f"[BLIND A/B Slide {args.slide}] WINNER={res['winner']} ({res['winner_path']}) | score_a={res['score_a']} | score_b={res['score_b']} | swapped={res['swapped_for_blindness']}")
+        print(f"  WHY:    {res['why']}")
+        if res["polish"]:
+            print(f"  POLISH: {res['polish']}")
+        return 0
+
+    if not args.html_path or not args.html_path.exists():
         print(f"ERROR: file not found: {args.html_path}", file=sys.stderr)
         return 2
 

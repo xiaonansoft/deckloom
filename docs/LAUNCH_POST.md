@@ -1,69 +1,50 @@
-# DeckLoom Launch Post Drafts
-
-> Record a short **20–30 second GIF / screen recording** before posting:
-> Left side: messy PDF or static AI slide image → Right side: opening the exported `.pptx` in PowerPoint and double-clicking text/tables/cards to edit them live.
-
----
+# DeckLoom Launch Drafts (Anti-AI-Slop Slide Engine & Agent Skill)
 
 ## 1. Hacker News (`Show HN`)
 
-**Title:**
-`Show HN: DeckLoom – Open-source tool to turn PDFs & AI slides into editable PPTX`
+**Title:** `Show HN: DeckLoom – Anti-AI-slop slide engine with a blind VLM critic and rollback`
 
 **Body:**
-Hi HN,
-
-I kept running into the same frustration with AI presentation tools: they generate nice-looking slides, but when you export to PowerPoint you get flat images or broken layouts that you can't actually edit before a meeting.
-
-I built **DeckLoom** (MIT, self-hostable, BYOK) to bridge that last mile:
-
-- **Editable PPTX reconstruction**: uses OCR + pixel geometry analysis + seamless text erasure to rebuild slides with native `python-pptx` AutoShapes, tables, and multi-color text boxes.
-- **Two-pass PDF redesign (`PhotoRestore`)**: extracts real photos, charts, and logos from outdated PDF decks, redesigns the layout, and restores the crisp original assets verbatim.
-- **1-to-1 Markdown compiler**: paste structured Markdown with tables and speaker notes to generate predictable decks.
-- **Pluggable BYOK engines**: works with Volcengine Ark / BytePlus ModelArk (OpenAI-compatible, very cheap per deck) or Google Gemini.
-
-Repo: `https://github.com/xiaonansoft/deckloom`
-
-Would love feedback on the `.pptx` reconstruction quality, edge cases with complex tables, and which source formats (`NotebookLM`, `HTML`, `Notion`, etc.) would be most useful next.
+> I got tired of AI-generated slides looking like the same generic SaaS template (beige canvas, rounded white cards, drop shadows, bloated bullets).
+>
+> So I built **DeckLoom** (MIT): an open-source slide engine & Agent Skill (`SKILL.md`) that:
+> 1. **Auto-matches art direction** based on domain (`Keynote Obsidian × Terracotta` for AI/ML papers, `Editorial Ivory × Forest` for biomed, `Swiss Concrete × Cobalt` for board decks, `Kinetic Studio` for launches).
+> 2. **Enforces non-repeating polarity rhythm** (`dark → split → light → dark → light → dark`) — zero rounded SaaS card soup.
+> 3. **Preserves original PDF figures untouched** at 200 DPI instead of redrawing them into garbled AI images.
+> 4. **Runs a real blind A/B hill-climbing loop** using headless Chrome 2× Retina screenshots and a randomized pairwise VLM critic: keep edits that genuinely win, automatically revert edits that add visual noise.
+>
+> In our test on *Attention Is All You Need* (`arXiv:1706.03762`):
+> - Slide 2 climbed `7.0 → 8.2 → 9.1`
+> - Slide 5 climbed `6.0 → 8.2 → 9.1`
+> - Slide 4 **dropped** `9.0 → 8.0` after adding an unnecessary accent dot — and the blind judge caught it and reverted cleanly.
+>
+> Repo (with side-by-side v1→v2→v3 images + installable `SKILL.md`): https://github.com/xiaonansoft/deckloom
 
 ---
 
-## 2. Reddit (`r/powerpoint`, `r/OpenSource`, `r/selfhosted`)
+## 2. X / Twitter Thread
 
-**Title:**
-`I open-sourced a local-first tool that turns old PDFs and AI slide images into editable PowerPoint (.pptx)`
-
-**Body:**
-Like a lot of people here, I've tried generating decks with AI tools, only to spend an hour fixing uneditable images or misaligned exports in PowerPoint.
-
-I just open-sourced **DeckLoom** (MIT license, runs locally with your own API key):
-- Converts PDFs, Word docs, Markdown, or topics into native editable `.pptx` (shapes, tables, text boxes, speaker notes)
-- Redesigns ugly PDFs while preserving original photos/charts/logos instead of hallucinating new ones
-- Includes a React web UI + CLI (`deckloom pipeline ...`)
-
-GitHub: `https://github.com/xiaonansoft/deckloom`
-
-Happy to hear any brutal feedback—especially if you throw messy real-world PDFs at it.
+**Post 1 (Attach `docs/assets/evolution_v1_v2_v3_slide_2.png` + `slide_4.png`):**
+> I got tired of AI slides screaming "generic SaaS template."
+>
+> So I built an open-source Anti-AI-Slop slide engine & Agent Skill that critiques and rolls back its own ugly edits.
+>
+> On *Attention Is All You Need*:
+> - Slide 2: `7.0 → 9.1`
+> - Slide 4: caught an extra orange dot (`9.0 → 8.0`) & auto-reverted it
+> - Slide 5: `6.0 → 9.1`
+>
+> MIT licensed: https://github.com/xiaonansoft/deckloom
 
 ---
 
-## 3. X / Twitter Thread
+## 3. Reddit (`r/MachineLearning` / `r/LocalLLaMA` / `r/ClaudeAI`)
 
-**Tweet 1:**
-Most AI slide tools trap you in flat images you can't edit in PowerPoint.
+**Title:** `I built an open-source "Anti-AI-Slop" slide skill that uses a blind A/B visual critic to keep wins and revert noisy edits`
 
-So I open-sourced **DeckLoom** — turn PDFs, Markdown, or AI slide images into *truly editable* `.pptx` decks with native shapes, tables & speaker notes.
-
-MIT license. Self-hostable. BYOK.
-
-[Attach 25s before/after screen recording]
-
-**Tweet 2:**
-What's inside:
-• Reverse-engineered native PowerPoint reconstruction (`python-pptx`)
-• Two-pass PDF redesign that restores real photos & charts verbatim
-• Brand Kits & Style Cloning from a reference deck
-• CLI + React Web UI
-• Works with BytePlus/Volcengine Ark or Google Gemini
-
-Repo: `https://github.com/xiaonansoft/deckloom`
+**Body:**
+> Most paper-to-slide tools either bake garbled text into raster images or dump bullets into identical rounded white cards.
+>
+> DeckLoom pairs an autonomous style matcher (`ppt_engine/style_matcher.py`), untouched 200 DPI figure extraction from arXiv PDFs, HTML/Tailwind full-bleed editorial layouts, and a headless Chrome + blind randomized A/B VLM critic (`ppt_engine/visual_critic.py`).
+>
+> You can install it as an Agent Skill (`skills/anti-slop-slides/SKILL.md`) or run the Python CLI directly. Includes a complete 6-slide *Attention Is All You Need* example and v1→v2→v3 visual evolution proof in the README: https://github.com/xiaonansoft/deckloom
