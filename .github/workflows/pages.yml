@@ -38,6 +38,7 @@ jobs:
           cp -r examples/domain_finance_cobalt _site/examples/
           cp -r examples/domain_biomed_forest _site/examples/
           cp -r examples/linkedin_carousel_anti_slop _site/examples/
+          cp -r examples/svgdiagram_demo _site/examples/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

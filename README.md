@@ -52,6 +52,13 @@ Zero manual template picking — `ppt_engine/style_matcher.py` inspects your dec
 ### Product Launch / Keynote → `Kinetic Studio × Vermilion`
 ![iPhone 2007 Keynote](docs/assets/domain_launch_kinetic.png)
 
+### Deterministic Architecture Diagrams (`DeckLoom × svgdiagram`)
+One JSON spec rendered locally in `<1s` with zero API keys (36 KB SVG, embedded WOFF2 fonts & real brand logos):
+
+| Dark Obsidian | Light Paper (Polarity Flipped) |
+|---|---|
+| ![DeckLoom x svgdiagram Dark](docs/assets/svgdiagram_deckloom_dark.png) | ![DeckLoom x svgdiagram Light](docs/assets/svgdiagram_deckloom_light.png) |
+
 ### Finance / Board Review → `Swiss Concrete × Electric Cobalt`
 ![Q4 2026 Board Review](docs/assets/domain_finance_cobalt.png)
 
