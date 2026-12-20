@@ -64,6 +64,8 @@ ART_DIRECTIONS: dict[ArtDirectionId, ArtDirection] = {
             "deep learning", "benchmark", "gpu", "algorithm", "architecture",
             "robotics", "reinforcement", "inference", "training", "token",
             "ai", "machine learning", "computer vision", "nlp", "bleu", "arxiv",
+            "技术分享", "架构", "算法", "大模型", "人工智能", "深度学习", "神经网络",
+            "工程", "性能优化", "系统设计", "开源", "后端", "前端", "微调", "推理", "论文",
         ),
         bg_dark="#090D16",
         bg_light="#F4F2EC",
@@ -89,6 +91,8 @@ ART_DIRECTIONS: dict[ArtDirectionId, ArtDirection] = {
             "clinical", "protein", "gene", "cell", "patient", "biology", "medicine",
             "climate", "ecology", "molecule", "drug", "rna", "dna", "biomed",
             "sustainability", "carbon", "vaccine", "neuroscience", "imaging",
+            "论文答辩", "临床", "实验", "生物", "医学", "基因", "细胞", "药物",
+            "环境", "气候", "研究", "课题", "开题", "毕业设计", "答辩",
         ),
         bg_dark="#0E1F1A",
         bg_light="#FAF8F3",
@@ -114,6 +118,8 @@ ART_DIRECTIONS: dict[ArtDirectionId, ArtDirection] = {
             "revenue", "ebitda", "margin", "quarter", "q1", "q2", "q3", "q4",
             "forecast", "market", "arr", "saas", "board", "financial", "growth",
             "strategy", "valuation", "kpi", "budget", "enterprise", "roi",
+            "工作汇报", "汇报", "复盘", "季度", "年度", "月报", "周报", "述职",
+            "营收", "增长", "指标", "预算", "财报", "战略", "运营", "成本", "业绩",
         ),
         bg_dark="#0B132B",
         bg_light="#F2F3F5",
@@ -138,6 +144,8 @@ ART_DIRECTIONS: dict[ArtDirectionId, ArtDirection] = {
         domain_keywords=(
             "launch", "product", "brand", "seed", "series a", "pitch", "startup",
             "vision", "future", "design", "creative", "campaign", "story", "demo",
+            "方案提案", "方案", "提案", "客户", "合作", "发布", "路演", "产品规划",
+            "品牌", "营销", "创意", "商业计划", "项目计划", "报价", "竞标",
         ),
         bg_dark="#111111",
         bg_light="#FBFBF9",
@@ -166,6 +174,12 @@ class MatchReport:
     slide_plan: list[dict[str, str]] = field(default_factory=list)
 
 
+def _match_kw(kw: str, corpus: str) -> bool:
+    if any("\u4e00" <= ch <= "\u9fff" for ch in kw):
+        return kw in corpus
+    return bool(re.search(rf"\b{re.escape(kw)}\b", corpus))
+
+
 def match_art_direction(
     title: str,
     text_sample: str,
@@ -177,7 +191,7 @@ def match_art_direction(
     scores: dict[str, int] = {}
     hits: dict[str, list[str]] = {}
     for did, ad in ART_DIRECTIONS.items():
-        matched = [kw for kw in ad.domain_keywords if re.search(rf"\b{re.escape(kw)}\b", corpus)]
+        matched = [kw for kw in ad.domain_keywords if _match_kw(kw, corpus)]
         scores[did] = len(matched)
         hits[did] = matched[:5]
 
