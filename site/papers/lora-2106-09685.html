@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoRA: Low-Rank Adaptation of Large Language Models — DeckLoom Editorial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #090D16;
+      --bg-light: #F4F2EC;
+      --ink: #0D111A;
+      --muted: #5A6475;
+      --accent: #E05219;
+      --accent-soft: #F7A078;
+      --rule: #D8D3C8;
+    }
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    html, body { margin: 0; padding: 0; background: #05070C; overflow: hidden; height: 100vh; width: 100vw; font-family: "Inter", system-ui, sans-serif; }
+    .font-display { font-family: "Instrument Serif", Georgia, serif; }
+    .font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    .deck-viewport { display: flex; align-items: center; justify-content: center; width: 100vw; height: 100vh; }
+    .slide-stage { position: relative; width: 1280px; height: 720px; flex-shrink: 0; transform-origin: center center; overflow: hidden; box-shadow: 0 36px 90px -20px rgba(0,0,0,0.8); background: var(--bg-dark); }
+    .slide { position: absolute !important; inset: 0 !important; width: 1280px; height: 720px; opacity: 0; pointer-events: none; transition: opacity 0.26s ease; }
+    .slide.active { opacity: 1; pointer-events: auto; z-index: 10; }
+    body.capture-mode .slide { transition: none !important; }
+    body.capture-mode .slide-stage { box-shadow: none; transform: none !important; }
+    body.capture-mode .controls, body.capture-mode .notes-drawer { display: none !important; }
+    @media print {
+      @page { size: 1280px 720px; margin: 0; }
+      html, body { background: #fff; overflow: visible; height: auto; width: auto; }
+      .deck-viewport { display: block; width: auto; height: auto; }
+      .slide-stage { width: auto; height: auto; box-shadow: none; transform: none !important; }
+      .slide { position: relative; opacity: 1 !important; page-break-after: always; }
+      .controls, .notes-drawer { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progressBar" class="controls fixed top-0 left-0 h-[2px] z-50 transition-all duration-300" style="width: 0%; background: var(--accent);"></div>
+  <div class="deck-viewport">
+    <div id="stage" class="slide-stage">
+      
+      <section class="slide active text-white relative overflow-hidden" style="background: var(--bg-dark);" data-notes="LoRA shows you don&#x27;t need to fine-tune all 175 billion parameters of GPT-3 to adapt it to downstream tasks.">
+        <div class="absolute right-0 top-0 bottom-0 w-[38%] opacity-20 border-l" style="background: var(--accent); border-color: var(--accent-soft);"></div><div class="absolute right-[14%] top-0 bottom-0 w-[2px]" style="background: var(--accent);"></div><div class="absolute right-[10%] bottom-[14%] w-72 h-72 rounded-full blur-3xl opacity-30" style="background: var(--accent);"></div>
+        <div class="relative z-10 h-full px-16 py-12 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-medium tracking-[0.22em] uppercase" style="color: var(--accent-soft);">Keynote Obsidian × Terracotta</span>
+            <span class="font-mono text-[11px] tracking-[0.14em] text-slate-300/80">LoRA: Low-Rank Adaptation of Large Language Models</span>
+          </div>
+          <div class="max-w-[780px] -mt-4">
+            <div class="w-14 h-[3px] mb-7" style="background: var(--accent);"></div>
+            <h1 class="font-display text-[84px] leading-[0.96] tracking-[-0.02em] text-[#FAF8F5]">LoRA: Low-Rank Adaptation of LLMs</h1>
+            <p class="mt-7 text-[17px] leading-[1.55] font-light text-slate-300 max-w-[600px]">Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, Weizhu Chen</p>
+          </div>
+          <div class="border-t border-white/15 pt-5 flex items-end justify-between gap-10">
+            <p class="text-[12.5px] leading-[1.5] text-slate-300/90 max-w-[820px]">ICLR 2022  ·  arXiv:2106.09685</p>
+            <span class="font-mono text-[11px] tracking-[0.14em] text-slate-300 shrink-0">01 / 05</span>
+          </div>
+        </div>
+      </section>
+      <section class="slide grid grid-cols-12" data-notes="The problem isn&#x27;t training once — it&#x27;s deploying dozens of task-specific copies cheaply without slowing down inference.">
+        <div class="col-span-6 px-14 py-12 flex flex-col justify-between" style="background: var(--bg-light); color: var(--ink);">
+          <div>
+            <div class="text-[11px] font-semibold tracking-[0.2em] uppercase" style="color: var(--muted);">01 &nbsp;·&nbsp; Context</div>
+            <h2 class="font-display text-[52px] leading-[0.98] tracking-[-0.015em] mt-4">Full Fine-Tuning Doesn&#x27;t Scale to 175B-Parameter Checkpoints</h2>
+          </div>
+          <div class="flex flex-col gap-6 my-auto"><div class="border-t pt-5" style="border-color: var(--rule);"><span class="font-mono text-[11px] font-semibold" style="color: var(--muted);">01</span><p class="text-[15px] leading-[1.55] mt-1.5 text-slate-700">Storing one full GPT-3 175B checkpoint per task costs ~350 GB of VRAM and disk</p></div><div class="border-t pt-5" style="border-color: var(--rule);"><span class="font-mono text-[11px] font-semibold" style="color: var(--muted);">02</span><p class="text-[15px] leading-[1.55] mt-1.5 text-slate-700">Adapters add sequential inference latency on every forward pass</p></div><div class="border-t pt-5" style="border-color: var(--rule);"><span class="font-mono text-[11px] font-semibold" style="color: var(--muted);">03</span><p class="text-[15px] leading-[1.55] mt-1.5 text-slate-700">Prompt-tuning is hard to optimize and eats into the finite context window</p></div></div>
+          <div class="text-[11px]" style="color: var(--muted);">LoRA: Low-Rank Adaptation of Large Language Models</div>
+        </div>
+        <div class="col-span-6 text-white px-14 py-12 flex flex-col justify-between relative overflow-hidden" style="background: var(--bg-dark);">
+          <div class="absolute left-0 top-0 bottom-0 w-[3px]" style="background: var(--accent);"></div>
+          <div class="absolute -right-24 top-1/3 w-80 h-80 rounded-full blur-3xl opacity-20" style="background: var(--accent);"></div>
+          <span class="relative z-10 text-[11px] font-semibold tracking-[0.2em] uppercase" style="color: var(--accent-soft);">Key Shift</span>
+          <div class="relative z-10 my-auto">
+            <div class="font-display text-[46px] leading-[1.08] text-[#FAF8F5]">Goal: zero added inference latency while cutting trainable parameters by 10,000×</div>
+            <div class="w-16 h-[2px] mt-8" style="background: var(--accent);"></div>
+          </div>
+          <div class="relative z-10 text-right font-mono text-[11px] tracking-[0.14em] text-slate-400">02 / 05</div>
+        </div>
+      </section>
+      <section class="slide px-16 py-12 flex flex-col justify-between" style="background: var(--bg-light); color: var(--ink);" data-notes="Merging BA into W₀ means LoRA disappears completely at inference time.">
+        <div>
+          <span class="text-[11px] font-semibold tracking-[0.2em] uppercase" style="color: var(--accent);">02 &nbsp;·&nbsp; Key Points</span>
+          <h2 class="font-display text-[48px] leading-[1.04] mt-3 max-w-[1000px]">Inject Trainable Rank-Decomposition Matrices ΔW = BA</h2>
+        </div>
+        <div class="grid grid-cols-4 border-y py-10 my-auto" style="border-color: var(--rule);"><div class="pr-6" style="border-color: var(--rule);"><div class="font-display text-[42px] leading-none mb-4" style="color: var(--accent);">01</div><p class="text-[15.5px] leading-[1.58] text-slate-600">Freeze pretrained weight matrix W₀ ∈ ℝ^(d×k) completely</p></div><div class="pl-8 border-l" style="border-color: var(--rule);"><div class="font-display text-[42px] leading-none mb-4" style="color: var(--accent);">02</div><p class="text-[15.5px] leading-[1.58] text-slate-600">Learn low-rank update ΔW = B · A with rank r ≪ min(d, k) (often r = 4 or 8)</p></div><div class="pl-8 border-l" style="border-color: var(--rule);"><div class="font-display text-[42px] leading-none mb-4" style="color: var(--accent);">03</div><p class="text-[15.5px] leading-[1.58] text-slate-600">Initialize A with Gaussian noise and B = 0 so training starts cleanly from the exact base model</p></div><div class="pl-8 border-l" style="border-color: var(--rule);"><div class="font-display text-[42px] leading-none mb-4" style="color: var(--accent);">04</div><p class="text-[15.5px] leading-[1.58] text-slate-600">At deployment, merge W = W₀ + BA for zero extra inference latency</p></div></div>
+        <div class="flex items-center justify-between text-[11px] text-slate-500">
+          <span>LoRA: Low-Rank Adaptation of Large Language Models</span>
+          <span class="font-mono font-semibold">03 / 05</span>
+        </div>
+      </section>
+      <section class="slide px-14 py-11 flex flex-col justify-between" style="background: var(--bg-light); color: var(--ink);" data-notes="Table summarizes why LoRA became the universal default for open-weights LLM adaptation.">
+        <div>
+          <span class="text-[11px] font-semibold tracking-[0.2em] uppercase" style="color: var(--accent);">03 &nbsp;·&nbsp; Quantitative Results</span>
+          <h2 class="font-display text-[40px] leading-[1.06] mt-2">LoRA Matches or Beats Full Fine-Tuning at 0.01% Parameters</h2>
+        </div>
+        <div class="grid grid-cols-3 border-y py-6 my-2" style="border-color: rgba(15,23,42,0.16);"><div class="pr-8"><div class="font-mono text-[10.5px] font-semibold tracking-[0.14em] uppercase" style="color: var(--muted);">Headline Metric</div><div class="flex items-baseline gap-2.5 mt-1.5"><span class="font-display text-[104px] leading-[0.82] tracking-[-0.03em]" style="color: var(--accent);">175</span><span class="font-mono text-[13px] font-semibold" style="color: var(--accent);">B</span></div><p class="text-[12.5px] text-slate-600 mt-3">GPT-3 175B trainable parameters drop by 10,000× (4.7M vs 175B)</p></div><div class="px-8 border-l" style="border-color: var(--rule);"><div class="font-mono text-[10.5px] font-semibold tracking-[0.14em] uppercase" style="color: var(--muted);">Headline Metric</div><div class="flex items-baseline gap-2.5 mt-1.5"><span class="font-display text-[104px] leading-[0.82] tracking-[-0.03em]" style="color: var(--ink);">3</span><span class="font-mono text-[13px] font-semibold" style="color: var(--ink);">×</span></div><p class="text-[12.5px] text-slate-600 mt-3">GPU training memory cut by 3× with higher throughput</p></div><div class="px-8 border-l" style="border-color: var(--rule);"><div class="font-mono text-[10.5px] font-semibold tracking-[0.14em] uppercase" style="color: var(--muted);">VRAM Reduction</div><div class="flex items-baseline gap-2.5 mt-1.5"><span class="font-display text-[104px] leading-[0.82] tracking-[-0.03em]" style="color: var(--ink);">3× lower</span><span class="font-mono text-[13px] font-semibold" style="color: var(--ink);"></span></div><p class="text-[12.5px] text-slate-600 mt-3">LoRA (ours) constant-complexity advantage</p></div></div>
+        <div>
+          <table class="w-full text-left border-collapse">
+            <thead><tr class="border-t border-b text-[10.5px] font-mono tracking-[0.1em] uppercase" style="border-color: var(--ink);"><th class="py-2.5 pr-4 text-left">Method</th><th class="py-2.5 px-4 text-center">Trainable Params</th><th class="py-2.5 px-4 text-center">Added Latency</th><th class="py-2.5 px-4 text-center">VRAM Reduction</th></tr></thead>
+            <tbody class="text-[13.5px] divide-y" style="border-color: rgba(15,23,42,0.10);"><tr style="background: rgba(224,82,25,0.07);"><td class="py-3 pr-4 font-semibold"><span class="inline-block w-2 h-2 rounded-full mr-2.5" style="background: var(--accent);"></span>LoRA (ours)</td><td class="py-3 px-4 text-center font-mono font-bold" style="color: var(--accent);">0.01% (10,000× less)</td><td class="py-3 px-4 text-center font-mono font-bold" style="color: var(--accent);">0 ms</td><td class="py-3 px-4 text-center font-mono font-bold" style="color: var(--accent);">3× lower</td></tr><tr><td class="py-3 pr-4 text-slate-700 pl-4">Full Fine-Tuning</td><td class="py-3 px-4 text-center font-mono text-slate-600">100%</td><td class="py-3 px-4 text-center font-mono text-slate-600">0 ms</td><td class="py-3 px-4 text-center font-mono text-slate-600">1× (baseline)</td></tr><tr><td class="py-3 pr-4 text-slate-700 pl-4">Adapter Layers</td><td class="py-3 px-4 text-center font-mono text-slate-600">0.5–3%</td><td class="py-3 px-4 text-center font-mono text-slate-600">+20–30%</td><td class="py-3 px-4 text-center font-mono text-slate-600">~1.5×</td></tr><tr><td class="py-3 pr-4 text-slate-700 pl-4">Prefix-Tuning</td><td class="py-3 px-4 text-center font-mono text-slate-600">0.1%</td><td class="py-3 px-4 text-center font-mono text-slate-600">Shorter context</td><td class="py-3 px-4 text-center font-mono text-slate-600">~1.8×</td></tr></tbody>
+          </table>
+        </div>
+        <div class="flex items-center justify-between text-[11px]" style="color: var(--muted);">
+          <span>LoRA: Low-Rank Adaptation of Large Language Models</span>
+          <span class="font-mono font-semibold" style="color: var(--ink);">04 / 05</span>
+        </div>
+      </section>
+      <section class="slide text-white relative overflow-hidden" style="background: var(--bg-dark);" data-notes="Happy to take questions on rank selection, target modules (Wq, Wv), and QLoRA extensions.">
+        
+        <div class="relative z-10 h-full px-16 py-12 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-semibold tracking-[0.2em] uppercase" style="color: var(--accent-soft);">Key Takeaways</span>
+            <h2 class="font-display text-[50px] leading-[1.04] text-[#FAF8F5] mt-3 max-w-[880px]">Low Intrinsic Rank Unlocks Practical Model Adaptation</h2>
+          </div>
+          <div class="grid grid-cols-12 gap-12 items-center my-auto">
+            <div class="col-span-7 flex flex-col divide-y divide-white/15 border-y border-white/15"><div class="py-5 flex items-baseline gap-6"><span class="font-mono text-[12px] shrink-0" style="color: var(--accent-soft);">01</span><p class="text-[17px] leading-[1.45] text-slate-100">Weight updates during adaptation lie in a remarkably low-rank subspace</p></div><div class="py-5 flex items-baseline gap-6"><span class="font-mono text-[12px] shrink-0" style="color: var(--accent-soft);">02</span><p class="text-[17px] leading-[1.45] text-slate-100">10,000× fewer trainable parameters and 3× less GPU memory</p></div><div class="py-5 flex items-baseline gap-6"><span class="font-mono text-[12px] shrink-0" style="color: var(--accent-soft);">03</span><p class="text-[17px] leading-[1.45] text-slate-100">Exact weight merging keeps production latency at 0 ms</p></div><div class="py-5 flex items-baseline gap-6"><span class="font-mono text-[12px] shrink-0" style="color: var(--accent-soft);">04</span><p class="text-[17px] leading-[1.45] text-slate-100">Swap lightweight task adapters on top of a single shared base model</p></div></div>
+            <div class="col-span-5 flex flex-col items-center justify-center text-center pl-6">
+              <div class="font-display text-[126px] leading-none text-[#FAF8F5]">Q<span class="italic" style="color: var(--accent);">&amp;</span>A</div>
+              <div class="w-14 h-[2px] my-6" style="background: var(--accent);"></div>
+              <p class="text-[13px] tracking-[0.08em] uppercase text-slate-300">Questions &amp; Discussion</p>
+              <p class="font-mono text-[11px] text-slate-400 mt-2">LoRA: Low-Rank Adaptation of Large Language Models</p>
+            </div>
+          </div>
+          <div class="border-t border-white/15 pt-4 flex items-center justify-between text-[11px] text-slate-400">
+            <span>DeckLoom &nbsp;·&nbsp; Auto-Matched Direction: Keynote Obsidian × Terracotta</span>
+            <span class="font-mono font-semibold text-slate-300">05 / 05</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="controls fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-2 rounded-full bg-slate-900/85 border border-white/15 text-slate-200 backdrop-blur-md shadow-2xl text-[12px]">
+    <button id="prevBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition">←</button>
+    <span id="counter" class="font-mono text-[11.5px] min-w-[46px] text-center">1 / 5</span>
+    <button id="nextBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition">→</button>
+    <span class="h-3.5 w-[1px] bg-white/20"></span>
+    <button id="notesBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition" title="Speaker Notes (N / S)">Notes</button>
+    <button id="gridBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition" title="Slide Grid (G / O)">Grid</button>
+    <button id="fsBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition" title="Fullscreen (F)">Fullscreen</button>
+    <button onclick="window.print()" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition" title="Print / Save 16:9 PDF">PDF</button>
+  </div>
+  <div id="gridOverlay" class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-md p-8 overflow-auto">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex items-center justify-between mb-6 text-white">
+        <span class="font-mono text-xs tracking-[0.18em] uppercase text-slate-300">Slide Overview · Press G or Esc to close</span>
+        <button id="closeGridBtn" class="px-3 py-1 rounded-full border border-white/20 text-xs hover:bg-white/10">Close</button>
+      </div>
+      <div id="gridList" class="grid grid-cols-3 gap-4"></div>
+    </div>
+  </div>
+  <div id="notesDrawer" class="notes-drawer hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-40 w-[680px] max-w-[90vw] p-4 rounded-xl bg-slate-900/95 border border-white/15 text-slate-200 text-[13px] leading-[1.55] shadow-2xl backdrop-blur-md">
+    <div class="text-[10px] font-semibold tracking-[0.14em] uppercase mb-1.5" style="color: var(--accent-soft);">Speaker Notes</div>
+    <p id="notesText"></p>
+  </div>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const stage = document.getElementById('stage');
+    const counter = document.getElementById('counter');
+    const progressBar = document.getElementById('progressBar');
+    const notesDrawer = document.getElementById('notesDrawer');
+    const notesText = document.getElementById('notesText');
+    const captureSlide = new URLSearchParams(window.location.search).get('slide');
+    const hashMatch = window.location.hash.match(/slide=(\d+)/);
+    let current = 0;
+    function fitStage() {
+      if (captureSlide) return;
+      const s = Math.min((window.innerWidth - 36) / 1280, (window.innerHeight - 36) / 720, 1.35);
+      stage.style.transform = `scale(${Math.max(0.25, s)})`;
+    }
+    function showSlide(i, syncHash = true) {
+      current = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((el, k) => el.classList.toggle('active', k === current));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      if (progressBar) {
+        progressBar.style.width = `${((current + 1) / Math.max(1, slides.length)) * 100}%`;
+      }
+      notesText.textContent = slides[current].dataset.notes || '';
+      if (syncHash && !captureSlide) {
+        history.replaceState(null, '', `#slide=${current + 1}`);
+      }
+    }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+    if (captureSlide) {
+      document.body.classList.add('capture-mode');
+      showSlide(parseInt(captureSlide, 10) - 1, false);
+    } else {
+      showSlide(hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0, false); fitStage();
+      window.addEventListener('resize', fitStage);
+      document.getElementById('prevBtn').addEventListener('click', () => showSlide(current - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => showSlide(current + 1));
+      const gridOverlay = document.getElementById('gridOverlay');
+      const gridList = document.getElementById('gridList');
+      slides.forEach((sl, idx) => {
+        const h = sl.querySelector('h1, h2');
+        const btn = document.createElement('button');
+        btn.className = 'text-left p-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/40 transition text-white';
+        btn.innerHTML = `<div class="font-mono text-[10px] text-slate-400 mb-1">SLIDE ${String(idx + 1).padStart(2, '0')}</div><div class="text-sm font-medium leading-snug line-clamp-2">${h ? h.textContent.trim() : 'Slide ' + (idx + 1)}</div>`;
+        btn.onclick = () => { showSlide(idx); gridOverlay.classList.add('hidden'); };
+        gridList.appendChild(btn);
+      });
+      const toggleGrid = () => gridOverlay.classList.toggle('hidden');
+      const toggleNotes = () => notesDrawer.classList.toggle('hidden');
+      document.getElementById('gridBtn').addEventListener('click', toggleGrid);
+      document.getElementById('fsBtn').addEventListener('click', toggleFullscreen);
+      document.getElementById('closeGridBtn').addEventListener('click', () => gridOverlay.classList.add('hidden'));
+      document.getElementById('notesBtn').addEventListener('click', toggleNotes);
+      document.addEventListener('keydown', (e) => {
+        const k = e.key.toLowerCase();
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); showSlide(current + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); showSlide(current - 1); }
+        else if (e.key === 'Home') showSlide(0);
+        else if (e.key === 'End') showSlide(slides.length - 1);
+        else if (k === 'n' || k === 's') toggleNotes();
+        else if (k === 'g' || k === 'o') toggleGrid();
+        else if (k === 'f') toggleFullscreen();
+        else if (e.key === 'Escape') { gridOverlay.classList.add('hidden'); notesDrawer.classList.add('hidden'); }
+      });
+    }
+  </script>
+</body>
+</html>

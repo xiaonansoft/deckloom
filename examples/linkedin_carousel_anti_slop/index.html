@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4 Rules to Kill AI Slop in Slides — DeckLoom LinkedIn Carousel (4:5)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    html, body { margin: 0; padding: 0; background: #05070C; overflow: hidden; height: 100vh; width: 100vw; font-family: Inter, sans-serif; }
+    .font-serif { font-family: "Instrument Serif", Georgia, serif; }
+    .font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    .viewport { display: flex; align-items: center; justify-content: center; width: 100vw; height: 100vh; }
+    .stage { position: relative; width: 1080px; height: 1350px; flex-shrink: 0; overflow: hidden; background: #090D16; box-shadow: 0 36px 90px -20px rgba(0,0,0,0.85); }
+    .slide { position: absolute !important; inset: 0 !important; width: 1080px; height: 1350px; opacity: 0; pointer-events: none; transition: opacity 0.24s ease; }
+    .slide.active { opacity: 1; pointer-events: auto; z-index: 10; }
+    body.capture-mode .slide { transition: none !important; }
+    body.capture-mode .stage { box-shadow: none; transform: none !important; }
+    body.capture-mode .controls { display: none !important; }
+    @media print {
+      @page { size: 1080px 1350px; margin: 0; }
+      html, body { background: #fff; overflow: visible; height: auto; width: auto; }
+      .viewport { display: block; width: auto; height: auto; }
+      .stage { width: auto; height: auto; box-shadow: none; transform: none !important; }
+      .slide { position: relative !important; opacity: 1 !important; page-break-after: always; }
+      .controls { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <div id="stage" class="stage">
+
+      <!-- SLIDE 1 — DARK HOOK COVER (4:5) -->
+      <section class="slide active bg-[#090D16] text-white px-20 py-20 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute right-[-120px] bottom-[-140px] w-[620px] h-[620px] rounded-full bg-[#E05219]/20 blur-3xl"></div>
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="font-mono text-[20px] tracking-[0.2em] uppercase text-[#F7A078]">DeckLoom · Field Guide</span>
+          <span class="font-mono text-[20px] text-slate-400">01 / 05</span>
+        </div>
+        <div class="relative z-10 my-auto">
+          <div class="w-24 h-[4px] bg-[#E05219] mb-12"></div>
+          <h1 class="font-serif text-[134px] leading-[0.94] tracking-[-0.02em] text-[#FAF8F5]">
+            Why 90% of<br />AI Slides<br /><span class="italic text-[#F7A078]">Look Cheap</span>
+          </h1>
+          <p class="mt-12 text-[34px] leading-[1.42] font-light text-slate-300 max-w-[820px]">
+            Four editorial rules that instantly separate Stripe Press-grade decks from generic SaaS card soup.
+          </p>
+        </div>
+        <div class="relative z-10 border-t border-white/15 pt-8 flex items-center justify-between text-[24px] text-slate-300">
+          <span>Swipe for the 4 rules</span>
+          <span class="font-mono text-[#F7A078]">→</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2 — RULE 01: KILL CARD SOUP -->
+      <section class="slide bg-[#F4F2EC] text-[#0D111A] px-20 py-20 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[20px] font-semibold tracking-[0.18em] uppercase text-[#E05219]">Rule 01</span>
+          <span class="font-mono text-[20px] text-slate-500">02 / 05</span>
+        </div>
+        <div class="my-auto">
+          <h2 class="font-serif text-[104px] leading-[0.96] tracking-[-0.02em]">
+            Kill the<br /><span class="italic text-[#E05219]">rounded white</span><br />card boxes.
+          </h2>
+          <div class="mt-14 border-t border-[#0D111A]/20 pt-10 space-y-8">
+            <div class="flex items-baseline gap-6">
+              <span class="font-mono text-[22px] text-slate-400">✗</span>
+              <p class="text-[32px] leading-[1.35] text-slate-500">3 identical rounded cards with drop shadows and decorative pills scream “generated in 10 seconds.”</p>
+            </div>
+            <div class="flex items-baseline gap-6">
+              <span class="font-mono text-[22px] font-bold text-[#E05219]">✓</span>
+              <p class="text-[32px] leading-[1.35] text-[#0D111A] font-medium">Use full-bleed color splits, generous whitespace, and razor-thin hairline dividers instead.</p>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-[#D8D3C8] pt-8 flex items-center justify-between text-[22px] text-slate-500">
+          <span>DeckLoom Anti-AI-Slop Rules</span>
+          <span class="font-mono">02 / 05 →</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 3 — RULE 02: POLARITY RHYTHM -->
+      <section class="slide bg-[#090D16] text-white px-20 py-20 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[20px] font-semibold tracking-[0.18em] uppercase text-[#F7A078]">Rule 02</span>
+          <span class="font-mono text-[20px] text-slate-400">03 / 05</span>
+        </div>
+        <div class="my-auto">
+          <h2 class="font-serif text-[104px] leading-[0.96] text-[#FAF8F5]">
+            Alternate<br /><span class="italic text-[#F7A078]">dark &amp; light</span><br />every page.
+          </h2>
+          <div class="mt-16 grid grid-cols-5 gap-4">
+            <div class="h-28 bg-white/10 border border-white/25 flex items-center justify-center font-mono text-[18px] text-white">DARK</div>
+            <div class="h-28 bg-[#F4F2EC] flex items-center justify-center font-mono text-[18px] text-[#090D16] font-semibold">LIGHT</div>
+            <div class="h-28 bg-white/10 border border-white/25 flex items-center justify-center font-mono text-[18px] text-white">DARK</div>
+            <div class="h-28 bg-[#F4F2EC] flex items-center justify-center font-mono text-[18px] text-[#090D16] font-semibold">LIGHT</div>
+            <div class="h-28 bg-[#E05219] flex items-center justify-center font-mono text-[18px] text-white font-semibold">DARK</div>
+          </div>
+          <p class="mt-12 text-[32px] leading-[1.42] font-light text-slate-300">
+            Never repeat the same layout skeleton back-to-back. Rhythm keeps an executive audience awake past Slide 3.
+          </p>
+        </div>
+        <div class="border-t border-white/15 pt-8 flex items-center justify-between text-[22px] text-slate-400">
+          <span>DeckLoom Anti-AI-Slop Rules</span>
+          <span class="font-mono text-[#F7A078]">03 / 05 →</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 4 — RULE 03 & 04: SCALE + BLIND CRITIC -->
+      <section class="slide bg-[#F4F2EC] text-[#0D111A] px-20 py-20 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[20px] font-semibold tracking-[0.18em] uppercase text-[#E05219]">Rules 03 &amp; 04</span>
+          <span class="font-mono text-[20px] text-slate-500">04 / 05</span>
+        </div>
+        <div class="my-auto space-y-14">
+          <div class="border-b border-[#0D111A]/20 pb-12">
+            <div class="font-serif text-[148px] leading-[0.82] text-[#E05219]">124px</div>
+            <h3 class="font-serif text-[56px] leading-[1.05] mt-4">Extreme scale contrast beats decoration.</h3>
+            <p class="text-[28px] text-slate-600 mt-4 leading-[1.4]">One giant numeral + ≤40 body words per slide. Push everything else into Speaker Notes.</p>
+          </div>
+          <div>
+            <div class="font-mono text-[22px] uppercase tracking-[0.14em] text-[#E05219] mb-3">Blind A/B Critic Loop</div>
+            <h3 class="font-serif text-[56px] leading-[1.05]">Never ship the first render blind.</h3>
+            <p class="text-[28px] text-slate-600 mt-4 leading-[1.4]">Screenshot every page, compare v1 vs v2 blindly, keep genuine wins, and revert noisy edits automatically.</p>
+          </div>
+        </div>
+        <div class="border-t border-[#D8D3C8] pt-8 flex items-center justify-between text-[22px] text-slate-500">
+          <span>DeckLoom Anti-AI-Slop Rules</span>
+          <span class="font-mono">04 / 05 →</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5 — CLEAN CTA -->
+      <section class="slide bg-[#090D16] text-white px-20 py-20 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute left-[-120px] top-[-120px] w-[540px] h-[540px] rounded-full bg-[#E05219]/20 blur-3xl"></div>
+        <div class="relative z-10 flex items-center justify-between">
+          <span class="font-mono text-[20px] tracking-[0.2em] uppercase text-[#F7A078]">Open Source · MIT</span>
+          <span class="font-mono text-[20px] text-slate-400">05 / 05</span>
+        </div>
+        <div class="relative z-10 my-auto">
+          <h2 class="font-serif text-[122px] leading-[0.94] text-[#FAF8F5]">
+            Stop shipping<br /><span class="italic text-[#F7A078]">AI slop.</span>
+          </h2>
+          <p class="mt-10 text-[34px] leading-[1.4] font-light text-slate-300 max-w-[780px]">
+            Try the live interactive gallery of 4 decks across AI, product launches, finance &amp; biomed — or drop the 4 Skills into Claude Code / Cursor.
+          </p>
+          <div class="mt-14 pt-10 border-t border-white/15 font-mono text-[26px] text-[#F7A078]">
+            github.com/xiaonansoft/deckloom
+          </div>
+        </div>
+        <div class="relative z-10 text-[22px] text-slate-400">
+          Typeset with DeckLoom · xiaonansoft.github.io/deckloom
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <div class="controls fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-2 rounded-full bg-slate-900/85 border border-white/15 text-slate-200 backdrop-blur-md text-[12px]">
+    <button id="prevBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10">←</button>
+    <span id="counter" class="font-mono min-w-[44px] text-center">1 / 5</span>
+    <button id="nextBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10">→</button>
+    <span class="h-3.5 w-[1px] bg-white/20"></span>
+    <button onclick="window.print()" class="px-2.5 py-1 rounded-full hover:bg-white/10">Export 4:5 PDF</button>
+  </div>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const stage = document.getElementById('stage');
+    const counter = document.getElementById('counter');
+    const capture = new URLSearchParams(window.location.search).get('slide');
+    let cur = 0;
+    function fit() {
+      if (capture) return;
+      const s = Math.min((window.innerWidth - 36) / 1080, (window.innerHeight - 36) / 1350, 0.85);
+      stage.style.transform = `scale(${Math.max(0.2, s)})`;
+    }
+    function show(i) {
+      cur = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((el, k) => el.classList.toggle('active', k === cur));
+      counter.textContent = `${cur + 1} / ${slides.length}`;
+    }
+    if (capture) {
+      document.body.classList.add('capture-mode');
+      show(parseInt(capture, 10) - 1);
+    } else {
+      show(0); fit();
+      window.addEventListener('resize', fit);
+      document.getElementById('prevBtn').onclick = () => show(cur - 1);
+      document.getElementById('nextBtn').onclick = () => show(cur + 1);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') show(cur + 1);
+        if (e.key === 'ArrowLeft') show(cur - 1);
+      });
+    }
+  </script>
+</body>
+</html>

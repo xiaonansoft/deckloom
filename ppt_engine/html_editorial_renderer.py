@@ -413,10 +413,13 @@ def export_html_editorial_deck(
     *,
     deck_title: str = "DeckLoom Presentation",
     talk_format: str = "",
+    aspect_ratio: str = "16:9",
     cover_bg_path: Optional[Path] = None,
     closing_bg_path: Optional[Path] = None,
 ) -> Path:
-    """Compile any DeckLoom project into a standalone auto-matched HTML/Tailwind editorial deck."""
+    """Compile any DeckLoom project into a standalone auto-matched HTML/Tailwind deck (16:9 or 4:5 LinkedIn carousel)."""
+    is_carousel = aspect_ratio == "4:5"
+    canvas_w, canvas_h = (1080, 1350) if is_carousel else (1280, 720)
     report = build_match_report(deck_title, pages, talk_format=talk_format)
     ad = report.direction
     total = len(pages)
@@ -472,14 +475,14 @@ def export_html_editorial_deck(
     .font-display {{ font-family: "{ad.display_font}", Georgia, serif; }}
     .font-mono {{ font-family: "{ad.mono_font}", ui-monospace, monospace; }}
     .deck-viewport {{ display: flex; align-items: center; justify-content: center; width: 100vw; height: 100vh; }}
-    .slide-stage {{ position: relative; width: 1280px; height: 720px; flex-shrink: 0; transform-origin: center center; overflow: hidden; box-shadow: 0 36px 90px -20px rgba(0,0,0,0.8); background: var(--bg-dark); }}
-    .slide {{ position: absolute !important; inset: 0 !important; width: 1280px; height: 720px; opacity: 0; pointer-events: none; transition: opacity 0.26s ease; }}
+    .slide-stage {{ position: relative; width: {canvas_w}px; height: {canvas_h}px; flex-shrink: 0; transform-origin: center center; overflow: hidden; box-shadow: 0 36px 90px -20px rgba(0,0,0,0.8); background: var(--bg-dark); }}
+    .slide {{ position: absolute !important; inset: 0 !important; width: {canvas_w}px; height: {canvas_h}px; opacity: 0; pointer-events: none; transition: opacity 0.26s ease; }}
     .slide.active {{ opacity: 1; pointer-events: auto; z-index: 10; }}
     body.capture-mode .slide {{ transition: none !important; }}
     body.capture-mode .slide-stage {{ box-shadow: none; transform: none !important; }}
     body.capture-mode .controls, body.capture-mode .notes-drawer {{ display: none !important; }}
     @media print {{
-      @page {{ size: 1280px 720px; margin: 0; }}
+      @page {{ size: {canvas_w}px {canvas_h}px; margin: 0; }}
       html, body {{ background: #fff; overflow: visible; height: auto; width: auto; }}
       .deck-viewport {{ display: block; width: auto; height: auto; }}
       .slide-stage {{ width: auto; height: auto; box-shadow: none; transform: none !important; }}
@@ -530,7 +533,7 @@ def export_html_editorial_deck(
     let current = 0;
     function fitStage() {{
       if (captureSlide) return;
-      const s = Math.min((window.innerWidth - 36) / 1280, (window.innerHeight - 36) / 720, 1.35);
+      const s = Math.min((window.innerWidth - 36) / {canvas_w}, (window.innerHeight - 36) / {canvas_h}, 1.35);
       stage.style.transform = `scale(${{Math.max(0.25, s)}})`;
     }}
     function showSlide(i, syncHash = true) {{

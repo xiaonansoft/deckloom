@@ -129,7 +129,7 @@ def is_slide_exportable(slide: SlideCard, mode: str, id_set: Optional[set[str]] 
     has_img = bool(slide.generated_image_path and Path(slide.generated_image_path).exists())
     if mode in ("poster_layer_pptx", "image_pptx", "pdf"):
         return has_img
-    if mode in ("native_editorial_pptx", "html_editorial"):
+    if mode in ("native_editorial_pptx", "html_editorial", "linkedin_carousel"):
         return bool(
             (slide.title or "").strip()
             or (slide.content or "").strip()
@@ -1936,7 +1936,7 @@ class PPTWorkflowEngine:
         self,
         project_id: str,
         *,
-        mode: Literal["html_editorial", "native_editorial_pptx", "editable_pptx", "native_layered_pptx", "native_restyle_pptx", "poster_layer_pptx", "reconstruct_pptx", "template_pptx", "image_pptx", "pdf", "delivery_pack"] = "editable_pptx",
+        mode: Literal["linkedin_carousel", "html_editorial", "native_editorial_pptx", "editable_pptx", "native_layered_pptx", "native_restyle_pptx", "poster_layer_pptx", "reconstruct_pptx", "template_pptx", "image_pptx", "pdf", "delivery_pack"] = "editable_pptx",
         page_ids: Optional[Sequence[str]] = None,
         use_ai_inpaint: bool = True,
         progress_cb: Optional[Callable[[int, int, str], None]] = None,
@@ -1964,6 +1964,16 @@ class PPTWorkflowEngine:
                 if lp.exists():
                     inject_brand_logo_to_pptx(pptx_file, lp, position=brand_kit.logo_position)
             return pptx_file
+
+        if mode == "linkedin_carousel":
+            # 4:5 (1080x1350) LinkedIn/X PDF Carousel export using the same Anti-AI-Slop engine.
+            out_path = exports_dir / f"{safe_title}_linkedin_carousel_{ts}.html"
+            if progress_cb:
+                progress_cb(0, len(ready_slides), "Rendering 4:5 LinkedIn PDF Carousel…")
+            export_html_editorial_deck(ready_slides, out_path, deck_title=project.name, aspect_ratio="4:5")
+            if progress_cb:
+                progress_cb(len(ready_slides), len(ready_slides), f"Exported LinkedIn carousel ({out_path.name})")
+            return out_path
 
         if mode == "html_editorial":
             # Auto-matched, zero-card-soup standalone interactive HTML/Tailwind deck.

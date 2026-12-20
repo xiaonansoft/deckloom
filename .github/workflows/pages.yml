@@ -30,11 +30,13 @@ jobs:
         run: |
           mkdir -p _site/docs _site/examples
           cp site/index.html _site/index.html
+          cp -r site/papers _site/papers
           cp -r docs/assets _site/docs/assets
           cp -r examples/html_tailwind_transformer _site/examples/
           cp -r examples/domain_launch_kinetic _site/examples/
           cp -r examples/domain_finance_cobalt _site/examples/
           cp -r examples/domain_biomed_forest _site/examples/
+          cp -r examples/linkedin_carousel_anti_slop _site/examples/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
