@@ -42,7 +42,22 @@ Real output on *Attention Is All You Need* (`arXiv:1706.03762`). Every iteration
 |---|---|
 | ![Cover](docs/assets/auto_v2_slide_1.png) | ![Closing](docs/assets/auto_v2_slide_6.png) |
 
-Open the live interactive prototype directly in your browser: [`examples/html_tailwind_transformer/index.html`](examples/html_tailwind_transformer/index.html) (`← / →` navigate, `N` speaker notes, `PDF` print 16:9).
+---
+
+## One Engine. Three Completely Different Worlds.
+
+Zero manual template picking — `ppt_engine/style_matcher.py` inspects your deck's content and switches palette, typography, and layout polarity automatically:
+
+### Finance / Board Review → `Swiss Concrete × Electric Cobalt`
+![Q4 2026 Board Review](docs/assets/domain_finance_cobalt.png)
+
+### Biomed / Clinical Science → `Editorial Ivory × Botanical Forest`
+![CRISPR-Cas9 Clinical Trial](docs/assets/domain_biomed_forest.png)
+
+Open any live interactive prototype directly in your browser:
+- AI / ML Paper: [`examples/html_tailwind_transformer/index.html`](examples/html_tailwind_transformer/index.html) (`← / →` navigate, `N` speaker notes, `PDF` print 16:9)
+- Finance / Board Deck: [`examples/domain_finance_cobalt/index.html`](examples/domain_finance_cobalt/index.html)
+- Biomed / Clinical Trial: [`examples/domain_biomed_forest/index.html`](examples/domain_biomed_forest/index.html)
 
 ---
 
