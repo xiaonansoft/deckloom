@@ -489,6 +489,7 @@ def export_html_editorial_deck(
   </style>
 </head>
 <body>
+  <div id="progressBar" class="controls fixed top-0 left-0 h-[2px] z-50 transition-all duration-300" style="width: 0%; background: var(--accent);"></div>
   <div class="deck-viewport">
     <div id="stage" class="slide-stage">
       {"".join(rendered_slides)}
@@ -499,9 +500,10 @@ def export_html_editorial_deck(
     <span id="counter" class="font-mono text-[11.5px] min-w-[46px] text-center">1 / {total}</span>
     <button id="nextBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition">→</button>
     <span class="h-3.5 w-[1px] bg-white/20"></span>
-    <button id="notesBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition">Notes</button>
-    <button id="gridBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition">Grid</button>
-    <button onclick="window.print()" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition">PDF</button>
+    <button id="notesBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition" title="Speaker Notes (N / S)">Notes</button>
+    <button id="gridBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition" title="Slide Grid (G / O)">Grid</button>
+    <button id="fsBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition" title="Fullscreen (F)">Fullscreen</button>
+    <button onclick="window.print()" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition" title="Print / Save 16:9 PDF">PDF</button>
   </div>
   <div id="gridOverlay" class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-md p-8 overflow-auto">
     <div class="max-w-5xl mx-auto">
@@ -520,26 +522,41 @@ def export_html_editorial_deck(
     const slides = Array.from(document.querySelectorAll('.slide'));
     const stage = document.getElementById('stage');
     const counter = document.getElementById('counter');
+    const progressBar = document.getElementById('progressBar');
     const notesDrawer = document.getElementById('notesDrawer');
     const notesText = document.getElementById('notesText');
     const captureSlide = new URLSearchParams(window.location.search).get('slide');
+    const hashMatch = window.location.hash.match(/slide=(\\d+)/);
     let current = 0;
     function fitStage() {{
       if (captureSlide) return;
       const s = Math.min((window.innerWidth - 36) / 1280, (window.innerHeight - 36) / 720, 1.35);
       stage.style.transform = `scale(${{Math.max(0.25, s)}})`;
     }}
-    function showSlide(i) {{
+    function showSlide(i, syncHash = true) {{
       current = Math.max(0, Math.min(slides.length - 1, i));
       slides.forEach((el, k) => el.classList.toggle('active', k === current));
       counter.textContent = `${{current + 1}} / ${{slides.length}}`;
+      if (progressBar) {{
+        progressBar.style.width = `${{((current + 1) / Math.max(1, slides.length)) * 100}}%`;
+      }}
       notesText.textContent = slides[current].dataset.notes || '';
+      if (syncHash && !captureSlide) {{
+        history.replaceState(null, '', `#slide=${{current + 1}}`);
+      }}
+    }}
+    function toggleFullscreen() {{
+      if (!document.fullscreenElement) {{
+        document.documentElement.requestFullscreen?.().catch(() => {{}});
+      }} else {{
+        document.exitFullscreen?.().catch(() => {{}});
+      }}
     }}
     if (captureSlide) {{
       document.body.classList.add('capture-mode');
-      showSlide(parseInt(captureSlide, 10) - 1);
+      showSlide(parseInt(captureSlide, 10) - 1, false);
     }} else {{
-      showSlide(0); fitStage();
+      showSlide(hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0, false); fitStage();
       window.addEventListener('resize', fitStage);
       document.getElementById('prevBtn').addEventListener('click', () => showSlide(current - 1));
       document.getElementById('nextBtn').addEventListener('click', () => showSlide(current + 1));
@@ -554,15 +571,21 @@ def export_html_editorial_deck(
         gridList.appendChild(btn);
       }});
       const toggleGrid = () => gridOverlay.classList.toggle('hidden');
+      const toggleNotes = () => notesDrawer.classList.toggle('hidden');
       document.getElementById('gridBtn').addEventListener('click', toggleGrid);
+      document.getElementById('fsBtn').addEventListener('click', toggleFullscreen);
       document.getElementById('closeGridBtn').addEventListener('click', () => gridOverlay.classList.add('hidden'));
-      document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('hidden'));
+      document.getElementById('notesBtn').addEventListener('click', toggleNotes);
       document.addEventListener('keydown', (e) => {{
-        if (e.key === 'ArrowRight' || e.key === ' ') showSlide(current + 1);
-        if (e.key === 'ArrowLeft') showSlide(current - 1);
-        if (e.key.toLowerCase() === 'n') notesDrawer.classList.toggle('hidden');
-        if (e.key.toLowerCase() === 'g') toggleGrid();
-        if (e.key === 'Escape') gridOverlay.classList.add('hidden');
+        const k = e.key.toLowerCase();
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {{ e.preventDefault(); showSlide(current + 1); }}
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {{ e.preventDefault(); showSlide(current - 1); }}
+        else if (e.key === 'Home') showSlide(0);
+        else if (e.key === 'End') showSlide(slides.length - 1);
+        else if (k === 'n' || k === 's') toggleNotes();
+        else if (k === 'g' || k === 'o') toggleGrid();
+        else if (k === 'f') toggleFullscreen();
+        else if (e.key === 'Escape') {{ gridOverlay.classList.add('hidden'); notesDrawer.classList.add('hidden'); }}
       }});
     }}
   </script>

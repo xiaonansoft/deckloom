@@ -19,11 +19,11 @@ DeckLoom automatically selects the right domain skill via `ppt_engine/skill_prom
 
 ```bash
 # 1. Paper / arXiv -> structured deck with untouched 200 DPI figures + HTML editorial export
-gemini-ppt paper 1706.03762 --format conference_oral --pages 6 --html
+deckloom paper 1706.03762 --format conference_oral --pages 6 --html
 
 # 2. Export any existing project as auto-matched HTML Editorial or Pure Native PPTX
-gemini-ppt export <project_id> --mode html_editorial
-gemini-ppt export <project_id> --mode native_editorial_pptx
+deckloom export <project_id> --mode html_editorial
+deckloom export <project_id> --mode native_editorial_pptx
 
 # 3. Run headless Chrome 2x Retina visual audit
 python scripts/self_iterate_deck.py path/to/deck.html --out /tmp/deck_audit
@@ -32,7 +32,7 @@ python scripts/self_iterate_deck.py path/to/deck.html --out /tmp/deck_audit
 python scripts/self_iterate_deck.py --compare slide_v2.png slide_v3.png --slide 2
 
 # 5. Launch the Web Studio UI
-gemini-ppt serve --port 8766
+deckloom serve --port 8766
 ```
 
 ## Core Quality Gates

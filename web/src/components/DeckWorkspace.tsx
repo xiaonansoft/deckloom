@@ -2194,7 +2194,7 @@ const SlideRowCard: React.FC<RowProps> = ({
           <div className="flex flex-wrap items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-[11px] text-amber-900">
             <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-600" />
             <span className="font-bold">QA Note: </span>
-            <span>{qaWarnings.join("；")}</span>
+            <span>{qaWarnings.join("; ")}</span>
           </div>
         )}
 
