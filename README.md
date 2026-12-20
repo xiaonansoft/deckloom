@@ -65,14 +65,29 @@ Open any live interactive prototype directly in your browser:
 
 ---
 
-## Use as an Agent Skill (Claude Code / Cursor / Codex / Antigravity)
+## Use as an Agent Skill Suite (Claude Code / Cursor / Codex / Antigravity)
 
-Copy or symlink [`skills/anti-slop-slides/SKILL.md`](skills/anti-slop-slides/SKILL.md) into your agent's skills directory:
+DeckLoom bundles **4 modular, pure-English Skills** fused automatically by `ppt_engine/skill_prompts.py` based on your deck's domain:
+
+| Skill | Best For | Key Frameworks Fused | Auto-Matched Art Direction |
+|---|---|---|---|
+| [`anti-slop-slides`](skills/anti-slop-slides/SKILL.md) | **Always active** (Visual gate) | Hard bans on card soup, polarity rhythm, Chrome 2× audit, blind A/B rollback | All 4 directions |
+| [`consulting-pyramid-deck`](skills/consulting-pyramid-deck/SKILL.md) | Board reviews, QBRs, strategy reports | McKinsey Pyramid Principle, SCQ, MECE, Ghost Deck test, Action Titles | `swiss_cobalt` |
+| [`academic-paper-defense`](skills/academic-paper-defense/SKILL.md) | Conference orals, thesis defenses, clinical readouts | Untouched 200 DPI figures, monochrome + 1 accent, equation axis discipline | `keynote_obsidian` / `nature_editorial` |
+| [`yc-keynote-pitch`](skills/yc-keynote-pitch/SKILL.md) | Seed/Series A pitches, product launches | 10-slide YC arc, 40-word cap, extreme scale contrast, keyboard HTML/Tailwind | `kinetic_studio` |
 
 ```bash
 git clone https://github.com/xiaonansoft/deckloom.git
-# Example for Claude Code / Antigravity:
-cp -r deckloom/skills/anti-slop-slides ~/.claude/skills/
+# Install all 4 skills into Claude Code / Antigravity:
+cp -r deckloom/skills/anti-slop-slides deckloom/skills/consulting-pyramid-deck \
+      deckloom/skills/academic-paper-defense deckloom/skills/yc-keynote-pitch ~/.claude/skills/
+```
+
+Or fuse them directly in Python:
+```python
+from ppt_engine.skill_prompts import build_fused_deck_prompt
+fused = build_fused_deck_prompt("Q4 2026 Board Review", "ARR growth, gross margin, FY2027 forecast")
+print(fused["art_direction_id"], fused["domain_skill"], fused["visual_skill"])
 ```
 
 ---
