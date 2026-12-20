@@ -12,10 +12,14 @@ Implements the PPTAgent-style reflective review loop using local headless Chrome
 
 from __future__ import annotations
 
+import base64
+import io
 import json
+import os
 import re
 import subprocess
 import time
+import urllib.request
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Optional
@@ -43,6 +47,10 @@ class SlideAudit:
     polarity: str  # "dark" | "light" | "balanced"
     score: float
     issues: list[str] = field(default_factory=list)
+    vlm_checks: dict[str, bool] = field(default_factory=dict)
+    vlm_score: Optional[float] = None
+    vlm_issues: list[str] = field(default_factory=list)
+    vlm_exact_fix: str = ""
 
 
 @dataclass
@@ -199,4 +207,177 @@ def run_visual_iteration(
         with log_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(asdict(report), ensure_ascii=False) + "\n")
 
+    return report
+
+
+# ---------------------------------------------------------------------------
+# VLM-as-a-Judge Checklist Rubric (PresentBench / PPTAgent / mllm-ui-judge)
+# ---------------------------------------------------------------------------
+
+DOMAIN_RUBRIC_ITEMS: dict[str, list[tuple[str, str]]] = {
+    "keynote_obsidian": [
+        ("figures_and_formulas_crisp", "Any diagram, chart, or mathematical equation is sharp, unclipped, and visually centered."),
+    ],
+    "nature_editorial": [
+        ("scientific_rigor_visual", "Scientific figures, labels, and captions are legible, unclipped, and cleanly spaced."),
+    ],
+    "swiss_cobalt": [
+        ("metrics_and_table_aligned", "KPI numbers and table columns align strictly on a crisp grid with unambiguous units."),
+    ],
+    "kinetic_studio": [
+        ("hero_focus_singular", "Slide communicates one bold visual takeaway without visual clutter."),
+    ],
+}
+
+UNIVERSAL_RUBRIC_ITEMS: list[tuple[str, str]] = [
+    ("no_overlap", "Zero text-on-text or element-on-element overlap anywhere on the slide."),
+    ("no_edge_clipping", "No headline, body line, diagram, caption, or page number is clipped by slide edges."),
+    ("high_contrast_readable", "All body text, labels, and metadata have strong contrast against their background."),
+    ("balanced_whitespace", "Whitespace feels intentional and balanced — neither cramped nor awkwardly empty."),
+    ("clear_visual_hierarchy", "Eye moves immediately from focal point (title/KPI/hero) to supporting details."),
+    ("not_generic_card_soup", "Layout feels editorial and bespoke, not cluttered with repetitive rounded white boxes."),
+    ("zero_placeholder_artifacts", "No lorem ipsum, broken image icons, stray markup, dummy QR codes, or clipped labels."),
+]
+
+
+def _build_rubric_prompt(domain_id: str, slide_index: int, slide_count: int) -> str:
+    items = UNIVERSAL_RUBRIC_ITEMS + DOMAIN_RUBRIC_ITEMS.get(domain_id, [])
+    checklist_lines = "\n".join(f'- "{k}": {desc}' for k, desc in items)
+    return (
+        f"You are a strict executive presentation design critic (Slide {slide_index}/{slide_count}, "
+        f"style={domain_id}). Inspect this 16:9 slide screenshot ruthlessly for real pixel defects.\n\n"
+        f"Evaluate every binary checklist item (true = strictly passes, false = any flaw at all):\n"
+        f"{checklist_lines}\n\n"
+        "Respond with STRICT JSON ONLY (no markdown fences):\n"
+        "{\n"
+        '  "checks": {"<key>": true/false, ...},\n'
+        '  "issues": ["specific concrete pixel defect with location, e.g. Slide 4 diagram top arrow touches label", ...],\n'
+        '  "exact_fix": "one concise CSS/Tailwind/layout edit to fix the worst defect, or empty string if flawless"\n'
+        "}"
+    )
+
+
+def _encode_image_for_vlm(png_path: Path, max_w: int = 1024, quality: int = 80) -> str:
+    """Downscale 2x retina PNGs to crisp 1024px JPEG so VLM calls stay fast & reliable."""
+    with Image.open(png_path) as im:
+        rgb = im.convert("RGB")
+        if rgb.width > max_w:
+            new_h = int(rgb.height * (max_w / float(rgb.width)))
+            rgb = rgb.resize((max_w, new_h), Image.Resampling.LANCZOS)
+        buf = io.BytesIO()
+        rgb.save(buf, format="JPEG", quality=quality, optimize=True)
+    return base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+def call_vlm_checklist_judge(
+    png_path: Path,
+    *,
+    slide_index: int,
+    slide_count: int,
+    domain_id: str = "keynote_obsidian",
+    api_key: str,
+    base_url: str = "https://ark.cn-beijing.volces.com/api/v3",
+    model: str = "doubao-seed-2-1-pro-260915",
+    timeout_s: int = 25,
+    max_retries: int = 2,
+) -> dict:
+    """Evaluate a single rendered slide screenshot with a strict binary Yes/No VLM rubric."""
+    b64 = _encode_image_for_vlm(png_path)
+    prompt = _build_rubric_prompt(domain_id, slide_index, slide_count)
+    payload = json.dumps({
+        "model": model,
+        "temperature": 0.1,
+        "max_tokens": 500,
+        "thinking": {"type": "disabled"},
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": prompt},
+                    {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}},
+                ],
+            }
+        ],
+    }).encode("utf-8")
+
+    last_err: Optional[Exception] = None
+    data = None
+    for attempt in range(max_retries + 1):
+        req = urllib.request.Request(
+            f"{base_url.rstrip('/')}/chat/completions",
+            data=payload,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            break
+        except Exception as exc:
+            last_err = exc
+            if attempt < max_retries:
+                time.sleep(1.0)
+    if data is None:
+        raise RuntimeError(f"VLM judge failed after {max_retries + 1} attempts: {last_err}")
+
+    raw = data["choices"][0]["message"]["content"].strip()
+    raw = re.sub(r"^```(?:json)?\s*", "", raw)
+    raw = re.sub(r"\s*```$", "", raw)
+    parsed = json.loads(raw)
+
+    checks = {str(k): bool(v) for k, v in (parsed.get("checks") or {}).items()}
+    total = max(1, len(checks))
+    passed_count = sum(1 for v in checks.values() if v)
+    score = round(10.0 * passed_count / total, 2)
+    return {
+        "checks": checks,
+        "score": score,
+        "issues": [str(x) for x in (parsed.get("issues") or []) if str(x).strip()],
+        "exact_fix": str(parsed.get("exact_fix") or "").strip(),
+    }
+
+
+def apply_vlm_judge_to_report(
+    report: DeckIterationReport,
+    *,
+    domain_id: str = "keynote_obsidian",
+    api_key: Optional[str] = None,
+    base_url: str = "https://ark.cn-beijing.volces.com/api/v3",
+    model: str = "doubao-seed-2-1-pro-260915",
+    log_path: Optional[Path] = None,
+    pass_threshold: float = 8.5,
+) -> DeckIterationReport:
+    """Run VLM checklist judge over every already-rendered slide in `report`."""
+    key = api_key or os.environ.get("ARK_API_KEY", "")
+    if not key:
+        raise RuntimeError("Missing ARK_API_KEY for VLM checklist judge.")
+
+    for sa in report.slides:
+        res = call_vlm_checklist_judge(
+            Path(sa.screenshot_path),
+            slide_index=sa.slide_index,
+            slide_count=report.slide_count,
+            domain_id=domain_id,
+            api_key=key,
+            base_url=base_url,
+            model=model,
+        )
+        sa.vlm_checks = res["checks"]
+        sa.vlm_score = res["score"]
+        sa.vlm_issues = res["issues"]
+        sa.vlm_exact_fix = res["exact_fix"]
+
+    vlm_scores = [sa.vlm_score for sa in report.slides if sa.vlm_score is not None]
+    if vlm_scores:
+        report.avg_score = round(sum(vlm_scores) / len(vlm_scores), 2)
+    total_vlm_issues = sum(len(sa.vlm_issues) for sa in report.slides)
+    report.passed = (report.avg_score >= pass_threshold and total_vlm_issues == 0 and not report.monotony_warnings)
+
+    if log_path is not None:
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        with log_path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(asdict(report), ensure_ascii=False) + "\n")
     return report
