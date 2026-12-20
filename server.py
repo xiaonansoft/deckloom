@@ -715,12 +715,12 @@ def create_app(
     def create_blank_project(req: CreateBlankReq) -> dict[str, Any]:
         opts = req.options or DeckOptions()
         proj = Project(
-            name=req.name.strip() or "未命名演示文稿",
+            name=req.name.strip() or "Untitled Presentation",
             global_blueprint=build_global_blueprint(req.name, opts),
             options=opts,
             pages=[
-                SlideCard(type="text", page_role="封面页", title=req.name.strip() or "演示标题", content="汇报人｜2026年"),
-                SlideCard(type="text", page_role="正文页", title="核心内容", content="在此输入本页核心观点、数据或案例要点…"),
+                SlideCard(type="text", page_role="封面页", title=req.name.strip() or "Presentation Title", content="Presenter | 2026"),
+                SlideCard(type="text", page_role="正文页", title="Key Takeaway", content="Add your core argument, supporting metrics, or case study here…"),
             ],
         )
         store.save_project(proj)

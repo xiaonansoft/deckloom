@@ -73,7 +73,7 @@ LAYOUT_CATALOG: list[dict[str, str]] = [
 
 class TemplateHeader(BaseModel):
     kicker: str = ""
-    title: str = "未命名标题"
+    title: str = "Untitled Slide"
     subtitle: str = ""
 
 
