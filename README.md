@@ -5,6 +5,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F172A.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11+-1D4ED8.svg)](pyproject.toml)
+[![Live Demo](https://img.shields.io/badge/Live_Gallery-GitHub_Pages-E05219.svg)](https://xiaonansoft.github.io/deckloom/)
 
 ---
 

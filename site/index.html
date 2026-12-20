@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeckLoom — Anti-AI-Slop Slide Gallery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      background: #090D16;
+      color: #F4F2EC;
+      font-family: Inter, system-ui, sans-serif;
+    }
+    .font-serif { font-family: "Instrument Serif", Georgia, serif; }
+    .font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="max-w-6xl mx-auto px-6 py-16 md:py-24">
+    <!-- Hero -->
+    <header class="border-b border-white/15 pb-12 mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8">
+      <div class="max-w-2xl">
+        <div class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#F7A078] mb-4">
+          DeckLoom · Live Interactive Gallery
+        </div>
+        <h1 class="font-serif text-6xl md:text-7xl leading-[0.95] text-[#FAF8F5]">
+          Anti-AI-Slop<br /><span class="italic text-[#F7A078]">Slide Decks</span>
+        </h1>
+        <p class="mt-6 text-slate-300 text-lg font-light leading-relaxed">
+          One open-source engine &amp; Agent Skill suite. Auto-matched art direction, untouched source figures, and a blind VLM critic loop that keeps wins and reverts regressions.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a
+          href="https://github.com/xiaonansoft/deckloom"
+          class="px-5 py-2.5 rounded-full bg-[#E05219] text-white text-sm font-medium hover:bg-[#c84612] transition"
+        >
+          Star on GitHub →
+        </a>
+        <a
+          href="#proof"
+          class="px-5 py-2.5 rounded-full border border-white/20 text-slate-200 text-sm font-medium hover:bg-white/10 transition"
+        >
+          See v1 → v3 Proof
+        </a>
+      </div>
+    </header>
+
+    <!-- 4 Interactive Worlds -->
+    <section class="mb-20">
+      <div class="flex items-baseline justify-between mb-8">
+        <h2 class="font-serif text-3xl text-white">One Engine. Four Completely Different Worlds.</h2>
+        <span class="font-mono text-[11px] text-slate-400">Keys: ← / → · G grid · N notes · F fullscreen</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <a href="examples/html_tailwind_transformer/index.html" class="group block border border-white/15 bg-white/[0.03] overflow-hidden hover:border-[#F7A078]/60 transition">
+          <div class="aspect-video overflow-hidden bg-black">
+            <img src="docs/assets/auto_v2_slide_1.png" alt="Attention Is All You Need" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
+          </div>
+          <div class="p-6 flex items-baseline justify-between gap-4">
+            <div>
+              <div class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#F7A078]">Keynote Obsidian × Terracotta</div>
+              <h3 class="font-serif text-2xl text-white mt-1">Attention Is All You Need</h3>
+              <p class="text-xs text-slate-400 mt-1">AI / ML paper defense · 6 interactive slides · untouched figures</p>
+            </div>
+            <span class="font-mono text-xs text-slate-300 group-hover:text-[#F7A078] shrink-0">Open →</span>
+          </div>
+        </a>
+
+        <a href="examples/domain_launch_kinetic/index.html" class="group block border border-white/15 bg-white/[0.03] overflow-hidden hover:border-[#FB7185]/60 transition">
+          <div class="aspect-video overflow-hidden bg-black">
+            <img src="docs/assets/domain_launch_kinetic.png" alt="iPhone 2007 Keynote" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
+          </div>
+          <div class="p-6 flex items-baseline justify-between gap-4">
+            <div>
+              <div class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#FB7185]">Kinetic Studio × Vermilion</div>
+              <h3 class="font-serif text-2xl text-white mt-1">iPhone 2007 Keynote</h3>
+              <p class="text-xs text-slate-400 mt-1">Product launch / pitch · 4 interactive slides · smoked-glass hero art</p>
+            </div>
+            <span class="font-mono text-xs text-slate-300 group-hover:text-[#FB7185] shrink-0">Open →</span>
+          </div>
+        </a>
+
+        <a href="examples/domain_finance_cobalt/index.html" class="group block border border-white/15 bg-white/[0.03] overflow-hidden hover:border-[#60A5FA]/60 transition">
+          <div class="aspect-video overflow-hidden bg-black">
+            <img src="docs/assets/domain_finance_cobalt.png" alt="Q4 2026 Board Review" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
+          </div>
+          <div class="p-6 flex items-baseline justify-between gap-4">
+            <div>
+              <div class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#60A5FA]">Swiss Concrete × Electric Cobalt</div>
+              <h3 class="font-serif text-2xl text-white mt-1">Q4 2026 Board Review</h3>
+              <p class="text-xs text-slate-400 mt-1">Consulting Pyramid · monumental KPIs · booktabs cohort table</p>
+            </div>
+            <span class="font-mono text-xs text-slate-300 group-hover:text-[#60A5FA] shrink-0">Open →</span>
+          </div>
+        </a>
+
+        <a href="examples/domain_biomed_forest/index.html" class="group block border border-white/15 bg-white/[0.03] overflow-hidden hover:border-[#7BC4AA]/60 transition">
+          <div class="aspect-video overflow-hidden bg-black">
+            <img src="docs/assets/domain_biomed_forest.png" alt="CRISPR-Cas9 Clinical Trial" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
+          </div>
+          <div class="p-6 flex items-baseline justify-between gap-4">
+            <div>
+              <div class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#7BC4AA]">Editorial Ivory × Botanical Forest</div>
+              <h3 class="font-serif text-2xl text-white mt-1">CRISPR-Cas9 Clinical Trial</h3>
+              <p class="text-xs text-slate-400 mt-1">Phase II clinical readout · clean SVG efficacy bar chart</p>
+            </div>
+            <span class="font-mono text-xs text-slate-300 group-hover:text-[#7BC4AA] shrink-0">Open →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Blind A/B Proof -->
+    <section id="proof" class="border-t border-white/15 pt-14 mb-16">
+      <div class="font-mono text-[11px] tracking-[0.2em] uppercase text-[#F7A078] mb-3">Blind Pairwise Hill-Climbing</div>
+      <h2 class="font-serif text-4xl text-white mb-8">Keep improvements. Automatically revert noisy edits.</h2>
+      <div class="space-y-8">
+        <div>
+          <p class="text-sm text-slate-300 mb-3"><strong class="text-white">Slide 2:</strong> 7.0 → 8.2 → <span class="text-[#F7A078] font-mono">9.1</span> (kept v3)</p>
+          <img src="docs/assets/evolution_v1_v2_v3_slide_2.png" alt="Slide 2 evolution" class="w-full border border-white/10" />
+        </div>
+        <div>
+          <p class="text-sm text-slate-300 mb-3"><strong class="text-white">Slide 4:</strong> 6.0 → <span class="text-[#F7A078] font-mono">9.0</span> → 8.0 (caught extra orange dot &amp; auto-reverted)</p>
+          <img src="docs/assets/evolution_v1_v2_v3_slide_4.png" alt="Slide 4 evolution" class="w-full border border-white/10" />
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-white/15 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+      <span>MIT License · Open-source Agent Skill Suite + Python Engine</span>
+      <a href="https://github.com/xiaonansoft/deckloom" class="font-mono text-slate-200 hover:text-[#F7A078]">github.com/xiaonansoft/deckloom</a>
+    </footer>
+  </div>
+</body>
+</html>
