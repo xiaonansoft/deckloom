@@ -59,10 +59,10 @@ def _is_origin_allowed(origin: str) -> bool:
     return norm in _extra_allowed_origins()
 
 
-async def _read_upload_limited(upload: UploadFile, max_bytes: int, label: str = "文件") -> bytes:
+async def _read_upload_limited(upload: UploadFile, max_bytes: int, label: str = "File") -> bytes:
     raw = await upload.read(max_bytes + 1)
     if len(raw) > max_bytes:
-        raise HTTPException(status_code=413, detail=f"{label}过大（上限 {max_bytes // (1024 * 1024)} MB）")
+        raise HTTPException(status_code=413, detail=f"{label} exceeds maximum size ({max_bytes // (1024 * 1024)} MB)")
     return raw
 
 
@@ -78,7 +78,7 @@ class JobState(BaseModel):
     status: Literal["queued", "running", "completed", "failed"] = "queued"
     done: int = 0
     total: int = 1
-    message: str = "任务已提交…"
+    message: str = "Job queued…"
     result: Optional[dict[str, Any]] = None
     error: Optional[str] = None
     updated_at: float = Field(default_factory=time.time)
@@ -102,7 +102,7 @@ class SettingsUpdateReq(BaseModel):
 
 
 class CreateBlankReq(BaseModel):
-    name: str = "未命名演示文稿"
+    name: str = "Untitled Presentation"
     options: Optional[DeckOptions] = None
 
 
@@ -130,7 +130,7 @@ class AddPageReq(BaseModel):
     type: Literal["text", "image"] = "text"
     page_role: PageRole = "正文页"
     render_mode: RenderMode = "auto"
-    title: str = "新建页面"
+    title: str = "New Slide"
     content: str = ""
     custom_prompt: str = ""
     insert_index: Optional[int] = None
@@ -216,7 +216,7 @@ class ToggleExtractedAssetReq(BaseModel):
 
 
 class AddCommentReq(BaseModel):
-    author: str = "评审人"
+    author: str = "Reviewer"
     text: str
 
 
@@ -316,7 +316,7 @@ def create_app(
     async def _guard_cross_origin(request: Request, call_next):
         origin = request.headers.get("origin")
         if origin and not _is_origin_allowed(origin):
-            return JSONResponse(status_code=403, content={"detail": "禁止来自非本地源的跨域请求"})
+            return JSONResponse(status_code=403, content={"detail": "Cross-origin request forbidden"})
         return await call_next(request)
 
     state_lock = threading.Lock()
@@ -362,14 +362,14 @@ def create_app(
         return PPTWorkflowEngine(s, store=store, gemini=ai_client)
 
     def _spawn_job(kind: str, project_id: str, total: int, worker, *, target_page_ids: Optional[list[str]] = None) -> JobState:
-        bus_evt = job_bus.create_job(kind=kind, project_id=project_id, total=max(1, total), message="任务已提交…")
+        bus_evt = job_bus.create_job(kind=kind, project_id=project_id, total=max(1, total), message="Job queued…")
         job_id = bus_evt.job_id
         job = JobState(id=job_id, kind=kind, project_id=project_id, status="running", total=max(1, total))
         with state_lock:
             jobs[job_id] = job
             _prune_legacy_jobs()
         initial_stage = "pptx_build" if kind == "export" else "image_gen"
-        job_bus.publish(job_id, status="running", stage=initial_stage, total=max(1, total), message="任务启动中…")
+        job_bus.publish(job_id, status="running", stage=initial_stage, total=max(1, total), message="Starting job…")
 
         def _infer_stage(msg: str) -> str:
             if kind == "export":
@@ -387,7 +387,7 @@ def create_app(
         def _update(msg: str, done: int, tot: int) -> None:
             with state_lock:
                 if job_id in cancelled_jobs:
-                    raise RuntimeError("任务已被用户手动取消")
+                    raise RuntimeError("Job canceled by user")
                 job.message = msg
                 job.done = done
                 job.total = max(1, tot)
@@ -418,8 +418,8 @@ def create_app(
                 with state_lock:
                     if job_id in cancelled_jobs:
                         job.status = "failed"
-                        job.message = "已取消"
-                        job.error = "已手动取消任务（已完成页面的进度已自动保存）"
+                        job.message = "Canceled"
+                        job.error = "Job canceled manually (completed slide progress has been saved)"
                         job.updated_at = time.time()
                         final_cancelled = True
                     else:
@@ -429,9 +429,9 @@ def create_app(
                         final_done = job.done
                         final_total = job.total
                         job.message = (
-                            f"部分页面失败（{len(failed_ids)} 页），可点击一键重试失败页"
+                            f"Completed with {len(failed_ids)} failed slide(s) — click Retry Failed to recover"
                             if failed_ids
-                            else "已完成"
+                            else "Completed"
                         )
                         final_msg = job.message
                         job.result = res
@@ -453,13 +453,13 @@ def create_app(
                 with state_lock:
                     if job_id in cancelled_jobs:
                         job.status = "failed"
-                        job.message = "已取消"
-                        job.error = "已手动取消任务（已完成页面的进度已自动保存）"
+                        job.message = "Canceled"
+                        job.error = "Job canceled manually (completed slide progress has been saved)"
                         job.updated_at = time.time()
                         return
                     job.status = "failed"
                     job.error = str(exc)
-                    job.message = f"失败：{exc}"
+                    job.message = f"Failed: {exc}"
                     job.updated_at = time.time()
                 job_bus.publish(
                     job_id,
