@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Transformer Architecture — Editable Vector Blueprint">
+<defs><marker id="arrow-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/></marker><marker id="arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/></marker><marker id="arrow-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#60A5FA"/></marker><marker id="arrow-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/></marker><marker id="arrow-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#A5B4FC"/></marker></defs>
+<rect x="0" y="0" width="1280" height="720" fill="#0B1120"/>
+<text x="56" y="54" fill="#F8FAFC" font-family="Georgia, Times New Roman, serif" font-size="30" font-weight="700">Transformer Architecture — Editable Vector Blueprint</text>
+<text x="56" y="80" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="13.5" letter-spacing="0.2">Single manifest.json -&gt; self-contained SVG + native editable PPTX + 2x Retina preview (zero OCR, zero raster text)</text>
+<g id="layer-zones">
+<rect id="zone-input_stage" x="56.0" y="118.0" width="216.0" height="520.0" rx="14.0" ry="14.0" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="70.0" y="140.0" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">INPUT &amp; EMBEDDING</text>
+<rect id="zone-encoder_stack" x="318.0" y="118.0" width="292.0" height="520.0" rx="14.0" ry="14.0" fill="#0E1B33" stroke="#1D4ED8" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="332.0" y="140.0" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">ENCODER STACK  (N = 6 LAYERS)</text>
+<rect id="zone-decoder_stack" x="656.0" y="118.0" width="312.0" height="520.0" rx="14.0" ry="14.0" fill="#111936" stroke="#4F46E5" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="670.0" y="140.0" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">DECODER STACK  (N = 6 LAYERS)</text>
+<rect id="zone-output_head" x="1014.0" y="118.0" width="210.0" height="520.0" rx="14.0" ry="14.0" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="1028.0" y="140.0" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">OUTPUT HEAD</text>
+</g>
+<g id="layer-edges">
+<path id="edge-0" d="M 164.0 242.0 L 164.0 282.0" fill="none" stroke="#38BDF8" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<path id="edge-1" d="M 164.0 490.0 L 164.0 530.0" fill="none" stroke="#818CF8" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-3)"/>
+<path id="edge-2" d="M 258.0 315.0 L 301.0 315.0 L 301.0 212.0 L 344.0 212.0" fill="none" stroke="#38BDF8" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<rect x="277.0" y="253.5" width="48.0" height="20.0" rx="4" fill="#0B1120" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.8"/>
+<text x="301.0" y="267.5" text-anchor="middle" fill="#CBD5E1" font-family="Menlo, Consolas, monospace" font-size="10.5">X_src</text>
+<path id="edge-3" d="M 464.0 248.0 L 464.0 282.0" fill="none" stroke="#60A5FA" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-2)"/>
+<path id="edge-4" d="M 464.0 332.0 L 464.0 368.0" fill="none" stroke="#60A5FA" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-2)"/>
+<path id="edge-5" d="M 464.0 440.0 L 464.0 476.0" fill="none" stroke="#60A5FA" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-2)"/>
+<path id="edge-6" d="M 164.0 596.0 L 164.0 658.0 L 634.0 658.0 L 634.0 154.0 L 812.0 154.0 L 812.0 176.0" fill="none" stroke="#818CF8" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-3)"/>
+<rect x="610.0" y="562.0" width="48.0" height="20.0" rx="4" fill="#0B1120" stroke="#818CF8" stroke-opacity="0.35" stroke-width="0.8"/>
+<text x="634.0" y="576.0" text-anchor="middle" fill="#CBD5E1" font-family="Menlo, Consolas, monospace" font-size="10.5">Y_tgt</text>
+<path id="edge-7" d="M 812.0 246.0 L 812.0 288.0" fill="none" stroke="#A5B4FC" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-4)"/>
+<path id="edge-8" d="M 558.0 501.0 L 621.0 501.0 L 621.0 324.0 L 684.0 324.0" fill="none" stroke="#38BDF8" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#arrow-1)"/>
+<rect x="599.0" y="402.5" width="44.0" height="20.0" rx="4" fill="#0B1120" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="0.8"/>
+<text x="621.0" y="416.5" text-anchor="middle" fill="#CBD5E1" font-family="Menlo, Consolas, monospace" font-size="10.5">K, V</text>
+<path id="edge-9" d="M 812.0 360.0 L 812.0 396.0" fill="none" stroke="#A5B4FC" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-4)"/>
+<path id="edge-10" d="M 812.0 446.0 L 812.0 482.0" fill="none" stroke="#A5B4FC" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-4)"/>
+<path id="edge-11" d="M 812.0 552.0 L 812.0 574.0" fill="none" stroke="#A5B4FC" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-4)"/>
+<path id="edge-12" d="M 906.0 596.0 L 971.0 596.0 L 971.0 282.0 L 1036.0 282.0" fill="none" stroke="#34D399" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-0)"/>
+<rect x="947.0" y="429.0" width="48.0" height="20.0" rx="4" fill="#0B1120" stroke="#34D399" stroke-opacity="0.35" stroke-width="0.8"/>
+<text x="971.0" y="443.0" text-anchor="middle" fill="#CBD5E1" font-family="Menlo, Consolas, monospace" font-size="10.5">H_dec</text>
+<path id="edge-13" d="M 1119.0 316.0 L 1119.0 362.0" fill="none" stroke="#34D399" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-0)"/>
+<path id="edge-14" d="M 1119.0 426.0 L 1119.0 476.0" fill="none" stroke="#34D399" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-0)"/>
+</g>
+<g id="layer-nodes">
+<g id="node-src_tokens">
+<rect x="78.0" y="176.0" width="172.0" height="66.0" rx="10.0" ry="10.0" fill="#172033" stroke="#334155" stroke-width="1.3"/>
+<rect x="78.0" y="184.0" width="4" height="50.0" rx="2" fill="#38BDF8"/>
+<text x="164.0" y="204.4" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="15.0" font-weight="600">Source Tokens</text>
+<text x="164.0" y="223.5" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Subword IDs [B, S]</text>
+</g>
+<g id="node-src_embed">
+<rect x="70.0" y="282.0" width="188.0" height="66.0" rx="10.0" ry="10.0" fill="#172033" stroke="#334155" stroke-width="1.3"/>
+<rect x="70.0" y="290.0" width="4" height="50.0" rx="2" fill="#38BDF8"/>
+<text x="164.0" y="310.4" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="13.0" font-weight="600">Token + Pos Embedding</text>
+<text x="164.0" y="329.5" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">d_model = 512</text>
+</g>
+<g id="node-tgt_tokens">
+<rect x="78.0" y="424.0" width="172.0" height="66.0" rx="10.0" ry="10.0" fill="#172033" stroke="#334155" stroke-width="1.3"/>
+<rect x="78.0" y="432.0" width="4" height="50.0" rx="2" fill="#818CF8"/>
+<text x="164.0" y="452.4" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="15.0" font-weight="600">Shifted Target Tokens</text>
+<text x="164.0" y="471.5" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Autoregressive [B, T]</text>
+</g>
+<g id="node-tgt_embed">
+<rect x="70.0" y="530.0" width="188.0" height="66.0" rx="10.0" ry="10.0" fill="#172033" stroke="#334155" stroke-width="1.3"/>
+<rect x="70.0" y="538.0" width="4" height="50.0" rx="2" fill="#818CF8"/>
+<text x="164.0" y="558.4" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="13.0" font-weight="600">Target + Pos Embedding</text>
+<text x="164.0" y="577.5" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">d_model = 512</text>
+</g>
+<g id="node-enc_mha">
+<rect x="344.0" y="176.0" width="240.0" height="72.0" rx="10.0" ry="10.0" fill="#132A4F" stroke="#2563EB" stroke-width="1.3"/>
+<rect x="344.0" y="184.0" width="4" height="56.0" rx="2" fill="#60A5FA"/>
+<text x="464.0" y="207.0" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="15.0" font-weight="600">Multi-Head Self-Attention</text>
+<text x="464.0" y="227.8" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">8 heads | d_k = 64</text>
+</g>
+<g id="node-enc_norm1">
+<rect x="370.0" y="282.0" width="188.0" height="50.0" rx="25.0" ry="25.0" fill="#15223B" stroke="#3B82F6" stroke-width="1.3"/>
+<text x="464.0" y="303.5" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="13.5" font-weight="600">Add &amp; LayerNorm</text>
+<text x="464.0" y="318.0" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Residual connection</text>
+</g>
+<g id="node-enc_ffn">
+<rect x="344.0" y="368.0" width="240.0" height="72.0" rx="10.0" ry="10.0" fill="#132A4F" stroke="#2563EB" stroke-width="1.3"/>
+<rect x="344.0" y="376.0" width="4" height="56.0" rx="2" fill="#60A5FA"/>
+<text x="464.0" y="399.0" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="15.0" font-weight="600">Position-wise FFN</text>
+<text x="464.0" y="419.8" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Linear(512 -&gt; 2048 -&gt; 512)</text>
+</g>
+<g id="node-enc_norm2">
+<rect x="370.0" y="476.0" width="188.0" height="50.0" rx="25.0" ry="25.0" fill="#15223B" stroke="#3B82F6" stroke-width="1.3"/>
+<text x="464.0" y="497.5" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="13.5" font-weight="600">Add &amp; LayerNorm</text>
+<text x="464.0" y="512.0" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Memory K, V export</text>
+</g>
+<g id="node-attn_formula">
+<rect x="330.0" y="560.0" width="268.0" height="46.0" rx="10.0" ry="10.0" fill="#0B162C" stroke="#1E3A5F" stroke-width="1.3"/>
+<text x="464.0" y="586.3" text-anchor="middle" fill="#93C5FD" font-family="Menlo, Consolas, monospace" font-size="9.8" font-weight="600">Attn(Q,K,V) = softmax(QK^T / sqrt(d_k))V</text>
+</g>
+<g id="node-dec_masked_mha">
+<rect x="684.0" y="176.0" width="256.0" height="70.0" rx="10.0" ry="10.0" fill="#1B214A" stroke="#4F46E5" stroke-width="1.3"/>
+<rect x="684.0" y="184.0" width="4" height="54.0" rx="2" fill="#A5B4FC"/>
+<text x="812.0" y="206.1" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="15.0" font-weight="600">Masked Self-Attention</text>
+<text x="812.0" y="226.4" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Causal lower-triangular mask</text>
+</g>
+<g id="node-dec_cross_mha">
+<rect x="684.0" y="288.0" width="256.0" height="72.0" rx="10.0" ry="10.0" fill="#202557" stroke="#6366F1" stroke-width="1.3"/>
+<rect x="684.0" y="296.0" width="4" height="56.0" rx="2" fill="#818CF8"/>
+<text x="812.0" y="319.0" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="15.0" font-weight="600">Cross-Attention (Q from Dec)</text>
+<text x="812.0" y="339.8" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">K, V from Encoder memory</text>
+</g>
+<g id="node-dec_norm1">
+<rect x="718.0" y="396.0" width="188.0" height="50.0" rx="25.0" ry="25.0" fill="#1B214A" stroke="#6366F1" stroke-width="1.3"/>
+<text x="812.0" y="417.5" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="13.5" font-weight="600">Add &amp; LayerNorm</text>
+<text x="812.0" y="432.0" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Stabilized residuals</text>
+</g>
+<g id="node-dec_ffn">
+<rect x="684.0" y="482.0" width="256.0" height="70.0" rx="10.0" ry="10.0" fill="#1B214A" stroke="#4F46E5" stroke-width="1.3"/>
+<rect x="684.0" y="490.0" width="4" height="54.0" rx="2" fill="#A5B4FC"/>
+<text x="812.0" y="512.1" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="15.0" font-weight="600">Position-wise FFN</text>
+<text x="812.0" y="532.4" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">ReLU activation + Dropout</text>
+</g>
+<g id="node-dec_norm2">
+<rect x="718.0" y="574.0" width="188.0" height="44.0" rx="22.0" ry="22.0" fill="#1B214A" stroke="#6366F1" stroke-width="1.3"/>
+<text x="812.0" y="600.4" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="13.0" font-weight="600">Add &amp; LayerNorm</text>
+</g>
+<g id="node-linear_proj">
+<rect x="1036.0" y="248.0" width="166.0" height="68.0" rx="10.0" ry="10.0" fill="#172033" stroke="#334155" stroke-width="1.3"/>
+<rect x="1036.0" y="256.0" width="4" height="52.0" rx="2" fill="#34D399"/>
+<text x="1119.0" y="277.2" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="15.0" font-weight="600">Linear Projection</text>
+<text x="1119.0" y="297.0" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">d_model -&gt; |V| logits</text>
+</g>
+<g id="node-softmax">
+<rect x="1036.0" y="362.0" width="166.0" height="64.0" rx="10.0" ry="10.0" fill="#0F2922" stroke="#10B981" stroke-width="1.3"/>
+<rect x="1036.0" y="370.0" width="4" height="48.0" rx="2" fill="#34D399"/>
+<text x="1119.0" y="389.5" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="15.0" font-weight="600">Softmax</text>
+<text x="1119.0" y="408.1" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Next-token probs</text>
+</g>
+<g id="node-out_probs">
+<rect x="1036.0" y="476.0" width="166.0" height="64.0" rx="12.0" ry="12.0" fill="#10B981" stroke="#34D399" stroke-width="1.3"/>
+<text x="1119.0" y="503.5" text-anchor="middle" fill="#052E16" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="15.0" font-weight="600">Predicted Token</text>
+<text x="1119.0" y="522.1" text-anchor="middle" fill="#064E3B" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Greedy / Beam search</text>
+</g>
+</g>
+<text x="56" y="694" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Adapted from Vaswani et al. (2017), Attention Is All You Need. Every box, label, and arrow is editable in both SVG and PowerPoint.</text>
+<text x="1224" y="694" text-anchor="end" fill="#94A3B8" font-family="Menlo, Consolas, monospace" font-size="10.5">DeckLoom FigureManifest v1</text>
+</svg>
