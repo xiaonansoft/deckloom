@@ -511,7 +511,7 @@ export const DeckWorkspace: React.FC<Props> = ({
   };
 
   const handleExport = async (
-    mode: "native_layered_pptx" | "editable_pptx" | "native_restyle_pptx" | "poster_layer_pptx" | "reconstruct_pptx" | "template_pptx" | "image_pptx" | "pdf" | "delivery_pack",
+    mode: "html_editorial" | "native_editorial_pptx" | "native_layered_pptx" | "editable_pptx" | "native_restyle_pptx" | "poster_layer_pptx" | "reconstruct_pptx" | "template_pptx" | "image_pptx" | "pdf" | "delivery_pack",
     pageIds?: string[]
   ) => {
     setExportDrawerOpen(false);
@@ -1686,6 +1686,42 @@ export const DeckWorkspace: React.FC<Props> = ({
                     </div>
                     <div className="mt-1 text-xs text-violet-900/80">
                       Exports 100% native PPT shapes, tables, and text boxes across 8 business layouts in milliseconds.
+                    </div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={!hasTextPages}
+                  onClick={() => handleExport("html_editorial")}
+                  className="flex w-full items-start gap-3.5 rounded-xl border-2 border-orange-500/90 bg-orange-50/80 p-4 text-left transition hover:bg-orange-100/80 disabled:cursor-not-allowed disabled:opacity-45"
+                >
+                  <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-orange-700" />
+                  <div>
+                    <div className="flex items-center gap-2 text-sm font-extrabold text-orange-950">
+                      HTML Editorial Deck (Anti-Slop)
+                      <span className="rounded-full bg-orange-600 px-2 py-0.5 text-[10px] text-white">Recommended · Instant</span>
+                    </div>
+                    <div className="mt-1 text-xs text-orange-900/85">
+                      Auto-matches art direction &amp; polarity rhythm, embeds untouched paper figures, includes keyboard navigation, speaker notes &amp; 16:9 PDF print.
+                    </div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={!hasTextPages}
+                  onClick={() => handleExport("native_editorial_pptx")}
+                  className="flex w-full items-start gap-3.5 rounded-xl border-2 border-slate-500/80 bg-slate-50 p-4 text-left transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-45"
+                >
+                  <Layers className="mt-0.5 h-5 w-5 shrink-0 text-slate-700" />
+                  <div>
+                    <div className="flex items-center gap-2 text-sm font-extrabold text-slate-950">
+                      Pure Native Editorial PPTX
+                      <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] text-white">0 OCR · Editable</span>
+                    </div>
+                    <div className="mt-1 text-xs text-slate-700">
+                      100% native PowerPoint text, KPI cards, tables &amp; speaker notes — tiny file size, zero spelling artifacts.
                     </div>
                   </div>
                 </button>

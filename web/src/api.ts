@@ -382,7 +382,7 @@ export const api = {
   startExport: (
     projectId: string,
     payload: {
-      mode: "native_layered_pptx" | "editable_pptx" | "native_restyle_pptx" | "poster_layer_pptx" | "reconstruct_pptx" | "template_pptx" | "image_pptx" | "pdf" | "delivery_pack";
+      mode: "html_editorial" | "native_editorial_pptx" | "native_layered_pptx" | "editable_pptx" | "native_restyle_pptx" | "poster_layer_pptx" | "reconstruct_pptx" | "template_pptx" | "image_pptx" | "pdf" | "delivery_pack";
       page_ids?: string[];
       use_ai_inpaint?: boolean;
     }

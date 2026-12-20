@@ -277,10 +277,10 @@ def extract_paper_content_and_figures(
                     for r in above_imgs[1:]:
                         union.include_rect(r)
                     crop_rect = fitz.Rect(
-                        max(0.0, union.x0 - 8),
-                        max(0.0, union.y0 - 8),
-                        min(pw, union.x1 + 8),
-                        min(ph, union.y1 + 6),
+                        max(0.0, union.x0 - 12),
+                        max(0.0, union.y0 - 24),
+                        min(pw, union.x1 + 12),
+                        min(ph, union.y1 + 8),
                     )
                 else:
                     # Strategy B: vector figure above caption (between previous text block and caption)
@@ -297,9 +297,9 @@ def extract_paper_content_and_figures(
                     fig_h = cap_rect.y0 - prev_y1
                     if fig_h >= ph * 0.11:
                         crop_rect = fitz.Rect(
-                            max(0.0, col_left + 12),
-                            max(0.0, prev_y1 + 4),
-                            min(pw, col_right - 12),
+                            max(0.0, col_left + 8),
+                            max(0.0, prev_y1 - 2),
+                            min(pw, col_right - 8),
                             max(prev_y1 + 20, cap_rect.y0 - 4),
                         )
 
