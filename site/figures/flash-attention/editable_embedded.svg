@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="FlashAttention: IO-Aware Tiled Exact Attention">
+<defs><marker id="arrow-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/></marker><marker id="arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/></marker></defs>
+<rect x="0" y="0" width="1280" height="720" fill="#0B1120"/>
+<text x="56" y="54" fill="#F8FAFC" font-family="Georgia, Times New Roman, serif" font-size="30" font-weight="700">FlashAttention: IO-Aware Tiled Exact Attention</text>
+<text x="56" y="80" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="13.5" letter-spacing="0.2">Fuses softmax + masking in fast on-chip SRAM to avoid materializing the O(N^2) matrix in HBM</text>
+<g id="layer-zones">
+<rect id="zone-stage_0" x="56.0" y="118.0" width="266.5" height="534.0" rx="14.0" ry="14.0" fill="#111C34" stroke="#243452" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="70.0" y="140.0" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">SLOW HBM MEMORY</text>
+<rect id="zone-stage_1" x="356.5" y="118.0" width="266.5" height="534.0" rx="14.0" ry="14.0" fill="#111C34" stroke="#243452" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="370.5" y="140.0" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">FAST ON-CHIP SRAM</text>
+<rect id="zone-stage_2" x="657.0" y="118.0" width="266.5" height="534.0" rx="14.0" ry="14.0" fill="#111C34" stroke="#243452" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="671.0" y="140.0" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">ONLINE SOFTMAX</text>
+<rect id="zone-stage_3" x="957.5" y="118.0" width="266.5" height="534.0" rx="14.0" ry="14.0" fill="#111C34" stroke="#243452" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="971.5" y="140.0" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">HBM WRITEBACK</text>
+</g>
+<g id="layer-edges">
+<path id="edge-0" d="M 302.5 335.0 L 376.5 335.0" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<rect x="308.7" y="325.0" width="61.6" height="20.0" rx="4" fill="#0B1120" stroke="#64748B" stroke-opacity="0.35" stroke-width="0.8"/>
+<text x="339.5" y="339.0" text-anchor="middle" fill="#F8FAFC" font-family="Menlo, Consolas, monospace" font-size="10.5">Tile IO</text>
+<path id="edge-1" d="M 489.8 378.0 L 489.8 414.0" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<path id="edge-2" d="M 603.0 457.0 L 640.0 457.0 L 640.0 274.0 L 677.0 274.0" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<rect x="618.0" y="355.5" width="44.0" height="20.0" rx="4" fill="#0B1120" stroke="#64748B" stroke-opacity="0.35" stroke-width="0.8"/>
+<text x="640.0" y="369.5" text-anchor="middle" fill="#F8FAFC" font-family="Menlo, Consolas, monospace" font-size="10.5">S_ij</text>
+<path id="edge-3" d="M 790.2 317.0 L 790.2 353.0" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#arrow-0)"/>
+<path id="edge-4" d="M 790.2 439.0 L 790.2 475.0" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<path id="edge-5" d="M 903.5 518.0 L 940.5 518.0 L 940.5 396.0 L 977.5 396.0" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<rect x="918.5" y="447.0" width="44.0" height="20.0" rx="4" fill="#0B1120" stroke="#64748B" stroke-opacity="0.35" stroke-width="0.8"/>
+<text x="940.5" y="461.0" text-anchor="middle" fill="#F8FAFC" font-family="Menlo, Consolas, monospace" font-size="10.5">O_i</text>
+</g>
+<g id="layer-nodes">
+<g id="node-hbm_q">
+<rect x="76.0" y="292.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#162440" stroke="#334155" stroke-width="1.3"/>
+<rect x="76.0" y="300.0" width="4" height="70.0" rx="2" fill="#38BDF8"/>
+<text x="189.2" y="329.0" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">Q, K, V Blocks</text>
+<text x="189.2" y="353.9" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">High-bandwidth memory (40 GB)</text>
+</g>
+<g id="node-hbm_skip">
+<rect x="76.0" y="431.0" width="226.5" height="52.0" rx="26.0" ry="26.0" fill="#162440" stroke="#334155" stroke-width="1.3"/>
+<text x="189.2" y="453.4" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="13.0" font-weight="600">No N x N Matrix</text>
+<text x="189.2" y="468.4" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.1">Eliminates O(N^2) HBM read/write</text>
+</g>
+<g id="node-sram_load">
+<rect x="376.5" y="292.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#10B981" stroke="#34D399" stroke-width="1.3"/>
+<text x="489.8" y="329.0" text-anchor="middle" fill="#052E16" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">Load Tiles Q_i, K_j, V_j</text>
+<text x="489.8" y="353.9" text-anchor="middle" fill="#064E3B" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Fast SRAM (20 MB, ~19 TB/s)</text>
+</g>
+<g id="node-sram_qk">
+<rect x="376.5" y="414.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#162440" stroke="#334155" stroke-width="1.3"/>
+<rect x="376.5" y="422.0" width="4" height="70.0" rx="2" fill="#60A5FA"/>
+<text x="489.8" y="451.0" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">Compute S_ij = Q_i K_j^T</text>
+<text x="489.8" y="475.9" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Tiled matmul in register file</text>
+</g>
+<g id="node-online_max">
+<rect x="677.0" y="231.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#162440" stroke="#334155" stroke-width="1.3"/>
+<rect x="677.0" y="239.0" width="4" height="70.0" rx="2" fill="#818CF8"/>
+<text x="790.2" y="268.0" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">Running Row Max m_i</text>
+<text x="790.2" y="292.9" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Numerically stable rescaling</text>
+</g>
+<g id="node-online_eq">
+<rect x="677.0" y="353.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#111C34" stroke="#818CF8" stroke-width="1.3"/>
+<text x="790.2" y="399.7" text-anchor="middle" fill="#818CF8" font-family="Menlo, Consolas, monospace" font-size="10.8" font-weight="600">l_i = exp(m - m&#x27;)*l + sum(P)</text>
+</g>
+<g id="node-accum_o">
+<rect x="677.0" y="475.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#162440" stroke="#334155" stroke-width="1.3"/>
+<rect x="677.0" y="483.0" width="4" height="70.0" rx="2" fill="#818CF8"/>
+<text x="790.2" y="512.0" text-anchor="middle" fill="#F8FAFC" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">Update Output Tile O_i</text>
+<text x="790.2" y="536.9" text-anchor="middle" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Single fused CUDA kernel</text>
+</g>
+<g id="node-write_o">
+<rect x="977.5" y="353.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#10B981" stroke="#34D399" stroke-width="1.3"/>
+<text x="1090.8" y="390.0" text-anchor="middle" fill="#052E16" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">Final Output O &amp; Stats</text>
+<text x="1090.8" y="414.9" text-anchor="middle" fill="#064E3B" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Exact attention, 2-4x speedup</text>
+</g>
+</g>
+<text x="56" y="694" fill="#94A3B8" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Adapted from Dao et al. (2022), FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness.</text>
+<text x="1224" y="694" text-anchor="end" fill="#94A3B8" font-family="Menlo, Consolas, monospace" font-size="10.5">DeckLoom Midnight Arch Theme</text>
+</svg>

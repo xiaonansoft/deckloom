@@ -91,3 +91,25 @@ def test_render_editable_svg_escapes_xml():
     svg = render_editable_svg(m)
     assert "A &amp; B &lt;test&gt;" in svg
     assert "x &lt; y &amp; z" in svg
+
+
+def test_journal_presets_and_report(tmp_path: Path):
+    from ppt_engine.figure_manifest import JOURNAL_PRESETS, resolve_journal_preset
+
+    assert "nature_single" in JOURNAL_PRESETS
+    assert "cell_double" in JOURNAL_PRESETS
+    assert "science_double" in JOURNAL_PRESETS
+
+    info = resolve_journal_preset("nature_double", aspect_ratio=16 / 9, dpi=300)
+    assert info["width_mm"] == 183.0
+    assert info["width_px"] > 2000
+
+    artifacts = export_figure_package(
+        _sample_manifest(),
+        tmp_path / "journal_pkg",
+        render_preview=False,
+        journal_preset="nature_double",
+    )
+    report = artifacts["report"].read_text(encoding="utf-8")
+    assert "Nature — Double Column (183 mm)" in report
+    assert "300 DPI" in report

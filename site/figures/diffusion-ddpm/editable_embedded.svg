@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Diffusion (DDPM): Forward Noising &amp; Reverse Denoising">
+<defs><marker id="arrow-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/></marker><marker id="arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A"/></marker></defs>
+<rect x="0" y="0" width="1280" height="720" fill="#F8FAFC"/>
+<text x="56" y="54" fill="#090D16" font-family="Georgia, Times New Roman, serif" font-size="30" font-weight="700">Diffusion (DDPM): Forward Noising &amp; Reverse Denoising</text>
+<text x="56" y="80" fill="#475569" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="13.5" letter-spacing="0.2">Trains a U-Net to predict added Gaussian noise at timestep t, reversing corruption step by step</text>
+<g id="layer-zones">
+<rect id="zone-stage_0" x="56.0" y="118.0" width="266.5" height="534.0" rx="14.0" ry="14.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="70.0" y="140.0" fill="#1E40AF" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">CLEAN DATA X_0</text>
+<rect id="zone-stage_1" x="356.5" y="118.0" width="266.5" height="534.0" rx="14.0" ry="14.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="370.5" y="140.0" fill="#1E40AF" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">FORWARD PROCESS Q</text>
+<rect id="zone-stage_2" x="657.0" y="118.0" width="266.5" height="534.0" rx="14.0" ry="14.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="671.0" y="140.0" fill="#1E40AF" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">NOISE PREDICTOR</text>
+<rect id="zone-stage_3" x="957.5" y="118.0" width="266.5" height="534.0" rx="14.0" ry="14.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="971.5" y="140.0" fill="#1E40AF" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">REVERSE SAMPLING P</text>
+</g>
+<g id="layer-edges">
+<path id="edge-0" d="M 302.5 396.0 L 339.5 396.0 L 339.5 335.0 L 376.5 335.0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<rect x="308.7" y="355.5" width="61.6" height="20.0" rx="4" fill="#F8FAFC" stroke="#1E3A8A" stroke-opacity="0.35" stroke-width="0.8"/>
+<text x="339.5" y="369.5" text-anchor="middle" fill="#090D16" font-family="Menlo, Consolas, monospace" font-size="10.5">t steps</text>
+<path id="edge-1" d="M 489.8 378.0 L 489.8 431.0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<path id="edge-2" d="M 603.0 457.0 L 640.0 457.0 L 640.0 335.0 L 677.0 335.0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<rect x="612.6" y="386.0" width="54.8" height="20.0" rx="4" fill="#F8FAFC" stroke="#1E3A8A" stroke-opacity="0.35" stroke-width="0.8"/>
+<text x="640.0" y="400.0" text-anchor="middle" fill="#090D16" font-family="Menlo, Consolas, monospace" font-size="10.5">x_t, t</text>
+<path id="edge-3" d="M 790.2 414.0 L 790.2 378.0" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#arrow-0)"/>
+<path id="edge-4" d="M 903.5 335.0 L 977.5 335.0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<rect x="909.7" y="325.0" width="61.6" height="20.0" rx="4" fill="#F8FAFC" stroke="#1E3A8A" stroke-opacity="0.35" stroke-width="0.8"/>
+<text x="940.5" y="339.0" text-anchor="middle" fill="#090D16" font-family="Menlo, Consolas, monospace" font-size="10.5">eps_hat</text>
+<path id="edge-5" d="M 1090.8 378.0 L 1090.8 414.0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<rect x="1063.3" y="386.0" width="54.8" height="20.0" rx="4" fill="#F8FAFC" stroke="#1E3A8A" stroke-opacity="0.35" stroke-width="0.8"/>
+<text x="1090.8" y="400.0" text-anchor="middle" fill="#090D16" font-family="Menlo, Consolas, monospace" font-size="10.5">t -&gt; 0</text>
+</g>
+<g id="layer-nodes">
+<g id="node-x0">
+<rect x="76.0" y="353.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.3"/>
+<rect x="76.0" y="361.0" width="4" height="70.0" rx="2" fill="#1D4ED8"/>
+<text x="189.2" y="390.0" text-anchor="middle" fill="#0F172A" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">Clean Image x_0</text>
+<text x="189.2" y="414.9" text-anchor="middle" fill="#475569" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Target distribution q(x_0)</text>
+</g>
+<g id="node-fwd_q">
+<rect x="376.5" y="292.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.3"/>
+<rect x="376.5" y="300.0" width="4" height="70.0" rx="2" fill="#0284C7"/>
+<text x="489.8" y="329.0" text-anchor="middle" fill="#0F172A" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">Add Gaussian Noise</text>
+<text x="489.8" y="353.9" text-anchor="middle" fill="#475569" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Fixed schedule beta_1..beta_T</text>
+</g>
+<g id="node-xt">
+<rect x="376.5" y="431.0" width="226.5" height="52.0" rx="26.0" ry="26.0" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.3"/>
+<text x="489.8" y="453.4" text-anchor="middle" fill="#0F172A" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="13.0" font-weight="600">Noisy Latent x_t</text>
+<text x="489.8" y="468.4" text-anchor="middle" fill="#475569" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Pure noise as t -&gt; T</text>
+</g>
+<g id="node-unet">
+<rect x="677.0" y="292.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#1D4ED8" stroke="#1E40AF" stroke-width="1.3"/>
+<text x="790.2" y="329.0" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">Time-Conditioned U-Net</text>
+<text x="790.2" y="353.9" text-anchor="middle" fill="#DBEAFE" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.1">Predicts noise eps_theta(x_t, t)</text>
+</g>
+<g id="node-loss_eq">
+<rect x="677.0" y="414.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#EFF6FF" stroke="#4F46E5" stroke-width="1.3"/>
+<text x="790.2" y="460.7" text-anchor="middle" fill="#4F46E5" font-family="Menlo, Consolas, monospace" font-size="10.8" font-weight="600">L = E[ || eps - eps_theta ||^2 ]</text>
+</g>
+<g id="node-rev_step">
+<rect x="977.5" y="292.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.3"/>
+<rect x="977.5" y="300.0" width="4" height="70.0" rx="2" fill="#0F766E"/>
+<text x="1090.8" y="329.0" text-anchor="middle" fill="#0F172A" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">Denoise Step x_{t-1}</text>
+<text x="1090.8" y="353.9" text-anchor="middle" fill="#475569" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Subtract predicted noise</text>
+</g>
+<g id="node-sample_out">
+<rect x="977.5" y="414.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#1D4ED8" stroke="#1E40AF" stroke-width="1.3"/>
+<text x="1090.8" y="451.0" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">Generated Sample</text>
+<text x="1090.8" y="475.9" text-anchor="middle" fill="#DBEAFE" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Coherent image at t = 0</text>
+</g>
+</g>
+<text x="56" y="694" fill="#475569" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Adapted from Ho et al. (2020), Denoising Diffusion Probabilistic Models (NeurIPS 2020).</text>
+<text x="1224" y="694" text-anchor="end" fill="#475569" font-family="Menlo, Consolas, monospace" font-size="10.5">DeckLoom Swiss Cobalt Theme</text>
+</svg>

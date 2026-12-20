@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editable Vector Figure Library — DeckLoom</title>
+  <meta name="description" content="Free editable SVG and native PowerPoint (.pptx) scientific architecture figures for Transformer, LoRA, DeepSeek-R1, FlashAttention, ResNet, and Diffusion." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; background: #090D16; color: #F4F2EC; font-family: Inter, system-ui, sans-serif; }
+    .font-serif { font-family: "Instrument Serif", Georgia, serif; }
+    .font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    .filter-btn.active { background: #F4F2EC; color: #090D16; border-color: #F4F2EC; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="max-w-6xl mx-auto px-6 py-14 md:py-20">
+    <nav class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-12 border-b border-white/10 text-sm">
+      <a href="../index.html" class="font-mono text-xs tracking-[0.18em] uppercase text-[#F7A078] hover:text-white transition">← DeckLoom Home</a>
+      <div class="flex flex-wrap gap-5 text-slate-300 text-xs font-mono">
+        <a href="../papers/index.html" class="hover:text-white transition">Paper Decks</a>
+        <a href="../vs-gamma/index.html" class="hover:text-white transition">vs Gamma</a>
+        <a href="https://github.com/xiaonansoft/deckloom" class="hover:text-white transition">GitHub →</a>
+      </div>
+    </nav>
+
+    <header class="mb-12 max-w-3xl">
+      <div class="font-mono text-[11px] tracking-[0.22em] uppercase text-[#F7A078] mb-3">
+        Open-Source · MIT License · Zero Login
+      </div>
+      <h1 class="font-serif text-5xl md:text-6xl leading-[0.98] text-[#FAF8F5]">
+        Editable Vector <span class="italic text-[#F7A078]">Figure Library</span>
+      </h1>
+      <p class="mt-5 text-slate-300 text-base md:text-lg font-light leading-relaxed">
+        Six landmark AI paper architectures rendered deterministically from <code class="font-mono text-sm text-[#F7A078]">manifest.json</code>. Download crisp self-contained SVG (for Overleaf / Illustrator / Figma) or native editable PowerPoint (.pptx) — zero OCR, zero watermarks, zero credits.
+      </p>
+
+      <div class="mt-7 flex flex-wrap gap-2">
+        <button class="filter-btn active px-4 py-1.5 rounded-full border border-white/20 text-xs font-mono transition" data-filter="all">All (6)</button>
+        <button class="filter-btn px-4 py-1.5 rounded-full border border-white/20 text-xs font-mono text-slate-300 hover:bg-white/10 transition" data-filter="llm">LLM &amp; Reasoning</button>
+        <button class="filter-btn px-4 py-1.5 rounded-full border border-white/20 text-xs font-mono text-slate-300 hover:bg-white/10 transition" data-filter="core">Core Architecture</button>
+        <button class="filter-btn px-4 py-1.5 rounded-full border border-white/20 text-xs font-mono text-slate-300 hover:bg-white/10 transition" data-filter="vision">Vision &amp; Gen</button>
+      </div>
+    </header>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-8" id="gallery-grid">
+      <article class="fig-card group border border-white/15 bg-white/[0.03] overflow-hidden flex flex-col" data-cat="core">
+  <div class="aspect-video bg-[#070B14] overflow-hidden border-b border-white/10">
+    <img src="transformer/preview.png" alt="Transformer Architecture" class="w-full h-full object-cover group-hover:scale-[1.015] transition duration-300" loading="lazy" />
+  </div>
+  <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+    <div>
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-[#F7A078]">Core Architecture</span>
+        <span class="font-mono text-[10px] px-2 py-0.5 rounded-full border border-white/15 text-slate-300">NeurIPS · 2017</span>
+      </div>
+      <h2 class="font-serif text-2xl text-white leading-snug">Transformer Architecture</h2>
+      <p class="text-xs text-slate-400 mt-2 leading-relaxed">Encoder-decoder self-attention stack with cross-attention memory export and scaled dot-product formula.</p>
+      <div class="mt-3 font-mono text-[10.5px] text-slate-500">
+        17 nodes · 15 edges · 100% vector · Preset: nature_double
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+      <a href="transformer/editable_embedded.svg" download class="px-3 py-1.5 rounded-full bg-[#E05219] text-white text-xs font-medium hover:bg-[#c84612] transition">SVG (16 KB)</a>
+      <a href="transformer/editable.pptx" download class="px-3 py-1.5 rounded-full border border-white/25 text-white text-xs font-medium hover:bg-white/10 transition">PPTX (37 KB)</a>
+      <a href="transformer/manifest.json" download class="px-3 py-1.5 rounded-full border border-white/15 text-slate-300 text-xs hover:bg-white/10 transition">manifest.json</a>
+      <a href="transformer/editability_report.md" class="px-3 py-1.5 rounded-full border border-white/15 text-slate-300 text-xs hover:bg-white/10 transition">Report</a>
+    </div>
+  </div>
+</article><article class="fig-card group border border-white/15 bg-white/[0.03] overflow-hidden flex flex-col" data-cat="llm">
+  <div class="aspect-video bg-[#070B14] overflow-hidden border-b border-white/10">
+    <img src="lora/preview.png" alt="LoRA: Low-Rank Adaptation" class="w-full h-full object-cover group-hover:scale-[1.015] transition duration-300" loading="lazy" />
+  </div>
+  <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+    <div>
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-[#F7A078]">LLM &amp; Reasoning</span>
+        <span class="font-mono text-[10px] px-2 py-0.5 rounded-full border border-white/15 text-slate-300">ICLR · 2022</span>
+      </div>
+      <h2 class="font-serif text-2xl text-white leading-snug">LoRA: Low-Rank Adaptation</h2>
+      <p class="text-xs text-slate-400 mt-2 leading-relaxed">Frozen pretrained weights merged with parallel low-rank B*A adapter matrices for zero extra inference latency.</p>
+      <div class="mt-3 font-mono text-[10.5px] text-slate-500">
+        8 nodes · 8 edges · 100% vector · Preset: nature_double
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+      <a href="lora/editable_embedded.svg" download class="px-3 py-1.5 rounded-full bg-[#E05219] text-white text-xs font-medium hover:bg-[#c84612] transition">SVG (10 KB)</a>
+      <a href="lora/editable.pptx" download class="px-3 py-1.5 rounded-full border border-white/25 text-white text-xs font-medium hover:bg-white/10 transition">PPTX (35 KB)</a>
+      <a href="lora/manifest.json" download class="px-3 py-1.5 rounded-full border border-white/15 text-slate-300 text-xs hover:bg-white/10 transition">manifest.json</a>
+      <a href="lora/editability_report.md" class="px-3 py-1.5 rounded-full border border-white/15 text-slate-300 text-xs hover:bg-white/10 transition">Report</a>
+    </div>
+  </div>
+</article><article class="fig-card group border border-white/15 bg-white/[0.03] overflow-hidden flex flex-col" data-cat="llm">
+  <div class="aspect-video bg-[#070B14] overflow-hidden border-b border-white/10">
+    <img src="deepseek-r1/preview.png" alt="DeepSeek-R1 Reasoning RL" class="w-full h-full object-cover group-hover:scale-[1.015] transition duration-300" loading="lazy" />
+  </div>
+  <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+    <div>
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-[#F7A078]">LLM &amp; Reasoning</span>
+        <span class="font-mono text-[10px] px-2 py-0.5 rounded-full border border-white/15 text-slate-300">arXiv · 2025</span>
+      </div>
+      <h2 class="font-serif text-2xl text-white leading-snug">DeepSeek-R1 Reasoning RL</h2>
+      <p class="text-xs text-slate-400 mt-2 leading-relaxed">Multi-stage cold-start SFT, rule-based GRPO reinforcement learning, rejection sampling, and final alignment.</p>
+      <div class="mt-3 font-mono text-[10.5px] text-slate-500">
+        9 nodes · 8 edges · 100% vector · Preset: nature_double
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+      <a href="deepseek-r1/editable_embedded.svg" download class="px-3 py-1.5 rounded-full bg-[#E05219] text-white text-xs font-medium hover:bg-[#c84612] transition">SVG (10 KB)</a>
+      <a href="deepseek-r1/editable.pptx" download class="px-3 py-1.5 rounded-full border border-white/25 text-white text-xs font-medium hover:bg-white/10 transition">PPTX (35 KB)</a>
+      <a href="deepseek-r1/manifest.json" download class="px-3 py-1.5 rounded-full border border-white/15 text-slate-300 text-xs hover:bg-white/10 transition">manifest.json</a>
+      <a href="deepseek-r1/editability_report.md" class="px-3 py-1.5 rounded-full border border-white/15 text-slate-300 text-xs hover:bg-white/10 transition">Report</a>
+    </div>
+  </div>
+</article><article class="fig-card group border border-white/15 bg-white/[0.03] overflow-hidden flex flex-col" data-cat="core">
+  <div class="aspect-video bg-[#070B14] overflow-hidden border-b border-white/10">
+    <img src="flash-attention/preview.png" alt="FlashAttention (IO-Aware)" class="w-full h-full object-cover group-hover:scale-[1.015] transition duration-300" loading="lazy" />
+  </div>
+  <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+    <div>
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-[#F7A078]">Core Architecture</span>
+        <span class="font-mono text-[10px] px-2 py-0.5 rounded-full border border-white/15 text-slate-300">NeurIPS · 2022</span>
+      </div>
+      <h2 class="font-serif text-2xl text-white leading-snug">FlashAttention (IO-Aware)</h2>
+      <p class="text-xs text-slate-400 mt-2 leading-relaxed">Tiled SRAM computation with online softmax rescaling to avoid materializing the O(N^2) matrix in slow HBM.</p>
+      <div class="mt-3 font-mono text-[10.5px] text-slate-500">
+        8 nodes · 6 edges · 100% vector · Preset: ieee_double
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+      <a href="flash-attention/editable_embedded.svg" download class="px-3 py-1.5 rounded-full bg-[#E05219] text-white text-xs font-medium hover:bg-[#c84612] transition">SVG (9 KB)</a>
+      <a href="flash-attention/editable.pptx" download class="px-3 py-1.5 rounded-full border border-white/25 text-white text-xs font-medium hover:bg-white/10 transition">PPTX (35 KB)</a>
+      <a href="flash-attention/manifest.json" download class="px-3 py-1.5 rounded-full border border-white/15 text-slate-300 text-xs hover:bg-white/10 transition">manifest.json</a>
+      <a href="flash-attention/editability_report.md" class="px-3 py-1.5 rounded-full border border-white/15 text-slate-300 text-xs hover:bg-white/10 transition">Report</a>
+    </div>
+  </div>
+</article><article class="fig-card group border border-white/15 bg-white/[0.03] overflow-hidden flex flex-col" data-cat="vision">
+  <div class="aspect-video bg-[#070B14] overflow-hidden border-b border-white/10">
+    <img src="resnet/preview.png" alt="ResNet Residual Block" class="w-full h-full object-cover group-hover:scale-[1.015] transition duration-300" loading="lazy" />
+  </div>
+  <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+    <div>
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-[#F7A078]">Vision &amp; Gen</span>
+        <span class="font-mono text-[10px] px-2 py-0.5 rounded-full border border-white/15 text-slate-300">CVPR · 2016</span>
+      </div>
+      <h2 class="font-serif text-2xl text-white leading-snug">ResNet Residual Block</h2>
+      <p class="text-xs text-slate-400 mt-2 leading-relaxed">Identity skip connection fusing F(x) + x so gradients propagate cleanly through very deep vision backbones.</p>
+      <div class="mt-3 font-mono text-[10.5px] text-slate-500">
+        8 nodes · 8 edges · 100% vector · Preset: cell_double
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+      <a href="resnet/editable_embedded.svg" download class="px-3 py-1.5 rounded-full bg-[#E05219] text-white text-xs font-medium hover:bg-[#c84612] transition">SVG (9 KB)</a>
+      <a href="resnet/editable.pptx" download class="px-3 py-1.5 rounded-full border border-white/25 text-white text-xs font-medium hover:bg-white/10 transition">PPTX (35 KB)</a>
+      <a href="resnet/manifest.json" download class="px-3 py-1.5 rounded-full border border-white/15 text-slate-300 text-xs hover:bg-white/10 transition">manifest.json</a>
+      <a href="resnet/editability_report.md" class="px-3 py-1.5 rounded-full border border-white/15 text-slate-300 text-xs hover:bg-white/10 transition">Report</a>
+    </div>
+  </div>
+</article><article class="fig-card group border border-white/15 bg-white/[0.03] overflow-hidden flex flex-col" data-cat="vision">
+  <div class="aspect-video bg-[#070B14] overflow-hidden border-b border-white/10">
+    <img src="diffusion-ddpm/preview.png" alt="Diffusion Models (DDPM)" class="w-full h-full object-cover group-hover:scale-[1.015] transition duration-300" loading="lazy" />
+  </div>
+  <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+    <div>
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-[#F7A078]">Vision &amp; Gen</span>
+        <span class="font-mono text-[10px] px-2 py-0.5 rounded-full border border-white/15 text-slate-300">NeurIPS · 2020</span>
+      </div>
+      <h2 class="font-serif text-2xl text-white leading-snug">Diffusion Models (DDPM)</h2>
+      <p class="text-xs text-slate-400 mt-2 leading-relaxed">Forward Gaussian noising schedule paired with a time-conditioned U-Net reverse denoiser.</p>
+      <div class="mt-3 font-mono text-[10.5px] text-slate-500">
+        7 nodes · 6 edges · 100% vector · Preset: science_double
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+      <a href="diffusion-ddpm/editable_embedded.svg" download class="px-3 py-1.5 rounded-full bg-[#E05219] text-white text-xs font-medium hover:bg-[#c84612] transition">SVG (8 KB)</a>
+      <a href="diffusion-ddpm/editable.pptx" download class="px-3 py-1.5 rounded-full border border-white/25 text-white text-xs font-medium hover:bg-white/10 transition">PPTX (35 KB)</a>
+      <a href="diffusion-ddpm/manifest.json" download class="px-3 py-1.5 rounded-full border border-white/15 text-slate-300 text-xs hover:bg-white/10 transition">manifest.json</a>
+      <a href="diffusion-ddpm/editability_report.md" class="px-3 py-1.5 rounded-full border border-white/15 text-slate-300 text-xs hover:bg-white/10 transition">Report</a>
+    </div>
+  </div>
+</article>
+    </section>
+
+    <footer class="mt-20 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-4 text-xs text-slate-400">
+      <span>Built with DeckLoom <code class="font-mono text-slate-300">figure_manifest.py</code> &amp; <code class="font-mono text-slate-300">method_to_manifest.py</code>.</span>
+      <a href="https://github.com/xiaonansoft/deckloom" class="text-[#F7A078] hover:text-white transition">Star or fork on GitHub →</a>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".fig-card");
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        cards.forEach(c => {
+          c.style.display = (filter === "all" || c.dataset.cat === filter) ? "flex" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

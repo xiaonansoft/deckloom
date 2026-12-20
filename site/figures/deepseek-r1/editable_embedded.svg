@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="DeepSeek-R1: Multi-Stage Reasoning RL Pipeline">
+<defs><marker id="arrow-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/></marker><marker id="arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A8A"/></marker></defs>
+<rect x="0" y="0" width="1280" height="720" fill="#F8FAFC"/>
+<text x="56" y="54" fill="#090D16" font-family="Georgia, Times New Roman, serif" font-size="30" font-weight="700">DeepSeek-R1: Multi-Stage Reasoning RL Pipeline</text>
+<text x="56" y="80" fill="#475569" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="13.5" letter-spacing="0.2">Cold-start SFT followed by Group Relative Policy Optimization (GRPO) yields emergent chain-of-thought</text>
+<g id="layer-zones">
+<rect id="zone-stage_0" x="56.0" y="118.0" width="266.5" height="534.0" rx="14.0" ry="14.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="70.0" y="140.0" fill="#1E40AF" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">COLD-START</text>
+<rect id="zone-stage_1" x="356.5" y="118.0" width="266.5" height="534.0" rx="14.0" ry="14.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="370.5" y="140.0" fill="#1E40AF" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">REASONING RL</text>
+<rect id="zone-stage_2" x="657.0" y="118.0" width="266.5" height="534.0" rx="14.0" ry="14.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="671.0" y="140.0" fill="#1E40AF" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">REJECTION SFT</text>
+<rect id="zone-stage_3" x="957.5" y="118.0" width="266.5" height="534.0" rx="14.0" ry="14.0" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="971.5" y="140.0" fill="#1E40AF" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">ALL-SCENARIO RL</text>
+</g>
+<g id="layer-edges">
+<path id="edge-0" d="M 189.2 378.0 L 189.2 414.0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<path id="edge-1" d="M 302.5 457.0 L 339.5 457.0 L 339.5 335.0 L 376.5 335.0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<rect x="317.5" y="386.0" width="44.0" height="20.0" rx="4" fill="#F8FAFC" stroke="#1E3A8A" stroke-opacity="0.35" stroke-width="0.8"/>
+<text x="339.5" y="400.0" text-anchor="middle" fill="#090D16" font-family="Menlo, Consolas, monospace" font-size="10.5">pi_0</text>
+<path id="edge-2" d="M 489.8 414.0 L 489.8 378.0" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#arrow-0)"/>
+<path id="edge-3" d="M 603.0 335.0 L 640.0 335.0 L 640.0 274.0 L 677.0 274.0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<rect x="612.6" y="294.5" width="54.8" height="20.0" rx="4" fill="#F8FAFC" stroke="#1E3A8A" stroke-opacity="0.35" stroke-width="0.8"/>
+<text x="640.0" y="308.5" text-anchor="middle" fill="#090D16" font-family="Menlo, Consolas, monospace" font-size="10.5">Sample</text>
+<path id="edge-4" d="M 790.2 317.0 L 790.2 370.0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<path id="edge-5" d="M 790.2 422.0 L 790.2 475.0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<path id="edge-6" d="M 903.5 518.0 L 940.5 518.0 L 940.5 335.0 L 977.5 335.0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<rect x="918.5" y="416.5" width="44.0" height="20.0" rx="4" fill="#F8FAFC" stroke="#1E3A8A" stroke-opacity="0.35" stroke-width="0.8"/>
+<text x="940.5" y="430.5" text-anchor="middle" fill="#090D16" font-family="Menlo, Consolas, monospace" font-size="10.5">SFT</text>
+<path id="edge-7" d="M 1090.8 378.0 L 1090.8 414.0" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+</g>
+<g id="layer-nodes">
+<g id="node-base_model">
+<rect x="76.0" y="292.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.3"/>
+<rect x="76.0" y="300.0" width="4" height="70.0" rx="2" fill="#1D4ED8"/>
+<text x="189.2" y="329.0" text-anchor="middle" fill="#0F172A" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">DeepSeek-V3 Base</text>
+<text x="189.2" y="353.9" text-anchor="middle" fill="#475569" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Pretrained MoE backbone</text>
+</g>
+<g id="node-cold_sft">
+<rect x="76.0" y="414.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.3"/>
+<rect x="76.0" y="422.0" width="4" height="70.0" rx="2" fill="#1D4ED8"/>
+<text x="189.2" y="451.0" text-anchor="middle" fill="#0F172A" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">Cold-Start SFT</text>
+<text x="189.2" y="475.9" text-anchor="middle" fill="#475569" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Thousands of long CoT traces</text>
+</g>
+<g id="node-grpo_rl">
+<rect x="376.5" y="292.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#1D4ED8" stroke="#1E40AF" stroke-width="1.3"/>
+<text x="489.8" y="329.0" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">GRPO Policy RL</text>
+<text x="489.8" y="353.9" text-anchor="middle" fill="#DBEAFE" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="10.1">Rule-based accuracy + format reward</text>
+</g>
+<g id="node-grpo_eq">
+<rect x="376.5" y="414.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#EFF6FF" stroke="#0284C7" stroke-width="1.3"/>
+<text x="489.8" y="460.7" text-anchor="middle" fill="#0284C7" font-family="Menlo, Consolas, monospace" font-size="10.8" font-weight="600">A_i = (r_i - mean(r)) / std(r)</text>
+</g>
+<g id="node-self_play">
+<rect x="677.0" y="231.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.3"/>
+<rect x="677.0" y="239.0" width="4" height="70.0" rx="2" fill="#4F46E5"/>
+<text x="790.2" y="268.0" text-anchor="middle" fill="#0F172A" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">Checkpoint Sampling</text>
+<text x="790.2" y="292.9" text-anchor="middle" fill="#475569" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Generate 600K reasoning traces</text>
+</g>
+<g id="node-rej_filter">
+<rect x="677.0" y="370.0" width="226.5" height="52.0" rx="26.0" ry="26.0" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.3"/>
+<text x="790.2" y="392.4" text-anchor="middle" fill="#0F172A" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="13.0" font-weight="600">Rejection Filtering</text>
+<text x="790.2" y="407.4" text-anchor="middle" fill="#475569" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Keep verified + readable CoT</text>
+</g>
+<g id="node-sft_stage2">
+<rect x="677.0" y="475.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.3"/>
+<rect x="677.0" y="483.0" width="4" height="70.0" rx="2" fill="#4F46E5"/>
+<text x="790.2" y="512.0" text-anchor="middle" fill="#0F172A" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">Full SFT (800K)</text>
+<text x="790.2" y="536.9" text-anchor="middle" fill="#475569" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.4">Reasoning + general instruction</text>
+</g>
+<g id="node-final_rl">
+<rect x="977.5" y="292.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.3"/>
+<rect x="977.5" y="300.0" width="4" height="70.0" rx="2" fill="#0F766E"/>
+<text x="1090.8" y="329.0" text-anchor="middle" fill="#0F172A" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">Helpfulness &amp; Safety RL</text>
+<text x="1090.8" y="353.9" text-anchor="middle" fill="#475569" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Preference + rule rewards</text>
+</g>
+<g id="node-r1_release">
+<rect x="977.5" y="414.0" width="226.5" height="86.0" rx="10.0" ry="10.0" fill="#1D4ED8" stroke="#1E40AF" stroke-width="1.3"/>
+<text x="1090.8" y="451.0" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14.5" font-weight="600">DeepSeek-R1</text>
+<text x="1090.8" y="475.9" text-anchor="middle" fill="#DBEAFE" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Open-weight reasoning model</text>
+</g>
+</g>
+<text x="56" y="694" fill="#475569" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11.5">Adapted from DeepSeek-AI (2025), DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL.</text>
+<text x="1224" y="694" text-anchor="end" fill="#475569" font-family="Menlo, Consolas, monospace" font-size="10.5">DeckLoom Swiss Cobalt Theme</text>
+</svg>

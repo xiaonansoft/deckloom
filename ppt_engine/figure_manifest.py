@@ -36,6 +36,51 @@ NodeKind = Literal["box", "pill", "callout", "formula"]
 EdgeRoute = Literal["straight", "ortho"]
 
 
+@dataclass(frozen=True)
+class JournalPreset:
+    """Standard journal column widths (mm) for submission-ready vector export."""
+
+    id: str
+    label: str
+    width_mm: float
+    default_dpi: int = 300
+
+
+JOURNAL_PRESETS: dict[str, JournalPreset] = {
+    "nature_single": JournalPreset("nature_single", "Nature — Single Column (89 mm)", 89.0, 300),
+    "nature_double": JournalPreset("nature_double", "Nature — Double Column (183 mm)", 183.0, 300),
+    "cell_single": JournalPreset("cell_single", "Cell — Single Column (85 mm)", 85.0, 300),
+    "cell_1_5": JournalPreset("cell_1_5", "Cell — 1.5 Column (114 mm)", 114.0, 300),
+    "cell_double": JournalPreset("cell_double", "Cell — Double Column (174 mm)", 174.0, 300),
+    "science_single": JournalPreset("science_single", "Science — Single Column (57 mm)", 57.0, 300),
+    "science_1_5": JournalPreset("science_1_5", "Science — 1.5 Column (121 mm)", 121.0, 300),
+    "science_double": JournalPreset("science_double", "Science — Double Column (184 mm)", 184.0, 300),
+    "ieee_single": JournalPreset("ieee_single", "IEEE — Single Column (88.9 mm)", 88.9, 300),
+    "ieee_double": JournalPreset("ieee_double", "IEEE — Double Column (181.6 mm)", 181.6, 300),
+    "slide_16_9": JournalPreset("slide_16_9", "Presentation — 16:9 Widescreen (338.7 mm)", 338.7, 150),
+}
+
+
+def resolve_journal_preset(preset_id: str, *, aspect_ratio: float = 16.0 / 9.0, dpi: Optional[int] = None) -> dict[str, Any]:
+    """Return physical (mm) and pixel dimensions for a named journal column preset."""
+    if preset_id not in JOURNAL_PRESETS:
+        raise ValueError(f"Unknown journal preset '{preset_id}'. Valid options: {sorted(JOURNAL_PRESETS)}")
+    p = JOURNAL_PRESETS[preset_id]
+    use_dpi = dpi or p.default_dpi
+    width_in = p.width_mm / 25.4
+    height_mm = round(p.width_mm / max(0.25, aspect_ratio), 1)
+    height_in = height_mm / 25.4
+    return {
+        "preset_id": p.id,
+        "label": p.label,
+        "width_mm": p.width_mm,
+        "height_mm": height_mm,
+        "dpi": use_dpi,
+        "width_px": round(width_in * use_dpi),
+        "height_px": round(height_in * use_dpi),
+    }
+
+
 @dataclass
 class FigureCanvas:
     width: int = 1280
@@ -49,6 +94,7 @@ class FigureCanvas:
     font_sans: str = "Helvetica Neue, Inter, Arial, sans-serif"
     font_serif: str = "Georgia, Times New Roman, serif"
     font_mono: str = "Menlo, Consolas, monospace"
+    journal_preset: Optional[str] = None
 
 
 @dataclass
@@ -810,13 +856,25 @@ def build_editability_report(
         "",
         f"- **Title:** {manifest.canvas.title or 'Untitled Figure'}",
         f"- **Canvas:** {manifest.canvas.width} x {manifest.canvas.height} px",
+    ]
+    if manifest.canvas.journal_preset and manifest.canvas.journal_preset in JOURNAL_PRESETS:
+        info = resolve_journal_preset(
+            manifest.canvas.journal_preset,
+            aspect_ratio=manifest.canvas.width / max(1.0, manifest.canvas.height),
+        )
+        lines.append(
+            f"- **Journal target:** {info['label']} -> "
+            f"{info['width_mm']} x {info['height_mm']} mm "
+            f"({info['width_px']} x {info['height_px']} px @ {info['dpi']} DPI)"
+        )
+    lines.extend([
         f"- **Zones:** {zone_count} | **Nodes:** {node_count} | **Edges:** {edge_count}",
         f"- **Editable text items:** {text_items} (100% native vector text, zero OCR)",
         f"- **Isolated image assets:** {image_assets}",
         f"- **Pure vector node ratio:** {vector_ratio}%",
         "",
         "## Output Artifacts",
-    ]
+    ])
     for name, path in artifacts.items():
         size_kb = round(path.stat().st_size / 1024, 1) if path.exists() else 0.0
         lines.append(f"- `{path.name}` ({name}): {size_kb} KB")
@@ -837,8 +895,13 @@ def export_figure_package(
     output_dir: Path,
     *,
     render_preview: bool = True,
+    journal_preset: Optional[str] = None,
 ) -> dict[str, Path]:
     """Export one `FigureManifest` into a complete editable package."""
+    if journal_preset:
+        if journal_preset not in JOURNAL_PRESETS:
+            raise ValueError(f"Unknown journal preset '{journal_preset}'. Valid: {sorted(JOURNAL_PRESETS)}")
+        manifest.canvas.journal_preset = journal_preset
     output_dir.mkdir(parents=True, exist_ok=True)
     warnings = validate_manifest(manifest)
 
