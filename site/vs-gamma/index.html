@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeckLoom vs Gamma — Honest Open-Source Alternative Comparison</title>
+  <meta name="description" content="Looking for an open-source Gamma alternative without the repetitive AI card-soup look? Compare DeckLoom vs Gamma on visual style, PPTX fidelity, source figures, Agent Skills, and pricing." />
+  <meta property="og:title" content="DeckLoom vs Gamma — Open-Source Anti-AI-Slop Slide Engine" />
+  <meta property="og:description" content="Honest side-by-side comparison: Gamma's hosted canvas vs DeckLoom's editorial art direction, untouched figures, and blind A/B critic loop." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; background: #090D16; color: #F4F2EC; font-family: Inter, system-ui, sans-serif; }
+    .font-serif { font-family: "Instrument Serif", Georgia, serif; }
+    .font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="max-w-5xl mx-auto px-6 py-16 md:py-24">
+    <!-- Header -->
+    <header class="border-b border-white/15 pb-12 mb-14">
+      <a href="../index.html" class="font-mono text-[11px] tracking-[0.18em] uppercase text-[#F7A078] hover:underline">← DeckLoom Live Gallery</a>
+      <h1 class="font-serif text-5xl md:text-7xl leading-[0.96] text-[#FAF8F5] mt-5">
+        DeckLoom <span class="italic text-[#F7A078]">vs</span> Gamma
+      </h1>
+      <p class="mt-6 text-slate-300 text-lg font-light max-w-2xl leading-relaxed">
+        An honest comparison for founders, researchers, and engineers tired of repetitive AI card templates and fragile exports.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="https://github.com/xiaonansoft/deckloom" class="px-5 py-2.5 rounded-full bg-[#E05219] text-white text-sm font-medium hover:bg-[#c84612] transition">Try DeckLoom (MIT) →</a>
+        <a href="../index.html" class="px-5 py-2.5 rounded-full border border-white/20 text-slate-200 text-sm font-medium hover:bg-white/10 transition">Browse 4 Live Demos</a>
+      </div>
+    </header>
+
+    <!-- Honest Comparison Table -->
+    <section class="mb-16">
+      <h2 class="font-serif text-3xl text-white mb-6">Side-by-Side Breakdown</h2>
+      <div class="overflow-x-auto border border-white/15">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-white/20 bg-white/[0.04] font-mono text-[11px] uppercase tracking-[0.12em] text-slate-300">
+              <th class="px-5 py-4">Dimension</th>
+              <th class="px-5 py-4 text-[#F7A078]">DeckLoom (Open Source)</th>
+              <th class="px-5 py-4 text-slate-300">Gamma</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-slate-200">
+            <tr>
+              <td class="px-5 py-4 font-medium text-white">Visual aesthetic</td>
+              <td class="px-5 py-4">Auto-matched editorial worlds (Obsidian, Cobalt, Forest, Kinetic); zero card soup</td>
+              <td class="px-5 py-4 text-slate-400">Fast, polished web cards — but easily recognizable “Gamma look”</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 font-medium text-white">Layout quality loop</td>
+              <td class="px-5 py-4">Headless Chrome screenshots + blind A/B VLM critic &amp; auto-rollback</td>
+              <td class="px-5 py-4 text-slate-400">One-shot generation + manual chat/drag tweaks</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 font-medium text-white">Source PDF / paper figures</td>
+              <td class="px-5 py-4">Extracted untouched at 200 DPI (zero redrawing or garbled labels)</td>
+              <td class="px-5 py-4 text-slate-400">Often replaced with generic AI illustrations</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 font-medium text-white">Export formats</td>
+              <td class="px-5 py-4">Exact 16:9 HTML/PDF, 4:5 LinkedIn PDF Carousel, Pure Native `.pptx`</td>
+              <td class="px-5 py-4 text-slate-400">Web link, PDF, PPTX (responsive cards can shift in PowerPoint)</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 font-medium text-white">Agent / CLI workflow</td>
+              <td class="px-5 py-4">5 pure-English `SKILL.md` skills for Claude Code, Cursor, Codex &amp; CLI</td>
+              <td class="px-5 py-4 text-slate-400">Primarily browser SaaS workflow</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 font-medium text-white">Browser editing &amp; team collab</td>
+              <td class="px-5 py-4 text-slate-400">Basic local studio (still maturing)</td>
+              <td class="px-5 py-4 text-emerald-300">Best-in-class drag-and-drop canvas &amp; team sharing</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 font-medium text-white">License &amp; cost</td>
+              <td class="px-5 py-4">MIT open source, self-hosted, bring your own key</td>
+              <td class="px-5 py-4 text-slate-400">Proprietary SaaS subscription + credit caps</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Visual Proof -->
+    <section class="mb-16">
+      <div class="font-mono text-[11px] tracking-[0.2em] uppercase text-[#F7A078] mb-3">Why We Built It</div>
+      <h2 class="font-serif text-4xl text-white mb-6">From generic AI card soup (`v1`) to editorial tension (`v3`)</h2>
+      <p class="text-slate-300 text-sm mb-6 max-w-2xl leading-relaxed">
+        Every iteration below was scored blindly with randomized A/B ordering. DeckLoom keeps genuine improvements and reverts edits that add visual noise (like the extra orange dot caught on Slide 4).
+      </p>
+      <div class="space-y-6">
+        <img src="../docs/assets/evolution_v1_v2_v3_slide_2.png" alt="Slide 2 v1 vs v2 vs v3 evolution" class="w-full border border-white/10" />
+        <img src="../docs/assets/evolution_v1_v2_v3_slide_5.png" alt="Slide 5 v1 vs v2 vs v3 evolution" class="w-full border border-white/10" />
+      </div>
+    </section>
+
+    <!-- Honest Verdict -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-white/15 pt-12 mb-14">
+      <div class="border border-white/15 p-7 bg-white/[0.02]">
+        <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400 mb-3">Stick with Gamma if…</div>
+        <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+          <li>• You want zero setup and a polished browser drag-and-drop editor.</li>
+          <li>• Non-technical teammates co-edit decks live every day.</li>
+          <li>• Speed of a quick internal draft matters more than bespoke editorial feel.</li>
+        </ul>
+      </div>
+      <div class="border border-[#F7A078]/40 p-7 bg-[#E05219]/[0.06]">
+        <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F7A078] mb-3">Switch to DeckLoom if…</div>
+        <ul class="space-y-2.5 text-sm text-slate-200 leading-relaxed">
+          <li>• You refuse to let a keynote, board deck, or paper talk scream “AI template.”</li>
+          <li>• Your source PDF figures and equations must stay 100% untouched.</li>
+          <li>• You live in Claude Code / Cursor / terminal and want MIT open-source control.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="border-t border-white/15 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+      <span>Independent comparison · Gamma is a trademark of its respective owner.</span>
+      <a href="https://github.com/xiaonansoft/deckloom" class="font-mono text-slate-200 hover:text-[#F7A078]">github.com/xiaonansoft/deckloom →</a>
+    </footer>
+  </div>
+</body>
+</html>

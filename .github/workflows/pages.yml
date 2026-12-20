@@ -31,6 +31,7 @@ jobs:
           mkdir -p _site/docs _site/examples
           cp site/index.html _site/index.html
           cp -r site/papers _site/papers
+          cp -r site/vs-gamma _site/vs-gamma
           cp -r docs/assets _site/docs/assets
           cp -r examples/html_tailwind_transformer _site/examples/
           cp -r examples/domain_launch_kinetic _site/examples/
