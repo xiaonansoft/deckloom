@@ -1,4 +1,4 @@
-"""Rich CLI (`gemini-ppt`) for headless automation, Agent calls, and launching the Web Studio."""
+"""Rich CLI (`deckloom`) for headless automation, Agent workflows, and launching the Web Studio."""
 
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ from .schemas import ColorPalette, DeckOptions
 from .workflow import PPTWorkflowEngine
 
 app = typer.Typer(
-    name="gemini-ppt",
-    help="Gemini PPT Studio — Gemini 4 + Nano Banana 3 多模态 AI PPT 生成引擎与工作台",
+    name="deckloom",
+    help="DeckLoom — Anti-AI-Slop Slide Engine, Agent Skill, and Presentation Studio",
     no_args_is_help=True,
 )
 console = Console()
@@ -31,20 +31,20 @@ def _build_engine(api_key: Optional[str] = None, data_dir: Optional[Path] = None
 
 @app.command("config")
 def show_or_set_config(
-    provider: Optional[str] = typer.Option(None, "--provider", help="服务商: gemini | volcengine"),
-    api_key: Optional[str] = typer.Option(None, "--api-key", help="保存 GEMINI_API_KEY 到本地配置"),
-    ark_api_key: Optional[str] = typer.Option(None, "--ark-api-key", help="保存火山方舟 ARK_API_KEY 到本地配置"),
-    base_url: Optional[str] = typer.Option(None, "--base-url", help="可选自定义 Gemini API Base URL"),
-    text_model: Optional[str] = typer.Option(None, "--text-model", help="文本/大纲模型 (默认 gemini-4-hydrogen)"),
-    vision_model: Optional[str] = typer.Option(None, "--vision-model", help="快速视觉定位模型 (默认 gemini-3.5-flash-lite)"),
-    image_model: Optional[str] = typer.Option(None, "--image-model", help="生图/硬蒙版修图模型 (默认 gemini-nano-banana-3)"),
+    provider: Optional[str] = typer.Option(None, "--provider", help="Provider: gemini | volcengine"),
+    api_key: Optional[str] = typer.Option(None, "--api-key", help="Save GEMINI_API_KEY to local config"),
+    ark_api_key: Optional[str] = typer.Option(None, "--ark-api-key", help="Save Volcengine ARK_API_KEY to local config"),
+    base_url: Optional[str] = typer.Option(None, "--base-url", help="Optional custom Gemini API Base URL"),
+    text_model: Optional[str] = typer.Option(None, "--text-model", help="Text/outline model ID"),
+    vision_model: Optional[str] = typer.Option(None, "--vision-model", help="Vision/localization model ID"),
+    image_model: Optional[str] = typer.Option(None, "--image-model", help="Image generation/inpainting model ID"),
 ) -> None:
-    """查看或更新本地 Gemini / 火山方舟 API 与模型配置。"""
+    """View or update local provider API keys and model configuration."""
     settings = load_settings()
     changed = False
     if provider is not None:
         if provider not in ("gemini", "volcengine"):
-            console.print(f"[red]不支持的 provider: {provider}（可选: gemini | volcengine）[/red]")
+            console.print(f"[red]Unsupported provider: {provider} (choose: gemini | volcengine)[/red]")
             raise typer.Exit(code=2)
         settings.provider = provider  # type: ignore[assignment]
         changed = True
@@ -68,24 +68,24 @@ def show_or_set_config(
         changed = True
     if changed:
         save_settings(settings)
-        console.print("[green]配置已保存！[/green]")
+        console.print("[green]Configuration saved.[/green]")
     console.print_json(data=settings.masked_dict())
 
 
 @app.command("projects")
 def list_projects() -> None:
-    """列出本地所有 PPT 项目。"""
+    """List all local DeckLoom projects."""
     engine = _build_engine()
     projects = engine.store.list_projects()
     if not projects:
-        console.print("[dim]暂无项目。使用 `gemini-ppt pipeline` 或 `gemini-ppt serve` 开始创作。[/dim]")
+        console.print("[dim]No projects yet. Run `deckloom paper`, `deckloom pipeline`, or `deckloom serve` to start.[/dim]")
         return
-    tbl = Table(title="Gemini PPT Studio 项目列表")
+    tbl = Table(title="DeckLoom Projects")
     tbl.add_column("Project ID", style="cyan")
-    tbl.add_column("名称", style="bold")
-    tbl.add_column("总页数", justify="right")
-    tbl.add_column("已生图", justify="right", style="green")
-    tbl.add_column("风格", style="magenta")
+    tbl.add_column("Name", style="bold")
+    tbl.add_column("Slides", justify="right")
+    tbl.add_column("Rendered", justify="right", style="green")
+    tbl.add_column("Style", style="magenta")
     for p in projects:
         done = sum(1 for s in p.pages if s.generated_image_path)
         tbl.add_row(p.id, p.name, str(len(p.pages)), str(done), p.options.preset_style)
@@ -94,31 +94,31 @@ def list_projects() -> None:
 
 @app.command("outline")
 def cmd_outline(
-    theme: str = typer.Argument(..., help="演示主题"),
-    pages: int = typer.Option(10, "--pages", "-n", help="生成页数"),
-    requirements: str = typer.Option("", "--req", "-r", help="内容要求或大纲约束"),
-    style: str = typer.Option("Clean Business", "--style", "-s", help="预设风格"),
-    search: bool = typer.Option(True, "--search/--no-search", help="启用 Google Search 联网检索"),
+    theme: str = typer.Argument(..., help="Presentation topic or title"),
+    pages: int = typer.Option(10, "--pages", "-n", help="Target slide count"),
+    requirements: str = typer.Option("", "--req", "-r", help="Content requirements or outline constraints"),
+    style: str = typer.Option("Swiss Editorial", "--style", "-s", help="Preset style"),
+    search: bool = typer.Option(True, "--search/--no-search", help="Enable web search grounding"),
     api_key: Optional[str] = typer.Option(None, "--api-key"),
 ) -> None:
-    """步骤 1：根据主题生成结构化大纲和页面提示词。"""
+    """Step 1: Generate a structured outline and slide prompts from a topic."""
     engine = _build_engine(api_key)
     opts = DeckOptions(preset_style=style, use_google_search=search)
-    with console.status("[cyan]Gemini 正在构思大纲与页面视觉建议…[/cyan]"):
+    with console.status("[cyan]Structuring outline and slide design plan…[/cyan]"):
         proj = engine.create_from_outline(theme, page_count=pages, requirements=requirements, options=opts)
-    console.print(f"[green]已创建项目:[/green] {proj.id} ({proj.name})，共 {len(proj.pages)} 页")
+    console.print(f"[green]Created project:[/green] {proj.id} ({proj.name}) — {len(proj.pages)} slides")
     for idx, s in enumerate(proj.pages, 1):
-        console.print(f"  {idx:02d}. [{s.page_role}] [bold]{s.title}[/bold]")
+        console.print(f"  {idx:02d}. [bold]{s.title}[/bold]")
 
 
 @app.command("split")
 def cmd_split(
-    input_file: Path = typer.Argument(..., exists=True, help="Markdown / 文本 / Word(.docx) 文件路径"),
-    style: str = typer.Option("Clean Business", "--style", "-s"),
-    apply_layers: bool = typer.Option(False, "--apply-layers", help="自动将每页切换为 AI 推荐的原生分层渲染模式"),
+    input_file: Path = typer.Argument(..., exists=True, help="Path to Markdown / text / Word (.docx) file"),
+    style: str = typer.Option("Swiss Editorial", "--style", "-s"),
+    apply_layers: bool = typer.Option(False, "--apply-layers", help="Apply recommended layered render modes automatically"),
     api_key: Optional[str] = typer.Option(None, "--api-key"),
 ) -> None:
-    """导入长文本 / Markdown / Word(.docx) 并无损拆分为成套 PPT 页面卡片（含 AI 主动分层规划）。"""
+    """Split Markdown, plain text, or Word (.docx) into structured slide cards."""
     engine = _build_engine(api_key)
     opts = DeckOptions(preset_style=style)
     raw = input_file.read_bytes()
@@ -131,9 +131,9 @@ def cmd_split(
             try:
                 text_payload = raw.decode("gb18030")
             except UnicodeDecodeError as exc:
-                console.print(f"[red]无法解码文本文件编码（请转为 UTF-8）: {exc}[/red]")
+                console.print(f"[red]Unable to decode text file encoding (convert to UTF-8): {exc}[/red]")
                 raise typer.Exit(code=2) from exc
-    with console.status("[cyan]Gemini 正在无损拆分文稿并规划每页分层策略…[/cyan]"):
+    with console.status("[cyan]Splitting document into slides and planning layer strategies…[/cyan]"):
         proj = engine.create_from_text_or_word(
             docx_bytes=raw if is_docx else None,
             text=text_payload,
@@ -142,19 +142,19 @@ def cmd_split(
         )
         if apply_layers:
             proj = engine.apply_recommended_layer_modes(proj.id)
-    console.print(f"[green]已创建项目:[/green] {proj.id} ({proj.name})，拆分为 {len(proj.pages)} 页")
+    console.print(f"[green]Created project:[/green] {proj.id} ({proj.name}) — {len(proj.pages)} slides")
     for idx, s in enumerate(proj.pages, 1):
         rec = s.layer_plan.recommended_mode if s.layer_plan else "raster_editable"
-        console.print(f"  {idx:02d}. [{s.page_role} | 推荐:{rec}] [bold]{s.title}[/bold]")
+        console.print(f"  {idx:02d}. [rec:{rec}] [bold]{s.title}[/bold]")
 
 
 @app.command("import-pdf")
 def cmd_import_pdf(
-    pdf_file: Path = typer.Argument(..., exists=True, help="原稿 PDF 文件路径"),
-    style: str = typer.Option("Clean Business", "--style", "-s"),
+    pdf_file: Path = typer.Argument(..., exists=True, help="Path to source PDF deck"),
+    style: str = typer.Option("Swiss Editorial", "--style", "-s"),
     api_key: Optional[str] = typer.Option(None, "--api-key"),
 ) -> None:
-    """导入 PDF 原稿，准备双通保图无损美化。"""
+    """Import an existing PDF deck for figure-preserving redesign."""
     engine = _build_engine(api_key)
     opts = DeckOptions(preset_style=style)
     proj = engine.create_from_pdf_or_images(
@@ -162,7 +162,7 @@ def cmd_import_pdf(
         project_name=pdf_file.stem,
         options=opts,
     )
-    console.print(f"[green]已导入 PDF 原稿项目:[/green] {proj.id}，共 {len(proj.pages)} 页")
+    console.print(f"[green]Imported PDF project:[/green] {proj.id} — {len(proj.pages)} slides")
 
 
 @app.command("paper")
@@ -176,7 +176,7 @@ def cmd_paper(
     export_html: bool = typer.Option(False, "--html", help="Immediately export auto-matched interactive HTML/Tailwind editorial deck"),
     api_key: Optional[str] = typer.Option(None, "--api-key"),
 ) -> None:
-    """Research Paper Workflow: turn an ArXiv paper or PDF into an editable defense deck with extracted figures & speaker notes."""
+    """Research Paper Workflow: turn an ArXiv paper or PDF into a defense deck with untouched figures & speaker notes."""
     engine = _build_engine(api_key)
     opts = DeckOptions(preset_style=style, language="zh" if language == "zh" else "en")
     p = Path(source)
@@ -211,28 +211,28 @@ def cmd_paper(
 
 @app.command("clone-style")
 def cmd_clone_style(
-    project_id: str = typer.Argument(..., help="目标项目 ID"),
-    reference_file: Path = typer.Argument(..., exists=True, help="参考风格图片或参考 PDF 路径"),
+    project_id: str = typer.Argument(..., help="Target project ID"),
+    reference_file: Path = typer.Argument(..., exists=True, help="Reference image or PDF path"),
     api_key: Optional[str] = typer.Option(None, "--api-key"),
 ) -> None:
-    """解析参考图片/PDF，提取视觉基因、色板与分角色页面切片并绑定到项目。"""
+    """Analyze a reference image/PDF and extract visual style DNA, palette, and region crops."""
     engine = _build_engine(api_key)
-    with console.status("[cyan]Gemini 正在提取参考图视觉基因、色板与页型切片…[/cyan]"):
+    with console.status("[cyan]Extracting visual style DNA, color palette, and reference crops…[/cyan]"):
         gene = engine.analyze_style_reference(
             project_id,
             file_bytes=reference_file.read_bytes(),
             filename=reference_file.name,
         )
-    console.print(f"[green]风格克隆已启用:[/green] 背景={gene.background_tone}, 识别区域={len(gene.regions)}, 色板={gene.palette}")
+    console.print(f"[green]Style cloning enabled:[/green] tone={gene.background_tone}, regions={len(gene.regions)}, palette={gene.palette}")
 
 
 @app.command("generate")
 def cmd_generate(
-    project_id: str = typer.Argument(..., help="项目 ID"),
-    regenerate: bool = typer.Option(False, "--regenerate", help="强制重新生成已有图片的页面"),
+    project_id: str = typer.Argument(..., help="Project ID"),
+    regenerate: bool = typer.Option(False, "--regenerate", help="Force re-rendering slides that already have images"),
     api_key: Optional[str] = typer.Option(None, "--api-key"),
 ) -> None:
-    """步骤 2：批量渲染成套 2K 幻灯片（支持统一视觉基因、章节母版复用与原稿双通保图）。"""
+    """Step 2: Render 2K slide visuals for a project."""
     engine = _build_engine(api_key)
 
     def _on_progress(msg: str, done: int, total: int) -> None:
@@ -241,22 +241,22 @@ def cmd_generate(
     proj = engine.generate_slides(project_id, regenerate_existing=regenerate, progress_cb=_on_progress)
     ok = sum(1 for p in proj.pages if p.status == "done")
     err = sum(1 for p in proj.pages if p.status == "error")
-    console.print(f"[green]生图完成:[/green] 成功 {ok} 页，失败 {err} 页。")
+    console.print(f"[green]Rendering complete:[/green] {ok} succeeded, {err} failed.")
 
 
 @app.command("export")
 def cmd_export(
-    project_id: str = typer.Argument(..., help="项目 ID"),
+    project_id: str = typer.Argument(..., help="Project ID"),
     mode: str = typer.Option(
-        "editable_pptx",
+        "html_editorial",
         "--mode",
         "-m",
         help="html_editorial | native_editorial_pptx | native_layered_pptx | editable_pptx | reconstruct_pptx | image_pptx | pdf",
     ),
-    local_erase_only: bool = typer.Option(False, "--local-erase", help="仅使用本地梯度擦字（跳过 AI 擦字调用）"),
+    local_erase_only: bool = typer.Option(False, "--local-erase", help="Use local gradient erasure only (skip AI inpainting)"),
     api_key: Optional[str] = typer.Option(None, "--api-key"),
 ) -> None:
-    """步骤 3：导出真·原生分层 PPTX / 擦字可编辑 PPTX / 图片版 PPTX / PDF。"""
+    """Step 3: Export HTML Editorial deck, pure native PPTX, layered PPTX, or PDF."""
     engine = _build_engine(api_key)
 
     def _cb(done: int, total: int, msg: str) -> None:
@@ -268,63 +268,63 @@ def cmd_export(
         use_ai_inpaint=not local_erase_only,
         progress_cb=_cb,
     )
-    console.print(f"[bold green]导出成功:[/bold green] {out_path}")
+    console.print(f"[bold green]Export complete:[/bold green] {out_path}")
 
 
 @app.command("pipeline")
 def cmd_pipeline(
-    theme: str = typer.Argument(..., help="演示主题"),
-    pages: int = typer.Option(6, "--pages", "-n", help="页数"),
-    style: str = typer.Option("Clean Business", "--style", "-s", help="风格预设"),
-    requirements: str = typer.Option("", "--req", "-r", help="内容要求"),
-    reference: Optional[Path] = typer.Option(None, "--ref", help="可选参考风格图/PDF"),
+    theme: str = typer.Argument(..., help="Presentation topic"),
+    pages: int = typer.Option(6, "--pages", "-n", help="Target slide count"),
+    style: str = typer.Option("Swiss Editorial", "--style", "-s", help="Style preset"),
+    requirements: str = typer.Option("", "--req", "-r", help="Content requirements"),
+    reference: Optional[Path] = typer.Option(None, "--ref", help="Optional reference style image/PDF"),
     export_mode: str = typer.Option(
-        "editable_pptx",
+        "html_editorial",
         "--mode",
         "-m",
         help="html_editorial | native_editorial_pptx | native_layered_pptx | editable_pptx | reconstruct_pptx | image_pptx | pdf",
     ),
-    apply_layers: bool = typer.Option(False, "--apply-layers", help="自动启用 AI 推荐的原生分层渲染模式"),
-    main_color: Optional[str] = typer.Option(None, "--main-color", help="指定主色 #RRGGBB"),
-    bg_color: Optional[str] = typer.Option(None, "--bg-color", help="指定背景色 #RRGGBB"),
-    accent_color: Optional[str] = typer.Option(None, "--accent-color", help="指定强调色 #RRGGBB"),
+    apply_layers: bool = typer.Option(False, "--apply-layers", help="Apply recommended layered render modes automatically"),
+    main_color: Optional[str] = typer.Option(None, "--main-color", help="Primary color #RRGGBB"),
+    bg_color: Optional[str] = typer.Option(None, "--bg-color", help="Background color #RRGGBB"),
+    accent_color: Optional[str] = typer.Option(None, "--accent-color", help="Accent color #RRGGBB"),
     api_key: Optional[str] = typer.Option(None, "--api-key"),
 ) -> None:
-    """端到端一键流水线：大纲构思 -> (可选风格克隆) -> 批量生图 -> 导出可编辑 PPTX。"""
+    """End-to-end pipeline: outline -> optional style clone -> render -> export."""
     engine = _build_engine(api_key)
     opts = DeckOptions(preset_style=style)
     color_flags = (main_color, bg_color, accent_color)
     if any(color_flags):
         if not all(color_flags):
-            console.print("[red]请同时指定 --main-color、--bg-color 和 --accent-color。[/red]")
+            console.print("[red]Please provide --main-color, --bg-color, and --accent-color together.[/red]")
             raise typer.Exit(code=2)
         opts.use_smart_color = False
         opts.color_palette = ColorPalette(main=main_color, secondary=bg_color, accent=accent_color)  # type: ignore[arg-type]
 
     if reference is not None and not reference.exists():
-        console.print(f"[red]参考文件不存在: {reference}[/red]")
+        console.print(f"[red]Reference file not found: {reference}[/red]")
         raise typer.Exit(code=2)
 
-    console.print(f"[bold cyan]1/3 构思 {pages} 页大纲与排版建议…[/bold cyan]")
+    console.print(f"[bold cyan]1/3 Planning {pages}-slide outline…[/bold cyan]")
     proj = engine.create_from_outline(theme, page_count=pages, requirements=requirements, options=opts)
     if apply_layers:
         proj = engine.apply_recommended_layer_modes(proj.id)
-    console.print(f"    项目 ID: [cyan]{proj.id}[/cyan] ({proj.name})")
+    console.print(f"    Project ID: [cyan]{proj.id}[/cyan] ({proj.name})")
 
     if reference:
-        console.print(f"[bold cyan]    解析参考风格: {reference.name}…[/bold cyan]")
+        console.print(f"[bold cyan]    Extracting reference style: {reference.name}…[/bold cyan]")
         engine.analyze_style_reference(proj.id, file_bytes=reference.read_bytes(), filename=reference.name)
 
-    console.print("[bold cyan]2/3 Nano Banana 3 渲染成套 2K 幻灯片…[/bold cyan]")
+    console.print("[bold cyan]2/3 Rendering 2K slides…[/bold cyan]")
     engine.generate_slides(proj.id, progress_cb=lambda msg, d, t: console.print(f"    [{d}/{t}] {msg}"))
 
-    console.print(f"[bold cyan]3/3 导出 {export_mode}…[/bold cyan]")
+    console.print(f"[bold cyan]3/3 Exporting {export_mode}…[/bold cyan]")
     out_path = engine.export_project(
         proj.id,
         mode=export_mode,  # type: ignore[arg-type]
         progress_cb=lambda d, t, msg: console.print(f"    [{d}/{t}] {msg}"),
     )
-    console.print(f"\n[bold green]全部完成！输出文件：[/bold green]{out_path}")
+    console.print(f"\n[bold green]Done! Output:[/bold green] {out_path}")
 
 
 @app.command("serve")
@@ -333,8 +333,8 @@ def cmd_serve(
     port: int = typer.Option(8765, "--port", "-p"),
     reload: bool = typer.Option(False, "--reload"),
 ) -> None:
-    """启动本地 FastAPI 后端与 Web Studio 工作台。"""
-    console.print(f"[bold green]启动 Gemini PPT Studio：[/bold green]http://{host}:{port}")
+    """Launch the local FastAPI backend and DeckLoom Web Studio."""
+    console.print(f"[bold green]Starting DeckLoom Studio:[/bold green] http://{host}:{port}")
     uvicorn.run("server:app", host=host, port=port, reload=reload)
 
 
