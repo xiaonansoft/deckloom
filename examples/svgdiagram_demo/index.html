@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeckLoom × svgdiagram — Deterministic Architecture Slides</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    html, body { margin: 0; padding: 0; background: #05070C; overflow: hidden; height: 100vh; width: 100vw; font-family: Inter, sans-serif; }
+    .font-serif { font-family: "Instrument Serif", Georgia, serif; }
+    .font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    .viewport { display: flex; align-items: center; justify-content: center; width: 100vw; height: 100vh; }
+    .stage { position: relative; width: 1280px; height: 720px; flex-shrink: 0; overflow: hidden; background: #090D16; box-shadow: 0 36px 90px -20px rgba(0,0,0,0.85); }
+    .slide { position: absolute !important; inset: 0 !important; width: 1280px; height: 720px; opacity: 0; pointer-events: none; transition: opacity 0.24s ease; }
+    .slide.active { opacity: 1; pointer-events: auto; z-index: 10; }
+    body.capture-mode .slide { transition: none !important; }
+    body.capture-mode .stage { box-shadow: none; transform: none !important; }
+    body.capture-mode .controls { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <div id="stage" class="stage">
+
+      <!-- SLIDE 1 — DARK OBSIDIAN + SVGDIAGRAM DARK -->
+      <section class="slide active grid grid-cols-12 bg-[#090D16] text-white relative overflow-hidden">
+        <div class="col-span-5 px-14 py-12 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-[#F7A078]">DeckLoom × svgdiagram</span>
+            <h1 class="font-serif text-[62px] leading-[0.96] tracking-[-0.02em] text-[#FAF8F5] mt-5">
+              JSON content.<br /><span class="italic text-[#F7A078]">Zero-drift</span><br />diagrams.
+            </h1>
+          </div>
+          <div class="divide-y divide-white/15 border-y border-white/15 my-auto">
+            <div class="py-4">
+              <div class="font-mono text-[10.5px] text-[#F7A078] mb-1">01 · DETERMINISTIC LAYOUT</div>
+              <p class="text-[13.5px] text-slate-300 leading-[1.5]">Agent picks 1 of 1,073 templates and writes JSON — code measures real font metrics.</p>
+            </div>
+            <div class="py-4">
+              <div class="font-mono text-[10.5px] text-[#F7A078] mb-1">02 · EMBEDDED TYPOGRAPHY</div>
+              <p class="text-[13.5px] text-slate-300 leading-[1.5]">WOFF2 glyphs + Tabler &amp; brand icons embedded directly inside a 36 KB SVG.</p>
+            </div>
+            <div class="py-4">
+              <div class="font-mono text-[10.5px] text-[#F7A078] mb-1">03 · ZERO API KEYS</div>
+              <p class="text-[13.5px] text-slate-300 leading-[1.5]">Rendered locally in Node in &lt;1 second. Crisp at any zoom or 16:9 PDF print.</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>DeckLoom System Architecture</span>
+            <span class="font-mono text-slate-300">01 / 02</span>
+          </div>
+        </div>
+        <div class="col-span-7 bg-[#0D1320] border-l border-white/10 px-6 py-6 flex items-center justify-center">
+          <img src="assets/deckloom_arch_dark.svg" alt="DeckLoom dark architecture diagram" class="max-h-[668px] w-auto object-contain" />
+        </div>
+      </section>
+
+      <!-- SLIDE 2 — LIGHT PAPER + SVGDIAGRAM LIGHT -->
+      <section class="slide grid grid-cols-12 bg-[#F4F2EC] text-[#0D111A]">
+        <div class="col-span-7 bg-white border-r border-[#D8D3C8] px-6 py-6 flex items-center justify-center">
+          <img src="assets/deckloom_arch_light.svg" alt="DeckLoom light architecture diagram" class="max-h-[668px] w-auto object-contain" />
+        </div>
+        <div class="col-span-5 px-14 py-12 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-[#E05219]">Polarity Flipped</span>
+            <h2 class="font-serif text-[58px] leading-[0.98] tracking-[-0.02em] mt-5">
+              One JSON spec.<br /><span class="italic text-[#E05219]">Dark &amp; light</span><br />instantly.
+            </h2>
+          </div>
+          <div class="border-t border-[#D8D3C8] pt-6 my-auto">
+            <p class="text-[15.5px] leading-[1.6] text-slate-700">
+              DeckLoom handles the <strong class="text-[#0D111A]">storyline, art direction, dark/light rhythm, and blind A/B critic loop</strong>.
+            </p>
+            <p class="text-[15.5px] leading-[1.6] text-slate-700 mt-4">
+              <strong class="text-[#0D111A]">svgdiagram</strong> supplies razor-sharp layered architecture, funnels, matrices, and timelines inside every content slide.
+            </p>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-500">
+            <span>DeckLoom × svgdiagram</span>
+            <span class="font-mono font-semibold text-[#0D111A]">02 / 02</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <div class="controls fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-2 rounded-full bg-slate-900/85 border border-white/15 text-slate-200 backdrop-blur-md text-[12px]">
+    <button id="prevBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10">←</button>
+    <span id="counter" class="font-mono min-w-[44px] text-center">1 / 2</span>
+    <button id="nextBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10">→</button>
+  </div>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const stage = document.getElementById('stage');
+    const counter = document.getElementById('counter');
+    const cap = new URLSearchParams(window.location.search).get('slide');
+    let cur = 0;
+    function fit() {
+      if (cap) return;
+      stage.style.transform = `scale(${Math.max(0.25, Math.min((window.innerWidth - 36) / 1280, (window.innerHeight - 36) / 720, 1.35))})`;
+    }
+    function show(i) {
+      cur = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((el, k) => el.classList.toggle('active', k === cur));
+      counter.textContent = `${cur + 1} / ${slides.length}`;
+    }
+    if (cap) { document.body.classList.add('capture-mode'); show(parseInt(cap, 10) - 1); }
+    else {
+      show(0); fit();
+      window.addEventListener('resize', fit);
+      document.getElementById('prevBtn').onclick = () => show(cur - 1);
+      document.getElementById('nextBtn').onclick = () => show(cur + 1);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') show(cur + 1);
+        if (e.key === 'ArrowLeft') show(cur - 1);
+      });
+    }
+  </script>
+</body>
+</html>
