@@ -173,6 +173,7 @@ def cmd_paper(
     style: str = typer.Option("Swiss Editorial", "--style", "-s"),
     language: str = typer.Option("en", "--lang", "-l"),
     export_native: bool = typer.Option(False, "--export", help="Immediately export 100% pure native Swiss Editorial .pptx (0 image tokens, instant)"),
+    export_html: bool = typer.Option(False, "--html", help="Immediately export auto-matched interactive HTML/Tailwind editorial deck"),
     api_key: Optional[str] = typer.Option(None, "--api-key"),
 ) -> None:
     """Research Paper Workflow: turn an ArXiv paper or PDF into an editable defense deck with extracted figures & speaker notes."""
@@ -203,6 +204,9 @@ def cmd_paper(
     if export_native:
         out_path = engine.export_project(proj.id, mode="native_editorial_pptx")
         console.print(f"[bold green]Exported pure native PPTX:[/bold green] {out_path}")
+    if export_html:
+        out_path = engine.export_project(proj.id, mode="html_editorial")
+        console.print(f"[bold green]Exported HTML editorial deck:[/bold green] {out_path}")
 
 
 @app.command("clone-style")
@@ -247,7 +251,7 @@ def cmd_export(
         "editable_pptx",
         "--mode",
         "-m",
-        help="native_editorial_pptx | native_layered_pptx | editable_pptx | reconstruct_pptx | image_pptx | pdf",
+        help="html_editorial | native_editorial_pptx | native_layered_pptx | editable_pptx | reconstruct_pptx | image_pptx | pdf",
     ),
     local_erase_only: bool = typer.Option(False, "--local-erase", help="仅使用本地梯度擦字（跳过 AI 擦字调用）"),
     api_key: Optional[str] = typer.Option(None, "--api-key"),
@@ -278,7 +282,7 @@ def cmd_pipeline(
         "editable_pptx",
         "--mode",
         "-m",
-        help="native_editorial_pptx | native_layered_pptx | editable_pptx | reconstruct_pptx | image_pptx | pdf",
+        help="html_editorial | native_editorial_pptx | native_layered_pptx | editable_pptx | reconstruct_pptx | image_pptx | pdf",
     ),
     apply_layers: bool = typer.Option(False, "--apply-layers", help="自动启用 AI 推荐的原生分层渲染模式"),
     main_color: Optional[str] = typer.Option(None, "--main-color", help="指定主色 #RRGGBB"),

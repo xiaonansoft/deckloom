@@ -37,6 +37,7 @@ from .gemini_client import GeminiService
 from .hybrid_composer import generate_hybrid_layered_slide
 from .markdown_compiler import parse_structured_ppt_markdown as parse_structured_ppt_markdown_v2
 from .notes_exporter import export_teleprompter_markdown, inject_speaker_notes_to_pptx
+from .html_editorial_renderer import export_html_editorial_deck
 from .native_editorial_pptx import export_native_editorial_pptx
 from .native_restyle import (
     audit_native_pptx,
@@ -128,7 +129,7 @@ def is_slide_exportable(slide: SlideCard, mode: str, id_set: Optional[set[str]] 
     has_img = bool(slide.generated_image_path and Path(slide.generated_image_path).exists())
     if mode in ("poster_layer_pptx", "image_pptx", "pdf"):
         return has_img
-    if mode == "native_editorial_pptx":
+    if mode in ("native_editorial_pptx", "html_editorial"):
         return bool(
             (slide.title or "").strip()
             or (slide.content or "").strip()
@@ -1935,7 +1936,7 @@ class PPTWorkflowEngine:
         self,
         project_id: str,
         *,
-        mode: Literal["native_editorial_pptx", "editable_pptx", "native_layered_pptx", "native_restyle_pptx", "poster_layer_pptx", "reconstruct_pptx", "template_pptx", "image_pptx", "pdf", "delivery_pack"] = "editable_pptx",
+        mode: Literal["html_editorial", "native_editorial_pptx", "editable_pptx", "native_layered_pptx", "native_restyle_pptx", "poster_layer_pptx", "reconstruct_pptx", "template_pptx", "image_pptx", "pdf", "delivery_pack"] = "editable_pptx",
         page_ids: Optional[Sequence[str]] = None,
         use_ai_inpaint: bool = True,
         progress_cb: Optional[Callable[[int, int, str], None]] = None,
@@ -1963,6 +1964,16 @@ class PPTWorkflowEngine:
                 if lp.exists():
                     inject_brand_logo_to_pptx(pptx_file, lp, position=brand_kit.logo_position)
             return pptx_file
+
+        if mode == "html_editorial":
+            # Auto-matched, zero-card-soup standalone interactive HTML/Tailwind deck.
+            out_path = exports_dir / f"{safe_title}_editorial_{ts}.html"
+            if progress_cb:
+                progress_cb(0, len(ready_slides), "Rendering auto-matched HTML/Tailwind editorial deck…")
+            export_html_editorial_deck(ready_slides, out_path, deck_title=project.name)
+            if progress_cb:
+                progress_cb(len(ready_slides), len(ready_slides), f"Exported HTML editorial deck ({out_path.name})")
+            return out_path
 
         if mode == "native_editorial_pptx":
             # 100% pure native python-pptx Swiss Editorial export: zero raster text, zero OCR, instant.
