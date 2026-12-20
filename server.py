@@ -730,8 +730,28 @@ def create_app(
     def get_project(project_id: str) -> dict[str, Any]:
         proj = store.load_project(project_id)
         if proj is None:
-            raise HTTPException(status_code=404, detail="项目不存在")
+            raise HTTPException(status_code=404, detail="Project not found")
         return _serialize_project(_heal_stale_generating(proj), store)
+
+    @app.get("/api/projects/{project_id}/style-match")
+    def get_project_style_match(project_id: str) -> dict[str, Any]:
+        from dataclasses import asdict
+        from ppt_engine.skill_prompts import ALWAYS_INCLUDE_SKILL, recommend_skill_for_direction
+        from ppt_engine.style_matcher import build_match_report
+
+        proj = store.load_project(project_id)
+        if proj is None:
+            raise HTTPException(status_code=404, detail="Project not found")
+        report = build_match_report(proj.name, proj.pages)
+        return {
+            "project_id": proj.id,
+            "direction": asdict(report.direction),
+            "scores": report.scores,
+            "rationale": report.rationale,
+            "domain_skill": recommend_skill_for_direction(report.direction.id),
+            "visual_skill": ALWAYS_INCLUDE_SKILL,
+            "slide_plan": report.slide_plan,
+        }
 
     @app.patch("/api/projects/{project_id}")
     def patch_project(project_id: str, req: ProjectPatchReq) -> dict[str, Any]:
