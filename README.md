@@ -44,9 +44,12 @@ Real output on *Attention Is All You Need* (`arXiv:1706.03762`). Every iteration
 
 ---
 
-## One Engine. Three Completely Different Worlds.
+## One Engine. Four Completely Different Worlds.
 
 Zero manual template picking — `ppt_engine/style_matcher.py` inspects your deck's content and switches palette, typography, and layout polarity automatically:
+
+### Product Launch / Keynote → `Kinetic Studio × Vermilion`
+![iPhone 2007 Keynote](docs/assets/domain_launch_kinetic.png)
 
 ### Finance / Board Review → `Swiss Concrete × Electric Cobalt`
 ![Q4 2026 Board Review](docs/assets/domain_finance_cobalt.png)
@@ -55,7 +58,8 @@ Zero manual template picking — `ppt_engine/style_matcher.py` inspects your dec
 ![CRISPR-Cas9 Clinical Trial](docs/assets/domain_biomed_forest.png)
 
 Open any live interactive prototype directly in your browser:
-- AI / ML Paper: [`examples/html_tailwind_transformer/index.html`](examples/html_tailwind_transformer/index.html) (`← / →` navigate, `N` speaker notes, `PDF` print 16:9)
+- AI / ML Paper: [`examples/html_tailwind_transformer/index.html`](examples/html_tailwind_transformer/index.html) (`← / →` navigate, `N` speaker notes, `G` slide grid, `PDF` print 16:9)
+- Product Launch / Keynote: [`examples/domain_launch_kinetic/index.html`](examples/domain_launch_kinetic/index.html)
 - Finance / Board Deck: [`examples/domain_finance_cobalt/index.html`](examples/domain_finance_cobalt/index.html)
 - Biomed / Clinical Trial: [`examples/domain_biomed_forest/index.html`](examples/domain_biomed_forest/index.html)
 

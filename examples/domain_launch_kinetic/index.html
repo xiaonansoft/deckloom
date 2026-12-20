@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iPhone 2007 Keynote — Kinetic Studio × Vermilion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['Inter', '"Helvetica Neue"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            noir: '#111111',
+            chalk: '#FBFBF9',
+            vermilion: '#E11D48',
+            'vermilion-soft': '#FB7185',
+            rule: '#DFDFDB',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    html, body { margin: 0; padding: 0; background: #070707; overflow: hidden; height: 100vh; width: 100vw; font-family: Inter, sans-serif; }
+    .deck-viewport { display: flex; align-items: center; justify-content: center; width: 100vw; height: 100vh; }
+    .slide-stage { position: relative; width: 1280px; height: 720px; flex-shrink: 0; overflow: hidden; background: #111111; }
+    .slide { position: absolute !important; inset: 0 !important; width: 1280px; height: 720px; opacity: 0; pointer-events: none; }
+    .slide.active { opacity: 1; pointer-events: auto; z-index: 10; }
+    body.capture-mode .controls { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <div class="slide-stage">
+
+      <!-- SLIDE 1 — ICONIC DARK MONOLITH COVER -->
+      <section class="slide active bg-noir text-white overflow-hidden">
+        <img src="assets/launch_hero.png" alt="Minimalist smoked glass monolith" class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(17,17,17,0.92) 0%, rgba(17,17,17,0.72) 45%, rgba(17,17,17,0.12) 82%, rgba(17,17,17,0.06) 100%);"></div>
+
+        <div class="relative z-10 h-full px-16 py-12 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] tracking-[0.22em] uppercase text-vermilion-soft">Macworld Keynote &nbsp;/&nbsp; 2007</span>
+            <span class="font-mono text-[11px] tracking-[0.14em] text-zinc-400">San Francisco</span>
+          </div>
+
+          <div class="max-w-[680px] -mt-4">
+            <h1 class="font-serif text-[104px] leading-[0.92] tracking-[-0.025em] text-[#FBFBF9]">
+              Reinventing<br /><span class="italic text-vermilion-soft">the Phone</span>
+            </h1>
+            <div class="mt-8 flex items-center gap-5">
+              <span class="w-12 h-[2px] bg-vermilion shrink-0"></span>
+              <p class="text-[18px] leading-[1.45] font-light text-zinc-300">
+                Every once in a while, a revolutionary product comes along that changes everything.
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t border-white/15 pt-5 flex items-center justify-between text-[12px] text-zinc-400">
+            <span>DeckLoom &nbsp;·&nbsp; Auto-Matched: <strong class="text-white">Kinetic Studio × Vermilion</strong></span>
+            <span class="font-mono text-zinc-300">01 / 04</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2 — THE MOST FAMOUS REVEAL IN PRESENTATION HISTORY -->
+      <section class="slide bg-chalk text-noir px-16 py-12 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-vermilion">01 &nbsp;·&nbsp; The Reveal</span>
+          <span class="font-mono text-[11px] text-zinc-500">Three products. One moment.</span>
+        </div>
+
+        <div class="my-auto">
+          <div class="grid grid-cols-3 border-t border-noir/80 pt-8 pb-10">
+            <div class="pr-8">
+              <div class="font-mono text-[11px] text-zinc-400 mb-3">01</div>
+              <div class="font-serif text-[46px] leading-[1.02] text-noir">Widescreen<br /><span class="italic text-zinc-500">iPod</span></div>
+              <p class="text-[13.5px] text-zinc-600 mt-3 leading-[1.5]">Multi-touch controls replace the click wheel forever.</p>
+            </div>
+            <div class="px-8 border-l border-rule">
+              <div class="font-mono text-[11px] text-zinc-400 mb-3">02</div>
+              <div class="font-serif text-[46px] leading-[1.02] text-noir">Revolutionary<br /><span class="italic text-zinc-500">Mobile Phone</span></div>
+              <p class="text-[13.5px] text-zinc-600 mt-3 leading-[1.5]">Software that evolves — no fixed plastic keyboard.</p>
+            </div>
+            <div class="pl-8 border-l border-rule">
+              <div class="font-mono text-[11px] text-zinc-400 mb-3">03</div>
+              <div class="font-serif text-[46px] leading-[1.02] text-noir">Internet<br /><span class="italic text-zinc-500">Communicator</span></div>
+              <p class="text-[13.5px] text-zinc-600 mt-3 leading-[1.5]">Desktop-class browser and email in your pocket.</p>
+            </div>
+          </div>
+
+          <div class="border-t-2 border-vermilion pt-7 flex items-baseline justify-between gap-8">
+            <p class="font-serif text-[52px] leading-[1.02] tracking-[-0.015em] text-noir">
+              These are not three separate devices.<br />
+              <span class="italic text-vermilion">This is one device.</span>
+            </p>
+            <span class="font-serif italic text-[42px] text-zinc-400 shrink-0">iPhone</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] text-zinc-500">
+          <span>Macworld Keynote · January 9, 2007</span>
+          <span class="font-mono font-semibold text-noir">02 / 04</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 3 — 1% MARKET SHARE (PURE DRAMA) -->
+      <section class="slide bg-noir text-white px-16 py-12 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute right-[-120px] top-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full bg-vermilion/15 blur-3xl pointer-events-none"></div>
+
+        <div class="flex items-center justify-between relative z-10">
+          <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-vermilion-soft">02 &nbsp;·&nbsp; The Goal</span>
+          <span class="font-mono text-[11px] text-zinc-400">2008 Shipment Target</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-12 items-center my-auto relative z-10">
+          <div class="col-span-6">
+            <div class="font-serif text-[196px] leading-[0.80] tracking-[-0.04em] text-vermilion">
+              1<span class="text-[110px] text-vermilion-soft">%</span>
+            </div>
+            <p class="font-serif italic text-[38px] leading-[1.08] text-[#FBFBF9] mt-4">
+              of the global mobile phone market.
+            </p>
+          </div>
+          <div class="col-span-6 border-l border-white/15 pl-12 flex flex-col gap-8">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400 mb-2">Global Phone Market (2006)</div>
+              <div class="w-full h-[14px] bg-white/15 relative">
+                <div class="h-full bg-white/80 w-full"></div>
+              </div>
+              <div class="flex justify-between font-mono text-[13px] text-zinc-300 mt-2">
+                <span>All Handsets</span>
+                <span>~1,000,000,000 units/yr</span>
+              </div>
+            </div>
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-vermilion-soft mb-2">Year-One Target (1%)</div>
+              <div class="w-full h-[14px] bg-white/10 relative">
+                <div class="h-full bg-vermilion w-[8%]"></div>
+              </div>
+              <div class="flex justify-between font-mono text-[13px] mt-2">
+                <span class="text-vermilion-soft font-semibold">iPhone (2008)</span>
+                <span class="text-white font-semibold">10,000,000 units</span>
+              </div>
+            </div>
+            <p class="text-[14px] leading-[1.55] text-zinc-400 max-w-[440px]">
+              One percent of a billion-unit market is a massive business — and the starting wedge for a new computing platform.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] text-zinc-400 relative z-10">
+          <span>Macworld Keynote · January 9, 2007</span>
+          <span class="font-mono text-zinc-300">03 / 04</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 4 — EDITORIAL CLOSING -->
+      <section class="slide bg-chalk text-noir px-16 py-12 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-zinc-500">03 &nbsp;·&nbsp; Summary</span>
+          <span class="font-mono text-[11px] text-zinc-500">Five Years Ahead</span>
+        </div>
+
+        <div class="my-auto max-w-[980px]">
+          <p class="font-serif text-[82px] leading-[0.98] tracking-[-0.025em] text-noir">
+            A giant leap — <span class="italic text-vermilion">five years</span><br />ahead of every other phone.
+          </p>
+          <div class="mt-10 border-t border-rule pt-7 grid grid-cols-3 gap-10">
+            <div>
+              <div class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-vermilion mb-1.5">Interface</div>
+              <p class="text-[14.5px] text-zinc-700">Multi-touch screen eliminates fixed plastic keys.</p>
+            </div>
+            <div>
+              <div class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-noir mb-1.5">Software</div>
+              <p class="text-[14.5px] text-zinc-700">Full desktop-class OS running in your hand.</p>
+            </div>
+            <div>
+              <div class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-noir mb-1.5">Availability</div>
+              <p class="text-[14.5px] text-zinc-700">Shipping June 2007 · Starting at $499.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-rule pt-4 flex items-center justify-between text-[11px] text-zinc-500">
+          <span>DeckLoom &nbsp;·&nbsp; Kinetic Studio × Vermilion Case Study</span>
+          <span class="font-mono font-semibold text-noir">04 / 04</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const p = new URLSearchParams(window.location.search).get('slide');
+    if (p) {
+      document.body.classList.add('capture-mode');
+      slides.forEach((el, i) => el.classList.toggle('active', i === parseInt(p, 10) - 1));
+    }
+  </script>
+</body>
+</html>

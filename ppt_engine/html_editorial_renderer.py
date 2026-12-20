@@ -22,6 +22,14 @@ from .schemas import SlideCard
 from .style_matcher import ArtDirection, build_match_report
 
 
+def _fmt_inline(text: str) -> str:
+    """Escape HTML safely while preserving clean inline **bold** emphasis."""
+    s = html.escape((text or "").strip())
+    s = re.sub(r"\*\*(.+?)\*\*", r'<strong class="font-semibold">\1</strong>', s)
+    s = re.sub(r"`(.+?)`", r'<span class="font-mono text-[0.92em]">\1</span>', s)
+    return s
+
+
 def _esc(text: str) -> str:
     return html.escape((text or "").strip())
 
@@ -166,7 +174,7 @@ def _render_split_contrast(card: SlideCard, idx: int, total: int, deck_title: st
     left_html = "".join(
         f'<div class="border-t pt-5" style="border-color: var(--rule);">'
         f'<span class="font-mono text-[11px] font-semibold" style="color: var(--muted);">0{i+1}</span>'
-        f'<p class="text-[15px] leading-[1.55] mt-1.5 text-slate-700">{_esc(b)}</p></div>'
+        f'<p class="text-[15px] leading-[1.55] mt-1.5 text-slate-700">{_fmt_inline(b)}</p></div>'
         for i, b in enumerate(left_items)
     )
     return f"""
@@ -198,7 +206,7 @@ def _render_asymmetric_figure(card: SlideCard, idx: int, total: int, deck_title:
     rows_html = "".join(
         f'<div class="flex gap-5 items-baseline py-4 border-t" style="border-color: var(--rule);">'
         f'<span class="font-mono text-[11px] font-semibold shrink-0" style="color: var(--accent);">0{i+1}</span>'
-        f'<p class="text-[14px] leading-[1.55] text-slate-700">{_esc(b)}</p></div>'
+        f'<p class="text-[14px] leading-[1.55] text-slate-700">{_fmt_inline(b)}</p></div>'
         for i, b in enumerate(bullets)
     )
     return f"""
@@ -492,7 +500,17 @@ def export_html_editorial_deck(
     <button id="nextBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition">→</button>
     <span class="h-3.5 w-[1px] bg-white/20"></span>
     <button id="notesBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition">Notes</button>
+    <button id="gridBtn" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition">Grid</button>
     <button onclick="window.print()" class="px-2.5 py-1 rounded-full hover:bg-white/10 transition">PDF</button>
+  </div>
+  <div id="gridOverlay" class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-md p-8 overflow-auto">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex items-center justify-between mb-6 text-white">
+        <span class="font-mono text-xs tracking-[0.18em] uppercase text-slate-300">Slide Overview · Press G or Esc to close</span>
+        <button id="closeGridBtn" class="px-3 py-1 rounded-full border border-white/20 text-xs hover:bg-white/10">Close</button>
+      </div>
+      <div id="gridList" class="grid grid-cols-3 gap-4"></div>
+    </div>
   </div>
   <div id="notesDrawer" class="notes-drawer hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-40 w-[680px] max-w-[90vw] p-4 rounded-xl bg-slate-900/95 border border-white/15 text-slate-200 text-[13px] leading-[1.55] shadow-2xl backdrop-blur-md">
     <div class="text-[10px] font-semibold tracking-[0.14em] uppercase mb-1.5" style="color: var(--accent-soft);">Speaker Notes</div>
@@ -525,11 +543,26 @@ def export_html_editorial_deck(
       window.addEventListener('resize', fitStage);
       document.getElementById('prevBtn').addEventListener('click', () => showSlide(current - 1));
       document.getElementById('nextBtn').addEventListener('click', () => showSlide(current + 1));
+      const gridOverlay = document.getElementById('gridOverlay');
+      const gridList = document.getElementById('gridList');
+      slides.forEach((sl, idx) => {{
+        const h = sl.querySelector('h1, h2');
+        const btn = document.createElement('button');
+        btn.className = 'text-left p-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/40 transition text-white';
+        btn.innerHTML = `<div class="font-mono text-[10px] text-slate-400 mb-1">SLIDE ${{String(idx + 1).padStart(2, '0')}}</div><div class="text-sm font-medium leading-snug line-clamp-2">${{h ? h.textContent.trim() : 'Slide ' + (idx + 1)}}</div>`;
+        btn.onclick = () => {{ showSlide(idx); gridOverlay.classList.add('hidden'); }};
+        gridList.appendChild(btn);
+      }});
+      const toggleGrid = () => gridOverlay.classList.toggle('hidden');
+      document.getElementById('gridBtn').addEventListener('click', toggleGrid);
+      document.getElementById('closeGridBtn').addEventListener('click', () => gridOverlay.classList.add('hidden'));
       document.getElementById('notesBtn').addEventListener('click', () => notesDrawer.classList.toggle('hidden'));
       document.addEventListener('keydown', (e) => {{
         if (e.key === 'ArrowRight' || e.key === ' ') showSlide(current + 1);
         if (e.key === 'ArrowLeft') showSlide(current - 1);
         if (e.key.toLowerCase() === 'n') notesDrawer.classList.toggle('hidden');
+        if (e.key.toLowerCase() === 'g') toggleGrid();
+        if (e.key === 'Escape') gridOverlay.classList.add('hidden');
       }});
     }}
   </script>
