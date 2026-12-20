@@ -1,0 +1,53 @@
+name: Deploy GitHub Pages Gallery
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "site/**"
+      - "examples/**"
+      - "docs/assets/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble Pages artifact
+        run: |
+          mkdir -p _site/docs _site/examples
+          cp site/index.html _site/index.html
+          cp -r docs/assets _site/docs/assets
+          cp -r examples/html_tailwind_transformer _site/examples/
+          cp -r examples/domain_launch_kinetic _site/examples/
+          cp -r examples/domain_finance_cobalt _site/examples/
+          cp -r examples/domain_biomed_forest _site/examples/
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
