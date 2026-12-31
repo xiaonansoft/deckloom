@@ -1,0 +1,13 @@
+{
+  "max_lines_default": 1000,
+  "grandfathered": {
+    "ppt_engine/image_ops.py": 1308,
+    "ppt_engine/native_editorial_pptx.py": 1066,
+    "ppt_engine/native_restyle.py": 1089,
+    "ppt_engine/reconstruct.py": 1533,
+    "ppt_engine/svg_to_pptx.py": 1217,
+    "ppt_engine/template_engine.py": 1170,
+    "ppt_engine/workflow.py": 2640,
+    "server.py": 1855
+  }
+}
