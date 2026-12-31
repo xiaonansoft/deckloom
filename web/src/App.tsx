@@ -16,20 +16,23 @@ import { DeckWorkspace } from "./components/DeckWorkspace";
 import { LandingPage } from "./components/LandingPage";
 import type { AuthUser, IntegrationsStatus, MetaPayload, Project } from "./types";
 
+type BillingPlan = "pro_monthly" | "credits_pack";
+
+type RouteState =
+  | { kind: "landing" }
+  | { kind: "auth"; mode: "signin" | "signup"; pendingPlan: BillingPlan | null }
+  | { kind: "create" }
+  | { kind: "workspace"; projectId: string };
+
 export const App: React.FC = () => {
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
-  const [unauthView, setUnauthView] = useState<"landing" | "auth">("landing");
-  const [showLanding, setShowLanding] = useState(false);
-  const [authMode, setAuthMode] = useState<"signin" | "signup">("signin");
-  const [pendingPlan, setPendingPlan] = useState<"pro_monthly" | "credits_pack" | null>(null);
+  const [route, setRoute] = useState<RouteState>({ kind: "create" });
   const [integrations, setIntegrations] = useState<IntegrationsStatus | null>(null);
   const [billingBusy, setBillingBusy] = useState(false);
   const [meta, setMeta] = useState<MetaPayload | null>(null);
   const [initError, setInitError] = useState<string | null>(null);
   const [projects, setProjects] = useState<Project[]>([]);
-  const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
-  const [view, setView] = useState<"create" | "workspace">("create");
   const [toast, setToast] = useState<{ msg: string; isError: boolean } | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -66,9 +69,12 @@ export const App: React.FC = () => {
         if (integ) setIntegrations(integ);
         const params = new URLSearchParams(window.location.search);
         const reviewId = params.get("review");
-        if (reviewId && list.some((p) => p.id === reviewId)) {
-          setActiveProjectId(reviewId);
-          setView("workspace");
+        if (!authRes.user) {
+          setRoute({ kind: "landing" });
+        } else if (reviewId && list.some((p) => p.id === reviewId)) {
+          setRoute({ kind: "workspace", projectId: reviewId });
+        } else {
+          setRoute({ kind: "create" });
         }
         const billing = params.get("billing");
         if (billing === "success") {
@@ -92,7 +98,7 @@ export const App: React.FC = () => {
       });
   };
 
-  const startCheckout = async (plan: "pro_monthly" | "credits_pack") => {
+  const startCheckout = async (plan: BillingPlan) => {
     setBillingBusy(true);
     try {
       const { url } = await api.billing.checkout(plan);
@@ -127,8 +133,7 @@ export const App: React.FC = () => {
       // clear local session state regardless
     }
     setAuthUser(null);
-    setUnauthView("landing");
-    setView("create");
+    setRoute({ kind: "landing" });
     notify("Signed out");
   };
 
@@ -136,12 +141,14 @@ export const App: React.FC = () => {
     loadInitial();
   }, []);
 
-  const activeProject = projects.find((p) => p.id === activeProjectId) || null;
+  const activeProjectId = route.kind === "workspace" ? route.projectId : null;
+  const activeProject = activeProjectId
+    ? projects.find((p) => p.id === activeProjectId) || null
+    : null;
 
   const handleProjectCreated = (proj: Project) => {
     setProjects((prev) => [proj, ...prev.filter((p) => p.id !== proj.id)]);
-    setActiveProjectId(proj.id);
-    setView("workspace");
+    setRoute({ kind: "workspace", projectId: proj.id });
   };
 
   const handleProjectUpdated = (proj: Project) => {
@@ -152,8 +159,7 @@ export const App: React.FC = () => {
 
   const handleProjectImported = (proj: Project) => {
     setProjects((prev) => [proj, ...prev.filter((p) => p.id !== proj.id)]);
-    setActiveProjectId(proj.id);
-    setView("workspace");
+    setRoute({ kind: "workspace", projectId: proj.id });
   };
 
   const handleDeleteProject = async (e: React.MouseEvent, id: string) => {
@@ -162,14 +168,25 @@ export const App: React.FC = () => {
       await api.deleteProject(id);
       setProjects((prev) => prev.filter((p) => p.id !== id));
       if (activeProjectId === id) {
-        setActiveProjectId(null);
-        setView("create");
+        setRoute({ kind: "create" });
       }
       notify("Project deleted");
     } catch (err: any) {
       notify(err.message || "Failed to delete project", true);
     }
   };
+
+  const toastNode = toast && (
+    <div
+      className={`fixed bottom-5 right-5 z-50 rounded-xl border px-4 py-3 text-xs font-bold shadow-xl ${
+        toast.isError
+          ? "border-red-200 bg-red-50 text-red-700"
+          : "border-emerald-200 bg-emerald-50 text-emerald-800"
+      }`}
+    >
+      {toast.msg}
+    </div>
+  );
 
   if (!meta) {
     return (
@@ -192,33 +209,23 @@ export const App: React.FC = () => {
     );
   }
 
-  if (showLanding && authUser) {
+  if (authUser && route.kind === "landing") {
     return (
       <>
         <LandingPage
           isSignedIn
           stripeEnabled={Boolean(integrations?.stripe_enabled)}
-          onBackToWorkspace={() => setShowLanding(false)}
-          onTryDemo={() => setShowLanding(false)}
+          onBackToWorkspace={() => setRoute({ kind: "create" })}
+          onTryDemo={() => setRoute({ kind: "create" })}
           onOpenAuth={(_mode, plan) => {
             if (plan) {
               void startCheckout(plan);
             } else {
-              setShowLanding(false);
+              setRoute({ kind: "create" });
             }
           }}
         />
-        {toast && (
-          <div
-            className={`fixed bottom-5 right-5 z-50 rounded-xl border px-4 py-3 text-xs font-bold shadow-xl ${
-              toast.isError
-                ? "border-red-200 bg-red-50 text-red-700"
-                : "border-emerald-200 bg-emerald-50 text-emerald-800"
-            }`}
-          >
-            {toast.msg}
-          </div>
-        )}
+        {toastNode}
       </>
     );
   }
@@ -226,52 +233,41 @@ export const App: React.FC = () => {
   if (authChecked && !authUser) {
     return (
       <>
-        {unauthView === "landing" ? (
+        {route.kind === "auth" ? (
+          <AuthScreen
+            initialMode={route.mode}
+            googleEnabled={Boolean(integrations?.google_oauth_enabled)}
+            onBackToLanding={() => setRoute({ kind: "landing" })}
+            onAuthenticated={(user) => {
+              const planToBuy = route.pendingPlan;
+              setAuthUser(user);
+              setRoute({ kind: "create" });
+              notify(`Welcome to DeckLoom, ${user.name}!`);
+              if (planToBuy) {
+                void startCheckout(planToBuy);
+              }
+            }}
+            onNotify={notify}
+          />
+        ) : (
           <LandingPage
             stripeEnabled={Boolean(integrations?.stripe_enabled)}
-            onOpenAuth={(mode, plan) => {
-              setAuthMode(mode);
-              setPendingPlan(plan || null);
-              setUnauthView("auth");
-            }}
+            onOpenAuth={(mode, plan) =>
+              setRoute({ kind: "auth", mode, pendingPlan: plan || null })
+            }
             onTryDemo={async () => {
               try {
                 const res = await api.auth.demo();
                 setAuthUser(res.user);
+                setRoute({ kind: "create" });
                 notify("Opened Demo Workspace");
               } catch (err: any) {
                 notify(err.message || "Failed to open demo workspace", true);
               }
             }}
           />
-        ) : (
-          <AuthScreen
-            initialMode={authMode}
-            googleEnabled={Boolean(integrations?.google_oauth_enabled)}
-            onBackToLanding={() => setUnauthView("landing")}
-            onAuthenticated={(user) => {
-              setAuthUser(user);
-              notify(`Welcome to DeckLoom, ${user.name}!`);
-              if (pendingPlan) {
-                const planToBuy = pendingPlan;
-                setPendingPlan(null);
-                void startCheckout(planToBuy);
-              }
-            }}
-            onNotify={notify}
-          />
         )}
-        {toast && (
-          <div
-            className={`fixed bottom-5 right-5 z-50 rounded-xl border px-4 py-3 text-xs font-bold shadow-xl ${
-              toast.isError
-                ? "border-red-200 bg-red-50 text-red-700"
-                : "border-emerald-200 bg-emerald-50 text-emerald-800"
-            }`}
-          >
-            {toast.msg}
-          </div>
-        )}
+        {toastNode}
       </>
     );
   }
@@ -290,7 +286,7 @@ export const App: React.FC = () => {
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => setView("create")}
+            onClick={() => setRoute({ kind: "create" })}
             className="flex items-center gap-2.5 text-left"
           >
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
@@ -308,7 +304,7 @@ export const App: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => setShowLanding(true)}
+            onClick={() => setRoute({ kind: "landing" })}
             className="ml-2 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
           >
             <Home className="h-3.5 w-3.5" />
@@ -358,9 +354,9 @@ export const App: React.FC = () => {
         <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200/80 bg-white p-3.5 md:flex">
           <button
             type="button"
-            onClick={() => setView("create")}
+            onClick={() => setRoute({ kind: "create" })}
             className={`mb-4 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold transition ${
-              view === "create"
+              route.kind === "create"
                 ? "bg-indigo-600 text-white shadow-sm"
                 : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
             }`}
@@ -381,15 +377,12 @@ export const App: React.FC = () => {
               </div>
             ) : (
               projects.map((p) => {
-                const selected = view === "workspace" && activeProjectId === p.id;
+                const selected = route.kind === "workspace" && route.projectId === p.id;
                 const done = p.pages.filter((s) => !!s.generated_image_url).length;
                 return (
                   <div
                     key={p.id}
-                    onClick={() => {
-                      setActiveProjectId(p.id);
-                      setView("workspace");
-                    }}
+                    onClick={() => setRoute({ kind: "workspace", projectId: p.id })}
                     className={`group flex cursor-pointer items-center justify-between gap-2 rounded-xl border p-2.5 transition ${
                       selected
                         ? "border-indigo-300 bg-indigo-50/70"
@@ -440,7 +433,7 @@ export const App: React.FC = () => {
         </aside>
 
         <main className="studio-grid-bg flex-1 overflow-y-auto">
-          {view === "workspace" && activeProject ? (
+          {activeProject ? (
             <DeckWorkspace
               key={activeProject.id}
               project={activeProject}
@@ -459,18 +452,7 @@ export const App: React.FC = () => {
         </main>
       </div>
 
-      {/* Toast */}
-      {toast && (
-        <div
-          className={`fixed bottom-5 right-5 z-50 rounded-xl border px-4 py-3 text-xs font-bold shadow-xl ${
-            toast.isError
-              ? "border-red-200 bg-red-50 text-red-700"
-              : "border-emerald-200 bg-emerald-50 text-emerald-800"
-          }`}
-        >
-          {toast.msg}
-        </div>
-      )}
+      {toastNode}
     </div>
   );
 };

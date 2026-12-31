@@ -28,7 +28,11 @@ def check_file_sizes() -> list[str]:
     max_lines = int(baseline["max_lines_default"])
     grandfathered: dict[str, int] = baseline["grandfathered"]
 
-    candidates = [ROOT / "server.py", *(ROOT / "ppt_engine").glob("*.py")]
+    web_src = ROOT / "web" / "src"
+    web_candidates = [
+        p for p in web_src.rglob("*") if p.is_file() and p.suffix in (".ts", ".tsx")
+    ] if web_src.is_dir() else []
+    candidates = [ROOT / "server.py", *(ROOT / "ppt_engine").glob("*.py"), *web_candidates]
     for path in sorted(candidates):
         if not path.is_file():
             continue

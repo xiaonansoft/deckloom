@@ -8,6 +8,8 @@
     "ppt_engine/svg_to_pptx.py": 1217,
     "ppt_engine/template_engine.py": 1170,
     "ppt_engine/workflow.py": 2640,
-    "server.py": 1855
+    "server.py": 1855,
+    "web/src/components/DeckWorkspace.tsx": 2529,
+    "web/src/components/SlideStudioModal.tsx": 1145
   }
 }
