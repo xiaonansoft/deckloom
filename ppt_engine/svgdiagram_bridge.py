@@ -16,7 +16,7 @@ from typing import Any, Literal, Optional
 
 
 DEFAULT_NODE_NPX_CANDIDATES = (
-    "/Users/yanwenqing/.local/node22/bin/npx",
+    str(Path.home() / ".local" / "node22" / "bin" / "npx"),
     "/opt/homebrew/bin/npx",
     "/usr/local/bin/npx",
 )

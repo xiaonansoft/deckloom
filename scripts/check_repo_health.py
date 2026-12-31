@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE_PATH = ROOT / "scripts" / "file_size_baseline.json"
 FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---\n", re.DOTALL)
+HARDCODED_PATH_RE = re.compile(r"(/Users/[^/\"'\s]+/|C:\\\\Users\\\\[^\\\\\"'\s]+\\\\)")
 
 
 def check_file_sizes() -> list[str]:
@@ -83,18 +84,40 @@ def check_tracked_env_files() -> list[str]:
     return errors
 
 
+def check_hardcoded_user_paths() -> list[str]:
+    errors: list[str] = []
+    self_path = Path(__file__).resolve()
+    candidates = [
+        ROOT / "server.py",
+        *(ROOT / "ppt_engine").glob("*.py"),
+        *(ROOT / "scripts").glob("*.py"),
+    ]
+    for path in sorted(candidates):
+        if not path.is_file() or path.resolve() == self_path:
+            continue
+        rel = path.relative_to(ROOT).as_posix()
+        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if HARDCODED_PATH_RE.search(line):
+                errors.append(
+                    f"[portability] {rel}:{lineno}: hardcoded user home path detected. "
+                    "Use Path.home(), env vars, or shutil.which() instead."
+                )
+    return errors
+
+
 def main() -> int:
     errors = [
         *check_file_sizes(),
         *check_skills(),
         *check_tracked_env_files(),
+        *check_hardcoded_user_paths(),
     ]
     if errors:
         print("Repo health check FAILED:", file=sys.stderr)
         for err in errors:
             print(f"  - {err}", file=sys.stderr)
         return 1
-    print("Repo health check OK (file-size ratchet, skill manifests, tracked .env).")
+    print("Repo health check OK (file-size ratchet, skill manifests, tracked .env, portable paths).")
     return 0
 
 

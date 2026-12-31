@@ -113,6 +113,32 @@ def test_golden_polarity_rhythm_no_triple_repeat() -> None:
         assert len(set(pols[i : i + 3])) > 1, f"3 consecutive identical polarities at {i}: {pols}"
 
 
+def _max_consecutive_same(items: list[str]) -> int:
+    if not items:
+        return 0
+    best = cur = 1
+    for prev, curr in zip(items, items[1:]):
+        cur = cur + 1 if curr == prev else 1
+        best = max(best, cur)
+    return best
+
+
+def test_narrative_rhythm_breaks_long_figure_streak() -> None:
+    pages = [
+        SlideCard(title="Deck Cover", content="Overview", page_role="封面页"),
+        *(
+            SlideCard(title=f"Figure Analysis {i}", content="Key findings.", asset_paths=[f"fig{i}.png"])
+            for i in range(1, 6)
+        ),
+        SlideCard(title="Summary & Q&A", content="End", page_role="结束页"),
+    ]
+    plan = assign_slide_compositions(pages)
+    pols = [p["polarity"] for p in plan]
+    comps = [p["composition"] for p in plan]
+    assert _max_consecutive_same(pols) < 3, f"Polarity streak too long: {pols}"
+    assert _max_consecutive_same(comps) < 3, f"Composition streak too long: {comps}"
+
+
 def test_all_direction_skills_are_installed() -> None:
     installed = set(list_installed_skills())
     assert ALWAYS_INCLUDE_SKILL in installed
