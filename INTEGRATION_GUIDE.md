@@ -14,8 +14,7 @@ unzip /path/to/gemini-ppt-studio-skills-pack.zip -d .
 # 2) 安装 Python 依赖（建议在虚拟环境内）
 pip install -r requirements-ppt-skill.txt
 
-# 3) 将 AGENTS_SNIPPET.md 中的规则片段追加到仓库的 AGENTS.md 或 .cursorrules
-#    如使用 Cursor / Gemini CLI / Antigravity，亦可在 .cursor/skills/ 下建立软链接：
+# 3) 参考根目录 AGENTS.md 的规则约束（如需在 Cursor 中使用，可在 .cursor/skills/ 下建立软链接）：
 mkdir -p .cursor/skills
 ln -s ../../skills/ppt-studio .cursor/skills/ppt-studio
 ```
@@ -70,7 +69,7 @@ python skills/ppt-studio/scripts/compose_pptx.py \
 ## 3. 提交到 GitHub 建议的 Commit 信息
 
 ```bash
-git add skills/ requirements-ppt-skill.txt INTEGRATION_GUIDE.md AGENTS_SNIPPET.md
+git add skills/ requirements-ppt-skill.txt INTEGRATION_GUIDE.md AGENTS.md
 git commit -m "feat(skills): add ppt-studio skill with terminology linter, serial style-locked rendering, visual QA grid, and notes-aware pptx composer"
 git push origin main
 ```

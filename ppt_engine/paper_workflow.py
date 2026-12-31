@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal, Optional
 
-import fitz  # PyMuPDF
+import pymupdf as fitz
 import httpx
 from pydantic import BaseModel, Field
 
